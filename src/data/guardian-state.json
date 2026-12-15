@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastGlobalScanAt": "2026-12-15T19:47:53.866Z",
+  "lastGlobalScanAt": "2026-12-15T20:25:20.540Z",
   "schedulerActive": true,
   "dailyScheduleCron": "30 20 * * *",
   "dailyScheduleLabel": "Her Akşam 20:30 (TSİ / UTC+3)",
@@ -22,10 +22,10 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run test:ci",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-15T19:46:33.034Z",
+      "lastScanAt": "2026-12-15T20:16:36.953Z",
       "nextScanAt": "2026-12-16T17:30:00.000Z",
       "lastDeployAt": "2026-12-15T19:46:33.034Z",
-      "status": "VULNERABLE",
+      "status": "HEALTHY",
       "packages": [
         {
           "name": "@hookform/resolvers",
@@ -370,7 +370,7 @@
         {
           "name": "vite",
           "rawSpec": "^8.3.3",
-          "cleanVersion": "8.3.3",
+          "cleanVersion": "8.3.5",
           "section": "dependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -380,7 +380,7 @@
         {
           "name": "zod",
           "rawSpec": "^4.6.6",
-          "cleanVersion": "4.6.6",
+          "cleanVersion": "4.6.7",
           "section": "dependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -580,7 +580,7 @@
         {
           "name": "eslint",
           "rawSpec": "^9.39.4",
-          "cleanVersion": "9.39.4",
+          "cleanVersion": "9.39.5",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -740,7 +740,7 @@
         {
           "name": "postcss",
           "rawSpec": "^8.5.23",
-          "cleanVersion": "8.5.23",
+          "cleanVersion": "8.5.26",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -780,7 +780,7 @@
         {
           "name": "uuid",
           "rawSpec": "^14.0.0",
-          "cleanVersion": "14.0.0",
+          "cleanVersion": "14.0.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -810,7 +810,7 @@
         {
           "name": "esbuild",
           "rawSpec": "^0.28.1",
-          "cleanVersion": "0.28.1",
+          "cleanVersion": "0.28.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -840,7 +840,7 @@
         {
           "name": "prosemirror-view",
           "rawSpec": "^1.42.3",
-          "cleanVersion": "1.42.3",
+          "cleanVersion": "1.42.6",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -860,7 +860,7 @@
         {
           "name": "@babel/core",
           "rawSpec": "^7.29.6",
-          "cleanVersion": "7.29.6",
+          "cleanVersion": "7.29.7",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -880,7 +880,7 @@
         {
           "name": "baseline-browser-mapping",
           "rawSpec": "^2.11.25",
-          "cleanVersion": "2.11.25",
+          "cleanVersion": "2.11.27",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -890,7 +890,7 @@
         {
           "name": "browserslist",
           "rawSpec": "^4.29.0",
-          "cleanVersion": "4.29.0",
+          "cleanVersion": "4.29.3",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -900,7 +900,7 @@
         {
           "name": "cross-spawn",
           "rawSpec": "^7.1.1",
-          "cleanVersion": "7.1.1",
+          "cleanVersion": "7.1.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -910,19 +910,17 @@
         {
           "name": "seroval",
           "rawSpec": "^1.6.10",
-          "cleanVersion": "1.6.10",
+          "cleanVersion": "1.9.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "VULNERABLE",
-          "vulnerabilityCount": 1,
-          "recommendedSafeVersion": "1.6.11",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (1.6.10 -> 1.6.11)."
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
         },
         {
           "name": "source-map-js",
           "rawSpec": "^1.2.2",
-          "cleanVersion": "1.2.2",
+          "cleanVersion": "1.3.0",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -932,7 +930,7 @@
         {
           "name": "undici",
           "rawSpec": "^8.12.2",
-          "cleanVersion": "8.12.2",
+          "cleanVersion": "8.14.1",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -942,19 +940,17 @@
         {
           "name": "minimatch",
           "rawSpec": "^11.0.8",
-          "cleanVersion": "11.0.8",
+          "cleanVersion": "11.0.13",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "VULNERABLE",
-          "vulnerabilityCount": 1,
-          "recommendedSafeVersion": "11.0.10",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (11.0.8 -> 11.0.10)."
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
         },
         {
           "name": "zod",
           "rawSpec": "^4.6.6",
-          "cleanVersion": "4.6.6",
+          "cleanVersion": "4.6.7",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -962,61 +958,7 @@
           "recommendedSafeVersion": null
         }
       ],
-      "vulnerabilities": [
-        {
-          "id": "GHSA-f86p-h4j2-7qgj",
-          "cveId": "CVE-2026-116583",
-          "aliases": [
-            "CVE-2026-116583"
-          ],
-          "packageName": "seroval",
-          "ecosystem": "npm",
-          "installedVersion": "1.6.10",
-          "fixedVersion": "1.6.11",
-          "severity": "MEDIUM",
-          "cvssScore": 5.8,
-          "summary": "Seroval: Code injection through a typed array's own constructor property",
-          "details": "### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
-          "publishedAt": "2026-10-28T21:17:36Z",
-          "references": [
-            "https://github.com/lxsmnsyc/seroval/security/advisories/GHSA-f86p-h4j2-7qgj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-116583",
-            "https://github.com/lxsmnsyc/seroval/commit/1313ebbad9687bc0245e08bfd576376e57e0e5c1",
-            "https://github.com/lxsmnsyc/seroval",
-            "https://github.com/lxsmnsyc/seroval/releases/tag/seroval@1.6.11"
-          ],
-          "isDirect": false,
-          "dependencySection": "overrides",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (1.6.10 -> 1.6.11)."
-        },
-        {
-          "id": "GHSA-3924-r96c-gp9w",
-          "cveId": "CVE-2026-141514",
-          "aliases": [
-            "CVE-2026-141514"
-          ],
-          "packageName": "minimatch",
-          "ecosystem": "npm",
-          "installedVersion": "11.0.8",
-          "fixedVersion": "11.0.10",
-          "severity": "LOW",
-          "cvssScore": 3.3,
-          "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
-          "details": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\n",
-          "publishedAt": "2026-12-04T21:52:16Z",
-          "references": [
-            "https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-141514",
-            "https://github.com/isaacs/minimatch/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908",
-            "https://github.com/isaacs/minimatch"
-          ],
-          "isDirect": false,
-          "dependencySection": "overrides",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (11.0.8 -> 11.0.10)."
-        }
-      ],
+      "vulnerabilities": [],
       "manifestRaw": "{\n  \"name\": \"elly-admin-panel\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev --port 3333\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev --port 3333\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@monaco-editor/react\": \"^4.7.0\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@tiptap/extension-image\": \"^3.31.4\",\n    \"@tiptap/pm\": \"^3.34.0\",\n    \"@tiptap/react\": \"^3.31.4\",\n    \"@tiptap/starter-kit\": \"^3.31.4\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"framer-motion\": \"^14.0.0\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.5\",\n    \"next-themes\": \"^0.4.6\",\n    \"qrcode.react\": \"^4.2.0\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"uuid\": \"^14.0.2\",\n    \"vite\": \"^8.3.3\",\n    \"zod\": \"^4.6.6\",\n    \"zustand\": \"^5.0.15\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@types/uuid\": \"^11.0.0\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"postcss\": \"^8.5.23\",\n    \"yaml\": \"^2.8.3\",\n    \"flatted\": \"^3.4.2\",\n    \"picomatch\": \"^2.3.2\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"esbuild\": \"^0.28.1\",\n    \"js-yaml\": \"^4.3.2\",\n    \"nanoid\": \"^3.3.18\",\n    \"prosemirror-view\": \"^1.42.3\",\n    \"sharp\": \"^0.35.5\",\n    \"@babel/core\": \"^7.29.6\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"seroval\": \"^1.6.10\",\n    \"source-map-js\": \"^1.2.2\",\n    \"undici\": \"^8.12.2\",\n    \"minimatch\": \"^11.0.8\",\n    \"zod\": \"^4.6.6\"\n  }\n}\n"
     },
     {
@@ -1035,9 +977,9 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run format:check",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-15T19:47:53.866Z",
+      "lastScanAt": "2026-12-15T20:18:31.604Z",
       "nextScanAt": "2026-12-16T17:30:00.000Z",
-      "lastDeployAt": "2026-12-15T19:47:53.866Z",
+      "lastDeployAt": "2026-12-15T20:18:31.604Z",
       "status": "VULNERABLE",
       "packages": [
         {
@@ -1421,6 +1363,16 @@
           "recommendedSafeVersion": null
         },
         {
+          "name": "vite",
+          "rawSpec": "^8.4.4",
+          "cleanVersion": "8.4.4",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
           "name": "zod",
           "rawSpec": "^4.6.7",
           "cleanVersion": "4.6.7",
@@ -1643,7 +1595,7 @@
         {
           "name": "eslint",
           "rawSpec": "^9.39.4",
-          "cleanVersion": "9.39.4",
+          "cleanVersion": "9.39.5",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1702,8 +1654,8 @@
         },
         {
           "name": "lighthouse",
-          "rawSpec": "^13.5.0",
-          "cleanVersion": "13.5.0",
+          "rawSpec": "^13.8.0",
+          "cleanVersion": "13.8.0",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1843,7 +1795,7 @@
         {
           "name": "ip-address",
           "rawSpec": "^10.7.4",
-          "cleanVersion": "10.7.4",
+          "cleanVersion": "10.7.5",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1853,7 +1805,7 @@
         {
           "name": "postcss",
           "rawSpec": "^8.5.26",
-          "cleanVersion": "8.5.26",
+          "cleanVersion": "8.5.28",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1863,7 +1815,7 @@
         {
           "name": "picomatch",
           "rawSpec": "^4.0.4",
-          "cleanVersion": "4.0.4",
+          "cleanVersion": "4.0.7",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1873,7 +1825,7 @@
         {
           "name": "flatted",
           "rawSpec": "^3.4.2",
-          "cleanVersion": "3.4.2",
+          "cleanVersion": "3.4.4",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1903,7 +1855,7 @@
         {
           "name": "yaml",
           "rawSpec": "^2.8.3",
-          "cleanVersion": "2.8.3",
+          "cleanVersion": "2.9.1",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1913,7 +1865,7 @@
         {
           "name": "path-to-regexp",
           "rawSpec": "^8.4.0",
-          "cleanVersion": "8.4.0",
+          "cleanVersion": "8.4.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1943,7 +1895,7 @@
         {
           "name": "uuid",
           "rawSpec": "^14.0.0",
-          "cleanVersion": "14.0.0",
+          "cleanVersion": "14.0.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1973,7 +1925,7 @@
         {
           "name": "qs",
           "rawSpec": "^6.16.1",
-          "cleanVersion": "6.16.1",
+          "cleanVersion": "6.17.0",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2003,7 +1955,7 @@
         {
           "name": "nanoid",
           "rawSpec": "^3.3.18",
-          "cleanVersion": "3.3.18",
+          "cleanVersion": "3.3.19",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2063,7 +2015,7 @@
         {
           "name": "baseline-browser-mapping",
           "rawSpec": "^2.11.25",
-          "cleanVersion": "2.11.25",
+          "cleanVersion": "2.11.27",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2083,7 +2035,7 @@
         {
           "name": "browserslist",
           "rawSpec": "^4.29.0",
-          "cleanVersion": "4.29.0",
+          "cleanVersion": "4.29.3",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2093,7 +2045,7 @@
         {
           "name": "cross-spawn",
           "rawSpec": "^7.1.1",
-          "cleanVersion": "7.1.1",
+          "cleanVersion": "7.1.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2113,7 +2065,7 @@
         {
           "name": "glob",
           "rawSpec": "^14.0.6",
-          "cleanVersion": "14.0.6",
+          "cleanVersion": "14.0.9",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2123,7 +2075,7 @@
         {
           "name": "postcss-selector-parser",
           "rawSpec": "^6.1.5",
-          "cleanVersion": "6.1.5",
+          "cleanVersion": "6.1.6",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2133,19 +2085,17 @@
         {
           "name": "seroval",
           "rawSpec": "^1.6.10",
-          "cleanVersion": "1.6.10",
+          "cleanVersion": "1.9.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "VULNERABLE",
-          "vulnerabilityCount": 1,
-          "recommendedSafeVersion": "1.6.11",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (1.6.10 -> 1.6.11)."
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
         },
         {
           "name": "vite",
           "rawSpec": "^8.3.3",
-          "cleanVersion": "8.3.3",
+          "cleanVersion": "8.4.4",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2155,14 +2105,12 @@
         {
           "name": "minimatch",
           "rawSpec": "^11.0.8",
-          "cleanVersion": "11.0.8",
+          "cleanVersion": "11.0.13",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "VULNERABLE",
-          "vulnerabilityCount": 1,
-          "recommendedSafeVersion": "11.0.10",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (11.0.8 -> 11.0.10)."
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
         },
         {
           "name": "zod",
@@ -2184,19 +2132,7 @@
           "vulnerabilityCount": 2,
           "recommendedSafeVersion": null,
           "upgradeRisk": "MANUAL_ONLY",
-          "upgradeRiskReason": "Henüz upstream güvenli (fixed) sürüm yayınlanmadı; manuel inceleme gerekir."
-        },
-        {
-          "name": "vite",
-          "rawSpec": "8.3.2",
-          "cleanVersion": "8.3.2",
-          "section": "lockfile",
-          "ecosystem": "npm",
-          "status": "VULNERABLE",
-          "vulnerabilityCount": 6,
-          "recommendedSafeVersion": "8.3.3",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
+          "upgradeRiskReason": "Henüz upstream güvenli (fixed) sürüm yayınlanmadı veya doğrudan paket içinde yama yok."
         }
       ],
       "vulnerabilities": [
@@ -2224,7 +2160,7 @@
           "isDirect": false,
           "dependencySection": "lockfile",
           "upgradeRisk": "MANUAL_ONLY",
-          "upgradeRiskReason": "Henüz upstream güvenli (fixed) sürüm yayınlanmadı; manuel inceleme gerekir."
+          "upgradeRiskReason": "Henüz upstream güvenli (fixed) sürüm yayınlanmadı veya doğrudan paket içinde yama yok."
         },
         {
           "id": "GHSA-jmr9-qjv8-65gv",
@@ -2251,229 +2187,10 @@
           "isDirect": false,
           "dependencySection": "lockfile",
           "upgradeRisk": "MANUAL_ONLY",
-          "upgradeRiskReason": "Henüz upstream güvenli (fixed) sürüm yayınlanmadı; manuel inceleme gerekir."
-        },
-        {
-          "id": "GHSA-587h-7wmj-h5pm",
-          "cveId": "CVE-2026-112942",
-          "aliases": [
-            "CVE-2026-112942"
-          ],
-          "packageName": "vite",
-          "ecosystem": "npm",
-          "installedVersion": "8.3.2",
-          "fixedVersion": "8.3.3",
-          "severity": "HIGH",
-          "cvssScore": 8.1,
-          "summary": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
-          "details": "### Summary\n\n`launch-editor` checked `fs.existsSync(fileName)` before passing a supplied path to an editor command. On Windows, an attacker can bypass this check with a crafted path ending in `\\\\..:line:column`. This removes the requirement that the attacker be able to place a file with a malicious filename.\n\nCombined with the `%` escaping issue described in [GHSA-698v-4r3x-3vcv](https://github.com/vitejs/launch-editor/security/advisories/GHSA-698v-4r3x-3vcv), this bypass can lead to OS command injection when an attacker controls the file argument.\n\n### Impact\n\nOnly apps that runs on Windows is affected.\n\n### Details\n\nThe earlier advisory assumed that `fs.existsSync()` required an attacker-controlled filename to exist. This advisory covers a bypass of that requirement.\n\nA crafted value ending in `\\\\..:1:1` is interpreted differently by `launch-editor-middleware`, `launch-editor`, and Windows:\n\n1. `launch-editor-middleware` calls `path.resolve()` while the final path component is `..:1:1`, so it is not treated as a parent-directory component.\n2. `launch-editor` treats `:1:1` as a line-and-column suffix and removes it, leaving a path ending in `\\\\..`.\n3. On Windows, `fs.existsSync()` accepts the resulting path as the existing parent directory even though the attacker-controlled preceding component does not exist.\n4. Because the existence check passes, the crafted filename reaches the Windows shell command.",
-          "publishedAt": "2026-10-20T19:48:25Z",
-          "references": [
-            "https://github.com/vitejs/launch-editor/security/advisories/GHSA-587h-7wmj-h5pm",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-112942",
-            "https://github.com/vitejs/launch-editor/commit/f13cd835d4b8e860b1d4d080ad8a490cc2463679",
-            "https://github.com/vitejs/launch-editor",
-            "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
-          ],
-          "isDirect": false,
-          "dependencySection": "lockfile",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
-        },
-        {
-          "id": "GHSA-f86p-h4j2-7qgj",
-          "cveId": "CVE-2026-116583",
-          "aliases": [
-            "CVE-2026-116583"
-          ],
-          "packageName": "seroval",
-          "ecosystem": "npm",
-          "installedVersion": "1.6.10",
-          "fixedVersion": "1.6.11",
-          "severity": "MEDIUM",
-          "cvssScore": 5.8,
-          "summary": "Seroval: Code injection through a typed array's own constructor property",
-          "details": "### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
-          "publishedAt": "2026-10-28T21:17:36Z",
-          "references": [
-            "https://github.com/lxsmnsyc/seroval/security/advisories/GHSA-f86p-h4j2-7qgj",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-116583",
-            "https://github.com/lxsmnsyc/seroval/commit/1313ebbad9687bc0245e08bfd576376e57e0e5c1",
-            "https://github.com/lxsmnsyc/seroval",
-            "https://github.com/lxsmnsyc/seroval/releases/tag/seroval@1.6.11"
-          ],
-          "isDirect": false,
-          "dependencySection": "overrides",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (1.6.10 -> 1.6.11)."
-        },
-        {
-          "id": "GHSA-698v-4r3x-3vcv",
-          "cveId": "CVE-2026-112943",
-          "aliases": [
-            "CVE-2026-112943"
-          ],
-          "packageName": "vite",
-          "ecosystem": "npm",
-          "installedVersion": "8.3.2",
-          "fixedVersion": "8.3.3",
-          "severity": "MEDIUM",
-          "cvssScore": 5.8,
-          "summary": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
-          "details": "### Summary\n\n`launch-editor` did not escape `%` on Windows when passing an argument to `cmd`. When an environment variable contained a malicious value, it was possible that that content to be executed.\n\n### Impact\n\nOnly apps that match all of the following conditions are affected:\n\n- The user uses Windows\n- An attacker can place a file with the malicious filename containing `&` or `%`\n- Either of\n  - An attacker can inject an environment variable with a malicious value\n  - An attacker can add a NTFS alternate data stream to the file placed\n\n### Details\n\nUnlike `.sh` files, `.bat` / `.cmd` files on Windows cannot be called directly using [`child_process.spawn`](https://nodejs.org/docs/latest-v24.x/api/child_process.html#child_processspawncommand-args-options) and requires passing them as an argument of `cmd.exe`. To do so, launch-editor escapes the arguments passed to `cmd.exe`. But `launch-editor` did not escape `%` which is used for environment variables.\n\nBecause `launch-editor` checks if the argument matches an existing filename, the attack requires the attacker to be able to place a file.\n\n- If the attacker can inject an environment variable as well, they can include the subcommand in the env variable (e.g. set ` &calc.exe ` to `%ENV%`) and call `launchEditor` with `something%ENV%`.\n- If the attacker can place a NTFS alternate data stream to the file (e.g. a NTFS alternate data stream named `~-38%calc.exe`), they can call `launchEditor` with `something %CMDCMDLINE:~-38%calc.exe`.\n- If the attacker can create a filename containing the `%CD%` and the subcommand (e.g. `&calc.exe `), they can call `launchEditor` with `./%CD%`",
-          "publishedAt": "2026-10-20T18:30:24Z",
-          "references": [
-            "https://github.com/vitejs/launch-editor/security/advisories/GHSA-698v-4r3x-3vcv",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-112943",
-            "https://github.com/vitejs/launch-editor/pull/155",
-            "https://github.com/vitejs/launch-editor/commit/3c2f9bf2ff8fe63d056a8f9cc52d825b66ca79fc",
-            "https://github.com/vitejs/launch-editor",
-            "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
-          ],
-          "isDirect": false,
-          "dependencySection": "lockfile",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
-        },
-        {
-          "id": "GHSA-r825-w8mm-5pxw",
-          "cveId": "CVE-2026-112944",
-          "aliases": [
-            "CVE-2026-112944"
-          ],
-          "packageName": "vite",
-          "ecosystem": "npm",
-          "installedVersion": "8.3.2",
-          "fixedVersion": "8.3.3",
-          "severity": "MEDIUM",
-          "cvssScore": 5.8,
-          "summary": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
-          "details": "### Summary\n\n`launch-editor` forwarded file paths directly to editors without sanitization. If a path resembles a CLI flag, editors like Vim may interpret it as a command, potentially causing unintended file overwrites or command execution.\n\n### Impact\n\n#### Direct `launch-editor` users\n\nOnly apps that match all of the following conditions are affected:\n\n- The attacker is able to create a file system entry (e.g. a file or directory) starting with `+` or `-` in the working directory\n- The user uses or the app specifies any of the following editors:\n  - Vim (including gVim)\n  - MacVim\n  - Emacs (including Emacsclient)\n  - Notepad++ (only if using a plugin exposing dangerous operations via plugin messages)\n- The first argument of `launchEditor` can start with `+` or `-` or the user is using WSL\n\n#### `launch-editor-middleware` users\n\nOnly apps that match the following conditions are affected:\n\n- The attacker is able to create a file system entry (e.g. a file or directory) starting with `+` or `-` in the working directory\n- The user uses or the app specifies any of the following editors:\n  - Vim (including gVim)\n  - MacVim\n  - Emacs (including Emacsclient)\n  - Notepad++ (only if using a plugin exposing dangerous operations via plugin messages)\n- launch-editor older than v2.2.0 is used, or the user is using WSL\n\n#### Vite users\n\nOnly apps that match the following conditions are affected:\n\n- The attacker is able to create a file system entry (e.g. a file or directory) starting with `+` or `-` in the working directory\n- The user uses or the app specifies any of the following editors:\n  - Vim (including gVim)\n  - MacVim\n  - Emacs (including Emacsclient)\n  - Notepad++ (only if using a plugin exposing dangerous operations via plugin messages)\n- The user is using WSL\n\n### Details\n\n`launchEditor(file)` function passes the file name as-is to the editor if the file with that file name exists. If the file name starts with `-` (also `+` for Vim), the editor treats them as flags rat",
-          "publishedAt": "2026-10-20T19:51:52Z",
-          "references": [
-            "https://github.com/vitejs/launch-editor/security/advisories/GHSA-r825-w8mm-5pxw",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-112944",
-            "https://github.com/vitejs/launch-editor/pull/156",
-            "https://github.com/vitejs/launch-editor/commit/f6e6701bb1f16f2dd242b321374f1b6cca6eb6d4",
-            "https://github.com/vitejs/launch-editor",
-            "https://github.com/vitejs/launch-editor/releases/tag/v2.14.2"
-          ],
-          "isDirect": false,
-          "dependencySection": "lockfile",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
-        },
-        {
-          "id": "GHSA-rq7h-c2jc-7f22",
-          "cveId": "CVE-2026-112946",
-          "aliases": [
-            "CVE-2026-112946"
-          ],
-          "packageName": "vite",
-          "ecosystem": "npm",
-          "installedVersion": "8.3.2",
-          "fixedVersion": "8.3.3",
-          "severity": "MEDIUM",
-          "cvssScore": 5.8,
-          "summary": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
-          "details": "### Summary\n\nThe content of files outside `server.fs` setting can be returned to the browser if the project imports a file path concatenated with the `root`. For example, if the project references `<path-to-project-root>/etc/hosts`, the content of `/etc/hosts` was possible to be returned.\n\nThe content of files outside the `server.fs.allow` option can be returned to the browser when a project imports a file whose root-relative path matches an absolute path on the host. For example, referencing `<project-root>/etc/hosts` could make Vite return the host's `/etc/hosts` file.\n\n### Impact\n\nOnly apps that meet all of the following conditions are affected:\n\n- explicitly expose the Vite dev server to the network (using `--host` or the [`server.host` option](https://vite.dev/config/server-options#server-host))\n- contain an imported file whose root-relative browser URL is also the absolute path of a readable file on the host\n- The sensitive file is not matched by [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-deny)\n- the dev server is not running on Windows\n\n### Details\n\nWhen Vite analyzes an in-root import, it rewrites the resolved module ID to a browser URL such as `/etc/hostname`. In affected versions, Vite converts that URL with `fsPathFromUrl` and adds the result to `safeModulePaths`. Because `fsPathFromUrl` ensures a leading slash without resolving the URL against the project root, the project URL `/etc/hostname` is recorded as if it were the absolute filesystem path `/etc/hostname`.\n\nFor a later request to `/@fs/etc/hostname`, the raw-filesystem middleware interprets `/etc/hostname` as an absolute path. The access check applies `server.fs.deny`, then accepts paths present in `safeModulePaths` before checking `server.fs.allow`. As a result, the request can return the host file instead of the project file that originally populated `safeModulePaths`.\n\n### PoC\nThe following example requires Linux with a readable `/etc/hostname`:\n```bash\n$ mkdir vite-saf",
-          "publishedAt": "2026-10-21T16:47:42Z",
-          "references": [
-            "https://github.com/vitejs/vite/security/advisories/GHSA-rq7h-c2jc-7f22",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-112946",
-            "https://github.com/vitejs/vite/pull/23656",
-            "https://github.com/vitejs/vite/commit/170b92791421bcd484f7325936d989a82d6bd4aa",
-            "https://github.com/vitejs/vite/commit/45c0e3392a298626955a0ab93a8e51232daac721",
-            "https://github.com/vitejs/vite/commit/c3e06f92e969952466b4e2f5801e85e1e00cd905"
-          ],
-          "isDirect": false,
-          "dependencySection": "lockfile",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
-        },
-        {
-          "id": "GHSA-vfpm-58rq-9qcg",
-          "cveId": "CVE-2026-112947",
-          "aliases": [
-            "CVE-2026-112947"
-          ],
-          "packageName": "vite",
-          "ecosystem": "npm",
-          "installedVersion": "8.3.2",
-          "fixedVersion": "8.3.3",
-          "severity": "MEDIUM",
-          "cvssScore": 5.8,
-          "summary": "Vite: First 4 bytes of files outside of `server.fs` setting is exposed by `?vite-wasm-instance`",
-          "details": "### Summary\n\nThe first 4 bytes of files outside of `server.fs` setting can be returned to the browser by a request containing `?vite-wasm-instance`.\n\n### Impact\n\n Only apps that match one of the following conditions are affected:\n\n- explicitly expose the Vite dev server to the network using `--host` or the [`server.host`](https://vite.dev/config/server-options#server-host) option\n- there's a file that has a sensitive information in **the first 4 bytes**\n- uses Node.js or Deno to run Vite (if Bun is used, it is not affected)\n\n### Details\nRequests containing the `?vite-wasm-instance` query are handled by the internal Wasm plugin's `load` hook. The hook removes the query and reads the resulting path directly from disk, but the `server.fs` checks were not applied.\n\nAfter reading the file, Vite attempts to parse it as WebAssembly. When that parse fails, Node and deno throws an error that contains the first 4 bytes of the file.\n\n### PoC\n\nCreate a denied file and start an affected Vite dev server:\n\n```bash\necho 'SECRET_KEY=abc123\\n' > .env\nnpm run dev\ncurl 'http://localhost:5173/.env?vite-wasm-instance'\n```\n\nThis will show\n```\nFailed to parse WASM file \"<root>/.env\": WebAssembly.compile(): expected magic word 00 61 73 6d, found 53 45 43 52 @+0\n```",
-          "publishedAt": "2026-10-21T16:47:15Z",
-          "references": [
-            "https://github.com/vitejs/vite/security/advisories/GHSA-vfpm-58rq-9qcg",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-112947",
-            "https://github.com/vitejs/vite/pull/23655",
-            "https://github.com/vitejs/vite/commit/b6c6d2fb3f853aab4092dc25f0d6816a96c23dff",
-            "https://github.com/vitejs/vite/commit/ba8b7ab43b4afa5d0292ab4b6e3a7b5033cc9c73",
-            "https://github.com/vitejs/vite"
-          ],
-          "isDirect": false,
-          "dependencySection": "lockfile",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
-        },
-        {
-          "id": "GHSA-3924-r96c-gp9w",
-          "cveId": "CVE-2026-141514",
-          "aliases": [
-            "CVE-2026-141514"
-          ],
-          "packageName": "minimatch",
-          "ecosystem": "npm",
-          "installedVersion": "11.0.8",
-          "fixedVersion": "11.0.10",
-          "severity": "LOW",
-          "cvssScore": 3.3,
-          "summary": "minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
-          "details": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\n",
-          "publishedAt": "2026-12-04T21:52:16Z",
-          "references": [
-            "https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-141514",
-            "https://github.com/isaacs/minimatch/commit/1c1198638b1df8fa0d688b55380bbfbe59fee908",
-            "https://github.com/isaacs/minimatch"
-          ],
-          "isDirect": false,
-          "dependencySection": "overrides",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (11.0.8 -> 11.0.10)."
-        },
-        {
-          "id": "GHSA-9jrq-w75r-8gcw",
-          "cveId": "CVE-2026-112945",
-          "aliases": [
-            "CVE-2026-112945"
-          ],
-          "packageName": "vite",
-          "ecosystem": "npm",
-          "installedVersion": "8.3.2",
-          "fixedVersion": "8.3.3",
-          "severity": "LOW",
-          "cvssScore": 3.3,
-          "summary": "Vite: Cross origin script execution through Vite custom middleware",
-          "details": "### Summary\n\nWhen accessing a malicious site while a dev server using Vite is running, that site was able to load scripts in a page served by the dev server.\n\n### Impact\n\nOnly apps that match the following conditions are affected:\n\n- the dev server passes an unchanged browser request URL to `server.transformIndexHtml`: this is normally used for `server.middlewareMode: true` or `appType: 'custom'`. The internal call for `appType: 'spa'` and `appType: 'mpa'` does not match this.\n- the transformed HTML contains an inline module script\n- from the script in the page served by the dev server, the app stores sensitive values in the location accessible or allows critical actions\n\n### Details\n\n[Vite's SSR guide for 8.2.1](https://github.com/vitejs/vite/blob/421615865dad3ed39137d17281814fc78a41246c/docs/guide/ssr.md#L119-L131) documents the affected setup. The application embeds Vite in middleware mode, reads trusted HTML, and passes the browser's unchanged request URL to the transform:\n\n```js\nconst url = req.originalUrl\ntemplate = await vite.transformIndexHtml(url, template)\n```\n\nFor a development server at `http://localhost:5173`, an attacker can send this URL:\n\n```text\nhttp://localhost:5173//evil.example/payload.js?/../../package.json\n```\n\nIn Vite 8.2.1, [`createDevHtmlTransformFn` and `getHtmlFilename` in `indexHtml.ts`](https://github.com/vitejs/vite/blob/421615865dad3ed39137d17281814fc78a41246c/packages/vite/src/node/server/middlewares/indexHtml.ts#L99-L115) use the request URL as both the transform `path` and the input to `path.join`. The value passed to `path.join` still includes its query text.\n\nChromium preserves `/../../package.json` because it follows `?` and is therefore query text. Vite treats the same characters as filesystem path components, so the `..` components resolve the derived filename to the existing project `package.json`.\n\n[The existing file branch in `indexHtml.ts`](https://github.com/vitejs/vite/blob/421615865dad3ed39137d17281814fc78a41246c/package",
-          "publishedAt": "2026-10-21T16:48:14Z",
-          "references": [
-            "https://github.com/vitejs/vite/security/advisories/GHSA-9jrq-w75r-8gcw",
-            "https://nvd.nist.gov/vuln/detail/CVE-2026-112945",
-            "https://github.com/vitejs/vite/pull/23653",
-            "https://github.com/vitejs/vite/commit/7dafd8e56f152403a3230608fa4005273c2e9e17",
-            "https://github.com/vitejs/vite"
-          ],
-          "isDirect": false,
-          "dependencySection": "lockfile",
-          "upgradeRisk": "SAFE_PATCH",
-          "upgradeRiskReason": "Güvenli Patch Güncellemesi (8.3.2 -> 8.3.3)."
+          "upgradeRiskReason": "Henüz upstream güvenli (fixed) sürüm yayınlanmadı veya doğrudan paket içinde yama yok."
         }
       ],
-      "manifestRaw": "{\n  \"name\": \"huseyindolcom\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"build\": \"next build\",\n    \"build:standalone\": \"next build && cp -r public .next/standalone/ && cp -r .next/static/* .next/standalone/.next/static/\",\n    \"start\": \"next start\",\n    \"start:standalone\": \"node .next/standalone/server.js\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"lighthouse\": \"lhci autorun\",\n    \"lighthouse:local\": \"mkdir -p reports && lighthouse http://localhost:3000 --output=html --output-path=./reports/lighthouse.html --chrome-flags='--headless --no-sandbox'\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@next/third-parties\": \"^16.3.8\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tailwindcss/typography\": \"^0.5.20\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"@vercel/analytics\": \"^2.0.1\",\n    \"@vercel/speed-insights\": \"^2.0.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"date-fns\": \"^4.4.0\",\n    \"framer-motion\": \"^14.0.0\",\n    \"gray-matter\": \"^4.0.3\",\n    \"html-react-parser\": \"^6.1.8\",\n    \"isomorphic-dompurify\": \"^4.4.0\",\n    \"js-yaml\": \"^5.4.2\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.6\",\n    \"next-mdx-remote\": \"^6.0.0\",\n    \"next-themes\": \"^0.4.6\",\n    \"nextjs-toploader\": \"^3.9.17\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"zod\": \"^4.6.7\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@lhci/cli\": \"^0.15.1\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/js-yaml\": \"^4.0.9\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"beasties\": \"^0.5.4\",\n    \"critters\": \"npm:beasties@^0.5.4\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lighthouse\": \"^13.5.0\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"rehype-pretty-code\": \"^0.14.5\",\n    \"remark-gfm\": \"^4.0.1\",\n    \"shiki\": \"^4.5.0\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\",\n    \"web-vitals\": \"^6.2.2\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"ip-address\": \"^10.7.4\",\n    \"postcss\": \"^8.5.26\",\n    \"picomatch\": \"^4.0.4\",\n    \"flatted\": \"^3.4.2\",\n    \"basic-ftp\": \"^6.2.4\",\n    \"tmp\": \"^0.2.7\",\n    \"yaml\": \"^2.8.3\",\n    \"path-to-regexp\": \"^8.4.0\",\n    \"lodash\": \"^4.18.1\",\n    \"lodash-es\": \"^4.18.1\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"undici\": \"^7.30.1\",\n    \"qs\": \"^6.16.1\",\n    \"@opentelemetry/core\": \"^2.8.0\",\n    \"@babel/core\": \"^7.29.7\",\n    \"nanoid\": \"^3.3.18\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"sharp\": \"^0.35.5\",\n    \"body-parser\": \"^1.20.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"fflate\": \"^0.8.3\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"css-what\": \"^8.1.0\",\n    \"glob\": \"^14.0.6\",\n    \"postcss-selector-parser\": \"^6.1.5\",\n    \"seroval\": \"^1.6.10\",\n    \"vite\": \"^8.3.3\",\n    \"minimatch\": \"^11.0.8\",\n    \"zod\": \"^4.6.7\"\n  }\n}\n"
+      "manifestRaw": "{\n  \"name\": \"huseyindolcom\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"build\": \"next build\",\n    \"build:standalone\": \"next build && cp -r public .next/standalone/ && cp -r .next/static/* .next/standalone/.next/static/\",\n    \"start\": \"next start\",\n    \"start:standalone\": \"node .next/standalone/server.js\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"lighthouse\": \"lhci autorun\",\n    \"lighthouse:local\": \"mkdir -p reports && lighthouse http://localhost:3000 --output=html --output-path=./reports/lighthouse.html --chrome-flags='--headless --no-sandbox'\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@next/third-parties\": \"^16.3.8\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tailwindcss/typography\": \"^0.5.20\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"@vercel/analytics\": \"^2.0.1\",\n    \"@vercel/speed-insights\": \"^2.0.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"date-fns\": \"^4.4.0\",\n    \"framer-motion\": \"^14.0.0\",\n    \"gray-matter\": \"^4.0.3\",\n    \"html-react-parser\": \"^6.1.8\",\n    \"isomorphic-dompurify\": \"^4.4.0\",\n    \"js-yaml\": \"^5.4.2\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.6\",\n    \"next-mdx-remote\": \"^6.0.0\",\n    \"next-themes\": \"^0.4.6\",\n    \"nextjs-toploader\": \"^3.9.17\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"vite\": \"^8.4.4\",\n    \"zod\": \"^4.6.7\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@lhci/cli\": \"^0.15.1\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/js-yaml\": \"^4.0.9\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"beasties\": \"^0.5.4\",\n    \"critters\": \"npm:beasties@^0.5.4\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lighthouse\": \"^13.8.0\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"rehype-pretty-code\": \"^0.14.5\",\n    \"remark-gfm\": \"^4.0.1\",\n    \"shiki\": \"^4.5.0\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\",\n    \"web-vitals\": \"^6.2.2\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"ip-address\": \"^10.7.4\",\n    \"postcss\": \"^8.5.26\",\n    \"picomatch\": \"^4.0.4\",\n    \"flatted\": \"^3.4.2\",\n    \"basic-ftp\": \"^6.2.4\",\n    \"tmp\": \"^0.2.7\",\n    \"yaml\": \"^2.8.3\",\n    \"path-to-regexp\": \"^8.4.0\",\n    \"lodash\": \"^4.18.1\",\n    \"lodash-es\": \"^4.18.1\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"undici\": \"^7.30.1\",\n    \"qs\": \"^6.16.1\",\n    \"@opentelemetry/core\": \"^2.8.0\",\n    \"@babel/core\": \"^7.29.7\",\n    \"nanoid\": \"^3.3.18\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"sharp\": \"^0.35.5\",\n    \"body-parser\": \"^1.20.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"fflate\": \"^0.8.3\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"css-what\": \"^8.1.0\",\n    \"glob\": \"^14.0.6\",\n    \"postcss-selector-parser\": \"^6.1.5\",\n    \"seroval\": \"^1.6.10\",\n    \"vite\": \"^8.3.3\",\n    \"minimatch\": \"^11.0.8\",\n    \"zod\": \"^4.6.7\"\n  }\n}\n"
     },
     {
       "id": "elly-backend",
@@ -2491,21 +2208,11 @@
       "verifyCommand": "./mvnw -q -DskipTests compile",
       "deployCommand": "kubectl rollout restart deployment/elly-backend",
       "deployTarget": "Kubernetes / Server",
-      "lastScanAt": "2026-12-15T19:47:53.866Z",
+      "lastScanAt": "2026-12-15T20:25:20.533Z",
       "nextScanAt": "2026-12-16T17:30:00.000Z",
-      "lastDeployAt": null,
-      "status": "HEALTHY",
+      "lastDeployAt": "2026-12-15T20:25:20.533Z",
+      "status": "VULNERABLE",
       "packages": [
-        {
-          "name": "org.springframework.boot:spring-boot-starter-parent",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
-          "section": "maven",
-          "ecosystem": "Maven",
-          "status": "SAFE",
-          "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
-        },
         {
           "name": "org.springframework.boot:spring-boot-starter-actuator",
           "rawSpec": "3.5.16",
@@ -2518,8 +2225,8 @@
         },
         {
           "name": "io.micrometer:micrometer-registry-prometheus",
-          "rawSpec": "1.15.4",
-          "cleanVersion": "1.15.4",
+          "rawSpec": "1.15.12",
+          "cleanVersion": "1.15.12",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2528,8 +2235,8 @@
         },
         {
           "name": "io.micrometer:micrometer-tracing-bridge-brave",
-          "rawSpec": "1.5.4",
-          "cleanVersion": "1.5.4",
+          "rawSpec": "1.5.12",
+          "cleanVersion": "1.5.12",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2538,8 +2245,8 @@
         },
         {
           "name": "io.zipkin.reporter2:zipkin-reporter-brave",
-          "rawSpec": "3.5.1",
-          "cleanVersion": "3.5.1",
+          "rawSpec": "3.5.3",
+          "cleanVersion": "3.5.3",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2608,8 +2315,8 @@
         },
         {
           "name": "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
-          "rawSpec": "2.19.2",
-          "cleanVersion": "2.19.2",
+          "rawSpec": "2.21.7",
+          "cleanVersion": "2.21.7",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2648,8 +2355,8 @@
         },
         {
           "name": "org.projectlombok:lombok",
-          "rawSpec": "1.18.38",
-          "cleanVersion": "1.18.38",
+          "rawSpec": "1.18.46",
+          "cleanVersion": "1.18.46",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2705,6 +2412,19 @@
           "status": "SAFE",
           "vulnerabilityCount": 0,
           "recommendedSafeVersion": null
+        },
+        {
+          "name": "com.rabbitmq:amqp-client",
+          "rawSpec": "5.25.0",
+          "cleanVersion": "5.25.0",
+          "section": "lockfile",
+          "dependencyPath": "maven:compile",
+          "ecosystem": "Maven",
+          "status": "VULNERABLE",
+          "vulnerabilityCount": 10,
+          "recommendedSafeVersion": "5.36.1",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-mail",
@@ -2797,8 +2517,299 @@
           "recommendedSafeVersion": null
         }
       ],
-      "vulnerabilities": [],
-      "manifestRaw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\t<modelVersion>4.0.0</modelVersion>\n\t<parent>\n\t\t<groupId>org.springframework.boot</groupId>\n\t\t<artifactId>spring-boot-starter-parent</artifactId>\n\t\t<version>3.5.16</version>\n\t\t<relativePath/> <!-- lookup parent from repository -->\n\t</parent>\n\t<groupId>com.cms</groupId>\n\t<artifactId>elly</artifactId>\n\t<version>0.0.1-SNAPSHOT</version>\n\t<name>elly</name>\n\t<description>CMS project for Spring Boot</description>\n\t<url/>\n\t<licenses>\n\t\t<license/>\n\t</licenses>\n\t<developers>\n\t\t<developer/>\n\t</developers>\n\t<scm>\n\t\t<connection/>\n\t\t<developerConnection/>\n\t\t<tag/>\n\t\t<url/>\n\t</scm>\n\t<properties>\n\t\t<java.version>21</java.version>\n\t</properties>\n\t<dependencies>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-actuator</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-registry-prometheus</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- Distributed Tracing with Zipkin -->\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-tracing-bridge-brave</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.zipkin.reporter2</groupId>\n\t\t\t<artifactId>zipkin-reporter-brave</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-aop</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-validation</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-cache</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-redis</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>com.fasterxml.jackson.datatype</groupId>\n\t\t\t<artifactId>jackson-datatype-hibernate6</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-devtools</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-docker-compose</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.postgresql</groupId>\n\t\t\t<artifactId>postgresql</artifactId>\n\t\t\t<version>42.7.12</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t<artifactId>lombok</artifactId>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t<artifactId>mapstruct</artifactId>\n\t\t\t<version>1.6.3</version>\n\t\t</dependency>\n\n\t\t<!-- Hypersistence Utils for JSONB support -->\n\t\t<dependency>\n\t\t\t<groupId>io.hypersistence</groupId>\n\t\t\t<artifactId>hypersistence-utils-hibernate-63</artifactId>\n\t\t\t<version>3.15.4</version>\n\t\t</dependency>\n\n\t<dependency>\n\t\t<groupId>org.springdoc</groupId>\n\t\t<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n\t\t<version>2.9.0</version>\n\t</dependency>\n\n\t\t<!-- Email Module Dependencies -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-amqp</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-mail</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-thymeleaf</artifactId>\n\t\t</dependency>\n\n\t\t<!-- WebSocket + STOMP -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-websocket</artifactId>\n\t\t</dependency>\n\n\t\t<!-- HTML sanitization (XSS önleme) -->\n\t\t<dependency>\n\t\t\t<groupId>org.jsoup</groupId>\n\t\t\t<artifactId>jsoup</artifactId>\n\t\t\t<version>1.23.2</version>\n\t\t</dependency>\n\n\t\t<!-- Spring Security -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n\t\t</dependency>\n\n\t\t<!-- JWT -->\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-api</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-impl</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-jackson</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- CVE-2025-48924 (Uncontrolled Recursion) fix — springdoc/swagger-core transitively\n\t\t     pulls an older commons-lang3; pin explicitly to a patched version. -->\n\t\t<dependency>\n\t\t\t<groupId>org.apache.commons</groupId>\n\t\t\t<artifactId>commons-lang3</artifactId>\n\t\t\t<version>3.20.0</version>\n\t\t</dependency>\n\t</dependencies>\n\n\t<build>\n\t\t<plugins>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.apache.maven.plugins</groupId>\n\t\t\t\t<artifactId>maven-compiler-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<annotationProcessorPaths>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t\t<version>${lombok.version}</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok-mapstruct-binding</artifactId>\n\t\t\t\t\t\t\t<version>0.2.0</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t\t\t\t\t<artifactId>mapstruct-processor</artifactId>\n\t\t\t\t\t\t\t<version>1.6.3</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t</annotationProcessorPaths>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t\t<artifactId>spring-boot-maven-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<excludes>\n\t\t\t\t\t\t<exclude>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t</exclude>\n\t\t\t\t\t</excludes>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.sonarsource.scanner.maven</groupId>\n\t\t\t\t<artifactId>sonar-maven-plugin</artifactId>\n\t\t\t\t<version>4.0.0.4121</version>\n\t\t\t</plugin>\n\t\t</plugins>\n\t</build>\n</project>\n"
+      "vulnerabilities": [
+        {
+          "id": "GHSA-68mj-5wr7-6fgg",
+          "cveId": "CVE-2026-69219",
+          "aliases": [
+            "CVE-2026-69219"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "HIGH",
+          "cvssScore": 8.1,
+          "summary": "RabbitMQ Java client ValueReader: Oversized LongString/bytes length triggers OOM via unchecked allocation",
+          "details": "## Summary\n\n`ValueReader.readBytes()` allocates a byte array sized by a wire-declared content length without validating it against actual frame data. A malicious AMQP peer triggers OOM by declaring a ~2GB string/bytes field.\n\n## Vulnerable Code\n\n`src/main/java/com/rabbitmq/client/impl/ValueReader.java` lines 83-95:\n\n```java\nprivate static byte[] readBytes(final DataInputStream in) throws IOException {\n    final long contentLength = unsignedExtend(in.readInt());\n    if(contentLength < Integer.MAX_VALUE) {\n        final byte[] buffer = new byte[(int)contentLength];  // allocates before reading\n        in.readFully(buffer);\n        return buffer;\n    }\n}\n```\n\n## Attack Scenario\n\nA malicious AMQP server sends a LongString field (type tag 'S') with declared length `0x7FFFFFFE` (2,147,483,646). The check `contentLength < Integer.MAX_VALUE` passes. `new byte[2147483646]` attempts ~2GB allocation, causing `OutOfMemoryError` before `readFully()` attempts to read data.\n\nThe allocation size is attacker-controlled and is NOT validated against the frame size or `TruncatedInputStream` bounds. Exploitable pre-authentication via `connection.start` server-properties table.\n\n## Impact\n\nDenial of service via JVM `OutOfMemoryError`. Crashes the entire JVM.\n\n## CWE\n\nCWE-789: Memory Allocation with Excessive Size Value\n\n## Remediation\n\nValidate `contentLength` against the frame's remaining bytes or the negotiated max frame size (default 131,072) before allocating.",
+          "publishedAt": "2026-08-18T16:32:20Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-68mj-5wr7-6fgg",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2007",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2008",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/388209356c6478088efce4d8a07b68e73837a7a0",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/6a87a8dcdc8b4cc4b961a7cdd388276446e5dfb2",
+            "https://github.com/rabbitmq/rabbitmq-java-client"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-6g32-pxv4-2wfj",
+          "cveId": "CVE-2026-63337",
+          "aliases": [
+            "CVE-2026-63337"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "HIGH",
+          "cvssScore": 8.1,
+          "summary": "RabbitMQ Java client: Unvalidated Class.forName in JSON-RPC ProcedureDescription enables arbitrary class loading",
+          "details": "The JSON-RPC tools in `com.rabbitmq.tools.jsonrpc` perform `Class.forName(javaReturnType)` with `initialize=true` on class names received from untrusted AMQP messages, without any validation or allowlist.\n\n**Vulnerable code** (`ProcedureDescription.java:101-127`):\nWhen a `JsonRpcClient` connects, it calls `system.describe` and receives a service description from the AMQP queue. The response JSON includes `javaReturnType` fields that are reflectively set via `JSONUtil.tryFill()`, triggering `setJavaReturnType()` → `computeReturnTypeAsJavaClass()` → `Class.forName(javaReturnType)`.\n\n**Attack scenario:**\n1. Victim uses `JsonRpcClient` to connect to a JSON-RPC service via RabbitMQ\n2. Attacker (co-tenant on shared broker, or MITM) intercepts the `system.describe` request\n3. Attacker responds with crafted `javaReturnType` values\n4. Victim's client calls `Class.forName(attackerInput)` with default `initialize=true`\n5. Static initializers of attacker-specified classes execute in victim's JVM\n\nAdditionally, the loaded class from `getReturnType()` is passed to `mapper.parse(replyStr, expectedType)` at `JsonRpcClient.java:168`, potentially enabling type-confusion.\n\n**Recommended fix:** Use `Class.forName(javaReturnType, false, classLoader)` to prevent static initializer execution, or add an allowlist of permitted return types.\n\n**CWE:** CWE-470\n\n---\n\n**Reply from reporter (2026-06-29):** Thanks for the quick turnaround. Fix looks good. Looking forward to the CVE assignment.",
+          "publishedAt": "2026-08-18T16:32:29Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-6g32-pxv4-2wfj",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2000",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2002",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/0032f75f9dc3df847f94b2b85a16119250bf63cb",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/9f8e7efd0c648f235dc0e96232ae7efa75ea4fa8",
+            "https://github.com/rabbitmq/rabbitmq-java-client"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-93j5-89vc-pph4",
+          "cveId": "CVE-2026-69220",
+          "aliases": [
+            "CVE-2026-69220"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "HIGH",
+          "cvssScore": 8.1,
+          "summary": "RabbitMQ Java client ValueReader: Unbounded recursive table/array nesting causes StackOverflowError DoS",
+          "details": "## Summary\n\n`ValueReader.readTable()` and `readArray()` recursively call `readFieldValue()` with no depth limit. A malicious AMQP peer can crash the client JVM by sending a deeply nested table structure.\n\n## Vulnerable Code\n\n`src/main/java/com/rabbitmq/client/impl/ValueReader.java` lines 139-155 and 237-249:\n\n```java\nprivate static Map<String, Object> readTable(DataInputStream in) throws IOException {\n    long tableLength = unsignedExtend(in.readInt());\n    // ...\n    while(tableIn.available() > 0) {\n        String name = readShortstr(tableIn);\n        Object value = readFieldValue(tableIn);  // recursive call\n    }\n}\n\nstatic Object readFieldValue(DataInputStream in) throws IOException {\n    switch(in.readUnsignedByte()) {\n      case 'F': value = readTable(in);  // mutual recursion\n      case 'A': value = readArray(in);  // mutual recursion\n    }\n}\n```\n\n## Attack Scenario\n\nA malicious AMQP server (or MitM) sends a `connection.start` frame with ~580 levels of nested tables. Each level costs ~7 bytes (4-byte length + 1-byte key length + 1-byte key + 1-byte type tag), totaling ~4060 bytes within the 131,072 byte max frame size. With the default JVM stack (~512KB, ~864 bytes/frame), this triggers `StackOverflowError`, killing the I/O thread.\n\nExploitable pre-authentication since `connection.start` is the very first server frame.\n\n## Impact\n\nDenial of service. `StackOverflowError` kills the client I/O thread.\n\n## CWE\n\nCWE-674: Uncontrolled Recursion\n\n## Remediation\n\nAdd a depth counter to `readTable`/`readArray`/`readFieldValue` and throw `MalformedFrameException` when exceeding a threshold (e.g., 32).",
+          "publishedAt": "2026-08-18T16:32:12Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-93j5-89vc-pph4",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2007",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2008",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/09af76fce136f3136931654a0a1d43095c80e2f0",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/db89e34809fbc6ba4e946615f297f3684ccd0acc",
+            "https://github.com/rabbitmq/rabbitmq-java-client"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-jh4v-gfqj-7rhx",
+          "cveId": "CVE-2026-75516",
+          "aliases": [
+            "CVE-2026-75516"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "HIGH",
+          "cvssScore": 8.1,
+          "summary": "RabbitMQ Java client has frame-level OOM: Math.min(maxInboundMessageBodySize, 0) defeats frame size enforcement",
+          "details": "## Vulnerability\n\nIn `AMQConnection.java` (line 435-436), after `Connection.Tune` negotiation, the frame-max limit is set via:\n\n```java\n_frameHandler.setFrameMax(\n    Math.min(this.maxInboundMessageBodySize, frameMax));\n```\n\nWhen `frameMax = 0` (meaning \"unlimited\" per AMQP spec), `Math.min(67108864, 0) = 0`. This value is then passed to `Utils.framePayloadLimit(0)` which returns `Integer.MAX_VALUE` (line 77-79 of Utils.java):\n\n```java\nstatic int framePayloadLimit(int frameMax) {\n    if (frameMax <= 0) {\n      return Integer.MAX_VALUE;\n    }\n    // ...\n}\n```\n\nThis completely defeats the `maxInboundMessageBodySize` protection (default 64MB) at the frame level.\n\n## Attack Scenario\n\nA malicious AMQP server (or MITM) sends `Connection.Tune` with `frameMax=0`:\n\n1. Client defaults: `requestedFrameMax = 0` (`ConnectionFactory.DEFAULT_FRAME_MAX`, line 82)\n2. `negotiatedMaxValue(0, 0)` = `Math.max(0, 0)` = 0 (line 673-676)\n3. `Math.min(maxInboundMessageBodySize, 0)` = 0 — **64MB cap defeated**\n4. `framePayloadLimit(0)` = `Integer.MAX_VALUE` — no frame size enforcement\n5. Attacker sends a single frame with `frameSize = 0x1FFFFFFF` (~500MB)\n6. `Frame.readFrom()` (line 135) executes `new byte[frameSize]` — **OOM crash**\n\nThe frame does not need to be a body frame — method frames, header frames, or heartbeat frames with a crafted size field all trigger the allocation before any content-level check fires.\n\n## Root Cause\n\nThe AMQP spec uses `frameMax=0` to mean \"unlimited\", but `Math.min` treats it as the integer value zero. The intent of line 435-436 was to take the smaller of the two limits, but when one limit uses 0-means-unlimited semantics, `Math.min` always selects the zero, disabling the other limit.\n\n## Impact\n\n- **Default configuration is vulnerable**: Both `requestedFrameMax` (client) and legitimate servers' `frameMax` in Tune may be 0\n- **Single-frame OOM**: One malicious frame triggers up to ~2GB allocation (`Integer.MAX_VALUE` bytes)\n- **Bypasses existing protection**",
+          "publishedAt": "2026-09-17T14:52:21Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-jh4v-gfqj-7rhx",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-75516",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2015",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2016",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/6d7c2bfe89796ca34d3531098fb59dd657fea39e",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/e7f10bf99aee103dd9f64b3e52a725fc9f9d3763"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-5m9f-rphj-c435",
+          "cveId": "CVE-2026-63336",
+          "aliases": [
+            "CVE-2026-63336"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "MEDIUM",
+          "cvssScore": 5.8,
+          "summary": "RabbitMQ Java client: TrustEverythingTrustManager used by default in useSslProtocol() enables MITM",
+          "details": "## Vulnerability Summary\n\n`com.rabbitmq.client.TrustEverythingTrustManager` accepts ANY TLS certificate (including null chains) and is used as the default trust manager when calling `ConnectionFactory.useSslProtocol()` without arguments. Combined with hostname verification being disabled by default, this enables trivial man-in-the-middle attacks.\n\n## Affected Components\n\n- `com.rabbitmq.client.TrustEverythingTrustManager` — accepts any certificate\n- `com.rabbitmq.client.ConnectionFactory.useSslProtocol()` — uses TrustEverythingTrustManager\n- Hostname verification disabled by default (`enableHostnameVerification()` must be called explicitly)\n- `com.rabbitmq.client.ConnectionFactory.getPassword()` — returns plaintext with no redaction\n- Default port 5672 (plaintext) with PLAIN SASL — credentials sent unencrypted\n\n## POC (Verified on Java 21, amqp-client 5.25.0)\n\n```java\n// TrustEverythingTrustManager accepts ANY certificate including null\nTrustEverythingTrustManager tm = new TrustEverythingTrustManager();\ntm.checkServerTrusted(null, \"RSA\");  // No exception — accepts null cert chain\ntm.getAcceptedIssuers();  // Returns empty array — trusts all CAs\n\n// ConnectionFactory defaults\nConnectionFactory factory = new ConnectionFactory();\nfactory.useSslProtocol();  // Uses TrustEverythingTrustManager internally\n// enableHostnameVerification() NOT called by default\n\n// Credential exposure\nfactory.setPassword(\"secret_password_123\");\nfactory.getPassword();  // Returns \"secret_password_123\" — no redaction\n\n// Default plaintext port\nfactory.getPort();  // 5672 (plaintext, not 5671/TLS)\n\n// PLAIN SASL sends cleartext credentials\nPlainMechanism pm = new PlainMechanism();\n// handleChallenge() sends username+password in cleartext\n```\n\n## Attack Scenarios\n\n1. **MITM**: Attacker presents self-signed cert → `TrustEverythingTrustManager` accepts it → all RabbitMQ traffic intercepted\n2. **Credential theft**: Default plaintext port (5672) + PLAIN SASL = credentials readable on network\n3. **D",
+          "publishedAt": "2026-08-18T16:32:59Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-5m9f-rphj-c435",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/1999",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2001",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/1e7deb2e6020c9793a81385a53ea378ec63b9339",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/a4bf571dd368765baaa9cecfae68ce09f1bdcc01",
+            "https://github.com/rabbitmq/rabbitmq-java-client"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-7822-rcf6-97fx",
+          "cveId": "CVE-2026-106122",
+          "aliases": [
+            "CVE-2026-106122"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "MEDIUM",
+          "cvssScore": 5.8,
+          "summary": "RabbitMQ: Malformed UTF-8 in shortstr properties permanently disables RPC consumers",
+          "details": "### Summary\n\nA single AMQP message with malformed UTF-8 in a shortstr property (for example `correlation-id`) can permanently disable a Java client RPC consumer.\n\nThe client decodes malformed bytes into U+FFFD replacement characters. Each of those re-encodes to 3 bytes, so a 255-byte property becomes 765 bytes (over the 255-byte shortstr limit). When the application echoes that value back, as the documented RPC pattern does, the encoder throws an unchecked `IllegalArgumentException`. That kills the consumer loop or tears down the channel.\n\nThe message is never acknowledged, so the broker requeues it and it disables the next consumer that picks it up. Recovery does not help; the service stays down until an operator manually purges the queue.\n\nIn short: the decoder produces values the encoder rejects, and any client permitted to *use* an RPC service can permanently destroy it for everyone.\n\n### Details\n\n`ValueReader.readShortstr` decodes with `new String(b, StandardCharsets.UTF_8)`, which silently substitutes U+FFFD for malformed input:\n\nhttps://github.com/rabbitmq/rabbitmq-java-client/blob/main/src/main/java/com/rabbitmq/client/impl/ValueReader.java#L69-L75\n\n`ValueWriter.writeShortstr` then rejects the result with an unchecked exception:\n\nhttps://github.com/rabbitmq/rabbitmq-java-client/blob/main/src/main/java/com/rabbitmq/client/impl/ValueWriter.java#L44-L56\n\nSo a value the library itself produced cannot be passed back to the library. Any shortstr property that arrives from the wire and is echoed back (`correlation-id`, `reply-to` used as a routing key, `message-id`, `type`, `app-id`) is affected.\n\nTwo consumption paths are impacted:\n\n1. **`RpcServer.mainloop()`** catches only `InterruptedException` and `ShutdownSignalException`, so the exception escapes and the loop thread dies silently:\n   https://github.com/rabbitmq/rabbitmq-java-client/blob/main/src/main/java/com/rabbitmq/client/RpcServer.java#L109-L129\n\n2. **The pattern in the official tutorial** (`basicConsume",
+          "publishedAt": "2026-10-07T20:25:29Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-7822-rcf6-97fx",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-106122",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2065",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/b8bd750fa8c90690e859b18d6343b34421309020",
+            "https://github.com/rabbitmq/rabbitmq-java-client",
+            "https://github.com/rabbitmq/rabbitmq-java-client/releases/tag/v5.36.0"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-cqgh-8p3p-mx4m",
+          "cveId": "CVE-2026-106121",
+          "aliases": [
+            "CVE-2026-106121"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "MEDIUM",
+          "cvssScore": 5.8,
+          "summary": "RabbitMQ: JSONReader in the default JSON-RPC mapper never terminates on truncated input, causing DoS",
+          "details": "## Summary\n\n`com.rabbitmq.tools.json.JSONReader.read()` never returns when its input ends inside a quoted string or a `//` line comment. Both scanners walk the input with `StringCharacterIterator.next()` but only compare against a delimiter, so once the iterator reaches `CharacterIterator.DONE` (`￿`) they loop forever. The string scanner (`string()`, line 210, `while (c != sep)`) also appends `￿` to a `StringBuilder` every iteration, so it fills the heap and throws `OutOfMemoryError`, taking down the JVM. The comment scanner (`skipWhiteSpace()`, lines 89-92, `while (c != '\\n')`) pins a thread at 100% CPU with no allocation.\n\nThis is reachable with a single message. `JsonRpcServer` and `JsonRpcClient` fall back to `DefaultJsonRpcMapper` whenever no mapper is passed (`JsonRpcServer.java:84` and `:114`, `JsonRpcClient.java:186`), and that mapper hands the raw message body straight to `JSONReader.read()` (`DefaultJsonRpcMapper.java:42` for the server request, `:52` for the client reply). A caller that can publish to the RPC request queue hangs the server; a malicious or MITM'd JSON-RPC service does the same to a client.\n\n## Proof of concept\n\nAgainst `amqp-client` 5.36.0 from Maven Central:\n\n```java\nimport com.rabbitmq.tools.jsonrpc.DefaultJsonRpcMapper;\n\npublic class Poc {\n    public static void main(String[] args) {\n        DefaultJsonRpcMapper mapper = new DefaultJsonRpcMapper();\n        mapper.parse(\"{\\\"method\\\":\\\"x\", String.class); // unterminated string\n        // mapper.parse(\"//\", String.class);           // unterminated // comment\n        System.out.println(\"unreachable\");\n    }\n}\n```\n\n`java -Xmx64m -cp amqp-client-5.36.0.jar:. Poc` throws `OutOfMemoryError: Java heap space` in about 0.1s and never prints. Swapping in the `//` line spins at 100% CPU and never returns. A well-formed body such as `{\"method\":\"x\"}` returns immediately.\n\n## Impact\n\nAvailability. One small, unauthenticated message stops a JSON-RPC endpoint: the unterminated string exhausts the heap, t",
+          "publishedAt": "2026-10-07T20:42:33Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-cqgh-8p3p-mx4m",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-106121",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2100",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/25fad817291feff3195c32620117d295598f8b41",
+            "https://github.com/rabbitmq/rabbitmq-java-client",
+            "https://github.com/rabbitmq/rabbitmq-java-client/releases/tag/v5.37.0"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-h6w7-qmcm-q6xr",
+          "cveId": "CVE-2026-106123",
+          "aliases": [
+            "CVE-2026-106123"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "MEDIUM",
+          "cvssScore": 5.8,
+          "summary": "RabbitMQ Java client: plaintext broker credentials leaked in exception message from ConnectionFactoryConfigurator.load()",
+          "details": "### Summary\nWhen property-file/Map-based `ConnectionFactory` setup fails while parsing the `uri` key, the library wraps the underlying exception with the raw connection string — including the plaintext username and password — baked verbatim into the new exception's message.\n\n### Details\n`ConnectionFactoryConfigurator.load(ConnectionFactory, Map<String,String>, String)` (`src/main/java/com/rabbitmq/client/ConnectionFactoryConfigurator.java`, lines 142-155):\n\n    String uri = properties.get(prefix + \"uri\");\n    if (uri != null) {\n        try {\n            cf.setUri(uri);\n        } catch (URISyntaxException e) {\n            throw new IllegalArgumentException(\"Error while setting AMQP URI: \" + uri, e);\n        } catch (NoSuchAlgorithmException e) {\n            throw new IllegalArgumentException(\"Error while setting AMQP URI: \" + uri, e);\n        } catch (KeyManagementException e) {\n            throw new IllegalArgumentException(\"Error while setting AMQP URI: \" + uri, e);\n        }\n    }\n\n`uri` is the full AMQP URI — `amqp(s)://username:password@host:port/vhost` — concatenated verbatim into the exception message on any of the three catch branches. No masking/redaction exists anywhere in this class or in `ConnectionFactory.setUri()`. This is the library's documented Spring-Boot/ops-config entry point (`ConnectionFactory.load(...)`, available since 4.4.0), not obscure internal code.\n\nRabbitMQ's own AMQP URI spec (rabbitmq.com/docs/uri-spec) explicitly warns the password \"should avoid leaking... the full URI should not appear in exception messages or log records.\" A sibling method twenty lines away (`ConnectionFactory.setUri(URI)`) already avoids this exact mistake for a different malformed-URI case — this path wasn't caught by that same care.\n\nNote: `KeyManagementException` is declared in the throws clause but not actually reachable via the current `setUri(String)` → `setUri(URI)` call chain — the two real, reachable leak surfaces are the `URISyntaxException` branch (trivi",
+          "publishedAt": "2026-10-07T16:19:22Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-h6w7-qmcm-q6xr",
+            "https://nvd.nist.gov/vuln/detail/CVE-2026-106123",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/2052",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/daca1875cdb8b8c0acce78f71103b21a05478446",
+            "https://github.com/rabbitmq/rabbitmq-java-client",
+            "https://github.com/rabbitmq/rabbitmq-java-client/releases/tag/v5.35.0"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-qx7j-jv8m-fppr",
+          "cveId": "CVE-2026-63335",
+          "aliases": [
+            "CVE-2026-63335"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "MEDIUM",
+          "cvssScore": 5.8,
+          "summary": "RabbitMQ Java client malformed body frame triggers raw command assembler exception",
+          "details": "### Summary\nRabbitMQ Java Client's inbound AMQP command assembly accepts a content header declaring a small body and then processes a larger body frame by throwing a raw `UnsupportedOperationException` from `CommandAssembler`. A broker peer that the client has connected to can use this malformed frame sequence to fail frame processing and tear down the client connection instead of receiving a clean protocol-level malformed-frame error. \n\nThis was discovered based on an existing vulnerability CVE-2017-15699.\n\n### Details\nInbound frames enter the client through `SocketFrameHandler.readFrame`, which returns frames parsed from the peer-controlled input stream (`src/main/java/com/rabbitmq/client/impl/SocketFrameHandler.java:197`). `AMQConnection.MainLoop` reads each frame (`src/main/java/com/rabbitmq/client/impl/AMQConnection.java:692`) and dispatches non-zero-channel frames to the channel while the connection is open (`src/main/java/com/rabbitmq/client/impl/AMQConnection.java:748` and `src/main/java/com/rabbitmq/client/impl/AMQConnection.java:766`). The channel then passes the frame to the current command assembler through `AMQChannel.handleFrame` and `AMQCommand.handleFrame` (`src/main/java/com/rabbitmq/client/impl/AMQChannel.java:121`, `src/main/java/com/rabbitmq/client/impl/AMQCommand.java:114`). When a content-bearing method is followed by a content header, `CommandAssembler.consumeHeaderFrame` records the header's declared body size in `remainingBodyBytes` after only checking it against the configured maximum (`src/main/java/com/rabbitmq/client/impl/CommandAssembler.java:126` through `src/main/java/com/rabbitmq/client/impl/CommandAssembler.java:139`). The body-frame path subtracts the received payload length from that remaining count before validating that the payload fits (`src/main/java/com/rabbitmq/client/impl/CommandAssembler.java:145` through `src/main/java/com/rabbitmq/client/impl/CommandAssembler.java:149`), so a body frame larger than the declared size driv",
+          "publishedAt": "2026-08-18T16:32:42Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-qx7j-jv8m-fppr",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/1959",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/1960",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/31735344d9f9dfc53740b67f06e560e8846b9322",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/abd6d60d4e2bfc1a327dc90ab246b2e8aca1f33b",
+            "https://github.com/rabbitmq/rabbitmq-java-client"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        },
+        {
+          "id": "GHSA-5xwg-cfvj-gff5",
+          "cveId": "CVE-2026-61634",
+          "aliases": [
+            "CVE-2026-61634"
+          ],
+          "packageName": "com.rabbitmq:amqp-client",
+          "ecosystem": "Maven",
+          "installedVersion": "5.25.0",
+          "fixedVersion": "5.36.1",
+          "severity": "LOW",
+          "cvssScore": 3.3,
+          "summary": "RabbitMQ Java client accepts broker frames larger than the negotiated AMQP frame_max",
+          "details": "## Summary\nThe max body size was enforced to patch CVE-2023-46120, but even though that limit still works, the frame size itself still exceeds the given max size. \n\n## Root cause\nThe Java client records the AMQP 0-9-1 `frame_max` negotiated during connection tuning, but the socket inbound frame reader continues to validate broker-controlled payload lengths against the much larger `maxInboundMessageBodySize` limit. A broker peer can therefore send a method frame whose payload is larger than the negotiated `frame_max`, have it allocated and decoded, and complete the connection handshake instead of being rejected as a protocol violation.\n\n*Reported by Team Atlanta.*",
+          "publishedAt": "2026-08-18T16:36:29Z",
+          "references": [
+            "https://github.com/rabbitmq/rabbitmq-java-client/security/advisories/GHSA-5xwg-cfvj-gff5",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/1994",
+            "https://github.com/rabbitmq/rabbitmq-java-client/pull/1995",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/08790f09686173eb17b48d08a25edcb32e71a591",
+            "https://github.com/rabbitmq/rabbitmq-java-client/commit/b491075f42e89967610c40beded68d3680cfd472",
+            "https://github.com/rabbitmq/rabbitmq-java-client"
+          ],
+          "isDirect": false,
+          "dependencySection": "lockfile",
+          "dependencyPath": "maven:compile",
+          "upgradeRisk": "MINOR_VERIFY",
+          "upgradeRiskReason": "Minor Sürüm Güncellemesi (5.25.0 -> 5.36.1)."
+        }
+      ],
+      "manifestRaw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\t<modelVersion>4.0.0</modelVersion>\n\t<parent>\n\t\t<groupId>org.springframework.boot</groupId>\n\t\t<artifactId>spring-boot-starter-parent</artifactId>\n\t\t<version>3.5.16</version>\n\t\t<relativePath/> <!-- lookup parent from repository -->\n\t</parent>\n\t<groupId>com.cms</groupId>\n\t<artifactId>elly</artifactId>\n\t<version>0.0.1-SNAPSHOT</version>\n\t<name>elly</name>\n\t<description>CMS project for Spring Boot</description>\n\t<url/>\n\t<licenses>\n\t\t<license/>\n\t</licenses>\n\t<developers>\n\t\t<developer/>\n\t</developers>\n\t<scm>\n\t\t<connection/>\n\t\t<developerConnection/>\n\t\t<tag/>\n\t\t<url/>\n\t</scm>\n\t<properties>\n\t\t<java.version>21</java.version>\n\t\t<log4j2.version>2.25.5</log4j2.version>\n\t\t<tomcat.version>10.1.59</tomcat.version>\n\t\t<spring-framework.version>7.0.9</spring-framework.version>\n\t\t<netty.version>4.1.137.Final</netty.version>\n\t\t<jackson-bom.version>2.21.7</jackson-bom.version>\n\t</properties>\n\t<dependencies>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-actuator</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-registry-prometheus</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- Distributed Tracing with Zipkin -->\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-tracing-bridge-brave</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.zipkin.reporter2</groupId>\n\t\t\t<artifactId>zipkin-reporter-brave</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-aop</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-validation</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-cache</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-redis</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>com.fasterxml.jackson.datatype</groupId>\n\t\t\t<artifactId>jackson-datatype-hibernate6</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-devtools</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-docker-compose</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.postgresql</groupId>\n\t\t\t<artifactId>postgresql</artifactId>\n\t\t\t<version>42.7.12</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t<artifactId>lombok</artifactId>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t<artifactId>mapstruct</artifactId>\n\t\t\t<version>1.6.3</version>\n\t\t</dependency>\n\n\t\t<!-- Hypersistence Utils for JSONB support -->\n\t\t<dependency>\n\t\t\t<groupId>io.hypersistence</groupId>\n\t\t\t<artifactId>hypersistence-utils-hibernate-63</artifactId>\n\t\t\t<version>3.15.4</version>\n\t\t</dependency>\n\n\t<dependency>\n\t\t<groupId>org.springdoc</groupId>\n\t\t<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n\t\t<version>2.9.0</version>\n\t</dependency>\n\n\t\t<!-- Email Module Dependencies -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-amqp</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-mail</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-thymeleaf</artifactId>\n\t\t</dependency>\n\n\t\t<!-- WebSocket + STOMP -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-websocket</artifactId>\n\t\t</dependency>\n\n\t\t<!-- HTML sanitization (XSS önleme) -->\n\t\t<dependency>\n\t\t\t<groupId>org.jsoup</groupId>\n\t\t\t<artifactId>jsoup</artifactId>\n\t\t\t<version>1.23.2</version>\n\t\t</dependency>\n\n\t\t<!-- Spring Security -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n\t\t</dependency>\n\n\t\t<!-- JWT -->\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-api</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-impl</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-jackson</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- CVE-2025-48924 (Uncontrolled Recursion) fix — springdoc/swagger-core transitively\n\t\t     pulls an older commons-lang3; pin explicitly to a patched version. -->\n\t\t<dependency>\n\t\t\t<groupId>org.apache.commons</groupId>\n\t\t\t<artifactId>commons-lang3</artifactId>\n\t\t\t<version>3.20.0</version>\n\t\t</dependency>\n\t</dependencies>\n\n\t<build>\n\t\t<plugins>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.apache.maven.plugins</groupId>\n\t\t\t\t<artifactId>maven-compiler-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<annotationProcessorPaths>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t\t<version>${lombok.version}</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok-mapstruct-binding</artifactId>\n\t\t\t\t\t\t\t<version>0.2.0</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t\t\t\t\t<artifactId>mapstruct-processor</artifactId>\n\t\t\t\t\t\t\t<version>1.6.3</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t</annotationProcessorPaths>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t\t<artifactId>spring-boot-maven-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<excludes>\n\t\t\t\t\t\t<exclude>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t</exclude>\n\t\t\t\t\t</excludes>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.sonarsource.scanner.maven</groupId>\n\t\t\t\t<artifactId>sonar-maven-plugin</artifactId>\n\t\t\t\t<version>4.0.0.4121</version>\n\t\t\t</plugin>\n\t\t</plugins>\n\t</build>\n</project>\n"
     },
     {
       "id": "elly-mobile-app",
@@ -2816,7 +2827,7 @@
       "verifyCommand": "flutter analyze --no-fatal-infos && flutter test",
       "deployCommand": "gh workflow run release-mobile.yml",
       "deployTarget": "GitHub Actions",
-      "lastScanAt": "2026-12-15T19:47:53.866Z",
+      "lastScanAt": "2026-12-15T20:25:20.540Z",
       "nextScanAt": "2026-12-16T17:30:00.000Z",
       "lastDeployAt": null,
       "status": "HEALTHY",
@@ -2824,7 +2835,7 @@
         {
           "name": "cupertino_icons",
           "rawSpec": "^1.0.8",
-          "cleanVersion": "1.0.8",
+          "cleanVersion": "1.0.9",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2854,7 +2865,7 @@
         {
           "name": "provider",
           "rawSpec": "^6.1.5+1",
-          "cleanVersion": "6.1.5",
+          "cleanVersion": "6.1.5+1",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2934,7 +2945,7 @@
         {
           "name": "url_launcher",
           "rawSpec": "^6.3.2",
-          "cleanVersion": "6.3.2",
+          "cleanVersion": "6.3.3",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2954,7 +2965,7 @@
         {
           "name": "flutter_webrtc",
           "rawSpec": "1.6.2+hotfix.4",
-          "cleanVersion": "1.6.2",
+          "cleanVersion": "1.6.2+hotfix.4",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -3029,6 +3040,266 @@
     }
   ],
   "remediationHistory": [
+    {
+      "id": "nightly-rem-1797366320534-8p78",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "com.fasterxml.jackson.core:jackson-databind",
+      "fromVersion": "2.21.4",
+      "toSafeVersion": "2.21.7",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-91777",
+        "CVE-2026-68497",
+        "CVE-2026-91776",
+        "CVE-2026-59889",
+        "CVE-2026-54515",
+        "CVE-2026-83557",
+        "GHSA-mhm7-754m-9p8w",
+        "CVE-2026-77310",
+        "CVE-2026-19032"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] com.fasterxml.jackson.core:jackson-databind (2.21.4 -> 2.21.7)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320534-hegb",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "com.fasterxml.jackson.core:jackson-core",
+      "fromVersion": "2.21.4",
+      "toSafeVersion": "2.21.7",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-89425",
+        "CVE-2026-89407"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] com.fasterxml.jackson.core:jackson-core (2.21.4 -> 2.21.7)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320534-k1qp",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "io.netty:netty-codec",
+      "fromVersion": "4.1.135.Final",
+      "toSafeVersion": "4.1.136.Final",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-59901"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] io.netty:netty-codec (4.1.135.Final -> 4.1.136.Final)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320534-negf",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "io.netty:netty-handler",
+      "fromVersion": "4.1.135.Final",
+      "toSafeVersion": "4.1.137.Final",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-75595",
+        "CVE-2026-75596"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] io.netty:netty-handler (4.1.135.Final -> 4.1.137.Final)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320534-9q1t",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "org.springframework:spring-webmvc",
+      "fromVersion": "6.2.19",
+      "toSafeVersion": "7.0.9",
+      "upgradeRisk": "BREAKING_MAJOR",
+      "cveIds": [
+        "CVE-2026-47890",
+        "CVE-2026-47884"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] org.springframework:spring-webmvc (6.2.19 -> 7.0.9)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320533-qeym",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "org.springframework:spring-web",
+      "fromVersion": "6.2.19",
+      "toSafeVersion": "7.0.9",
+      "upgradeRisk": "BREAKING_MAJOR",
+      "cveIds": [
+        "CVE-2026-59281"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] org.springframework:spring-web (6.2.19 -> 7.0.9)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320533-4ryj",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "org.apache.tomcat.embed:tomcat-embed-core",
+      "fromVersion": "10.1.55",
+      "toSafeVersion": "10.1.59",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-65905",
+        "CVE-2026-65637",
+        "CVE-2026-65182",
+        "CVE-2026-68525",
+        "CVE-2026-55276",
+        "CVE-2026-53404",
+        "CVE-2026-55956"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] org.apache.tomcat.embed:tomcat-embed-core (10.1.55 -> 10.1.59)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797366320533-rd86",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-15T20:25:20.533Z",
+      "packageName": "org.apache.logging.log4j:log4j-api",
+      "fromVersion": "2.24.3",
+      "toSafeVersion": "2.25.5",
+      "upgradeRisk": "MINOR_VERIFY",
+      "cveIds": [
+        "CVE-2026-49844"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "6d29df6",
+      "prUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] org.apache.logging.log4j:log4j-api (2.24.3 -> 2.25.5)",
+        "[BuildAndVerify] ./mvnw -q -DskipTests compile + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797365911604-ypsd",
+      "projectId": "elly-tenant",
+      "projectName": "elly-tenant (huseyindolcom)",
+      "timestamp": "2026-12-15T20:18:31.604Z",
+      "packageName": "lighthouse",
+      "fromVersion": "13.5.0",
+      "toSafeVersion": "13.8.0",
+      "upgradeRisk": "MINOR_VERIFY",
+      "cveIds": [],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "413fafd",
+      "prUrl": "https://github.com/huseyindol/huseyindolcom/commit/413fafd9f1598fefd2f238fc1d7c0b392bdb1330",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] lighthouse (13.5.0 -> 13.8.0)",
+        "[BuildAndVerify] bun run lint && bun run type-check && bun run format:check + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/huseyindolcom/commit/413fafd9f1598fefd2f238fc1d7c0b392bdb1330"
+      ]
+    },
+    {
+      "id": "nightly-rem-1797365911604-ni6d",
+      "projectId": "elly-tenant",
+      "projectName": "elly-tenant (huseyindolcom)",
+      "timestamp": "2026-12-15T20:18:31.604Z",
+      "packageName": "vite",
+      "fromVersion": "8.3.2",
+      "toSafeVersion": "8.3.3",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-112942",
+        "CVE-2026-112943",
+        "CVE-2026-112944",
+        "CVE-2026-112946",
+        "CVE-2026-112947",
+        "CVE-2026-112945"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "413fafd",
+      "prUrl": "https://github.com/huseyindol/huseyindolcom/commit/413fafd9f1598fefd2f238fc1d7c0b392bdb1330",
+      "autoMergedToMain": true,
+      "logs": [
+        "[NightlyFullTreeScan] vite (8.3.2 -> 8.3.3)",
+        "[BuildAndVerify] bun run lint && bun run type-check && bun run format:check + production build -> PASSED",
+        "[GitPush] https://github.com/huseyindol/huseyindolcom/commit/413fafd9f1598fefd2f238fc1d7c0b392bdb1330"
+      ]
+    },
     {
       "id": "nightly-rem-1797364073866-iyhk",
       "projectId": "elly-tenant",
@@ -6077,6 +6348,388 @@
     }
   ],
   "scanHistory": [
+    {
+      "id": "scan-run-1797366320540-py6h",
+      "timestamp": "2026-12-15T20:25:20.540Z",
+      "dateKey": "2026-12-15",
+      "trigger": "SCHEDULED_CRON",
+      "triggerLabel": "Her Akşam 20:30 Otonom Tam Ağaç Tarama, Build & Deploy (GitHub Actions)",
+      "outcome": "ISSUES_REMAINING",
+      "verdictTitle": "12 Zafiyet Kaldı (10 Paket Güncellendi)",
+      "dailyNote": "4 repoda tam ağaç taraması (43 bulgu) -> 10 paket güncellendi ve build/deploy doğrulandı; kalan zafiyet: 12.",
+      "notes": [
+        "elly-admin: 0 -> 0 zafiyet (Yükseltilen: 0, Deploy: NOT_REQUIRED)",
+        "elly-tenant (huseyindolcom): 8 -> 2 zafiyet (Yükseltilen: 2, Deploy: SUCCESS)",
+        "elly-backend: 35 -> 10 zafiyet (Yükseltilen: 8, Deploy: SUCCESS)",
+        "elly-mobile-app: 0 -> 0 zafiyet (Yükseltilen: 0, Deploy: NOT_REQUIRED)"
+      ],
+      "scannedProjectsCount": 4,
+      "totalPackagesScanned": 254,
+      "detectedVulnCount": 43,
+      "detectedPackageCount": 11,
+      "fixedPackageCount": 10,
+      "remainingVulnCount": 12,
+      "projectSummaries": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "ecosystem": "npm",
+          "totalPackages": 93,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "ecosystem": "npm",
+          "totalPackages": 115,
+          "detectedVulnCount": 8,
+          "fixedPackageCount": 2,
+          "remainingVulnCount": 2,
+          "status": "VULNERABLE"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "ecosystem": "Maven",
+          "totalPackages": 30,
+          "detectedVulnCount": 35,
+          "fixedPackageCount": 8,
+          "remainingVulnCount": 10,
+          "status": "VULNERABLE"
+        },
+        {
+          "projectId": "elly-mobile-app",
+          "projectName": "elly-mobile-app",
+          "ecosystem": "Pub",
+          "totalPackages": 16,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        }
+      ],
+      "findings": [
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "vite",
+          "installedVersion": "8.3.2",
+          "recommendedSafeVersion": "8.3.3",
+          "cveIds": [
+            "CVE-2026-112942",
+            "CVE-2026-112943",
+            "CVE-2026-112944",
+            "CVE-2026-112946",
+            "CVE-2026-112947",
+            "CVE-2026-112945"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "extract-zip",
+          "installedVersion": "2.0.1",
+          "recommendedSafeVersion": null,
+          "cveIds": [
+            "CVE-2026-19693",
+            "CVE-2026-56876"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": false
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.apache.logging.log4j:log4j-api",
+          "installedVersion": "2.24.3",
+          "recommendedSafeVersion": "2.25.5",
+          "cveIds": [
+            "CVE-2026-49844"
+          ],
+          "severity": "MEDIUM",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "installedVersion": "10.1.55",
+          "recommendedSafeVersion": "10.1.59",
+          "cveIds": [
+            "CVE-2026-65905",
+            "CVE-2026-65637",
+            "CVE-2026-65182",
+            "CVE-2026-68525",
+            "CVE-2026-55276",
+            "CVE-2026-53404",
+            "CVE-2026-55956"
+          ],
+          "severity": "CRITICAL",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.springframework:spring-web",
+          "installedVersion": "6.2.19",
+          "recommendedSafeVersion": "7.0.9",
+          "cveIds": [
+            "CVE-2026-59281"
+          ],
+          "severity": "MEDIUM",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.springframework:spring-webmvc",
+          "installedVersion": "6.2.19",
+          "recommendedSafeVersion": "7.0.9",
+          "cveIds": [
+            "CVE-2026-47890",
+            "CVE-2026-47884"
+          ],
+          "severity": "CRITICAL",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "io.netty:netty-handler",
+          "installedVersion": "4.1.135.Final",
+          "recommendedSafeVersion": "4.1.137.Final",
+          "cveIds": [
+            "CVE-2026-75595",
+            "CVE-2026-75596"
+          ],
+          "severity": "CRITICAL",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "io.netty:netty-codec",
+          "installedVersion": "4.1.135.Final",
+          "recommendedSafeVersion": "4.1.136.Final",
+          "cveIds": [
+            "CVE-2026-59901"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "com.fasterxml.jackson.core:jackson-core",
+          "installedVersion": "2.21.4",
+          "recommendedSafeVersion": "2.21.7",
+          "cveIds": [
+            "CVE-2026-89425",
+            "CVE-2026-89407"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "com.fasterxml.jackson.core:jackson-databind",
+          "installedVersion": "2.21.4",
+          "recommendedSafeVersion": "2.21.7",
+          "cveIds": [
+            "CVE-2026-91777",
+            "CVE-2026-68497",
+            "CVE-2026-91776",
+            "CVE-2026-59889",
+            "CVE-2026-54515",
+            "CVE-2026-83557",
+            "GHSA-mhm7-754m-9p8w",
+            "CVE-2026-77310",
+            "CVE-2026-19032"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "com.rabbitmq:amqp-client",
+          "installedVersion": "5.25.0",
+          "recommendedSafeVersion": "5.36.1",
+          "cveIds": [
+            "CVE-2026-69219",
+            "CVE-2026-63337",
+            "CVE-2026-69220",
+            "CVE-2026-75516",
+            "CVE-2026-63336",
+            "CVE-2026-106122",
+            "CVE-2026-106121",
+            "CVE-2026-106123",
+            "CVE-2026-63335",
+            "CVE-2026-61634"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": false
+        }
+      ],
+      "fixes": [
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "vite",
+          "fromVersion": "8.3.2",
+          "toSafeVersion": "8.3.3",
+          "cveIds": [
+            "CVE-2026-112942",
+            "CVE-2026-112943",
+            "CVE-2026-112944",
+            "CVE-2026-112946",
+            "CVE-2026-112947",
+            "CVE-2026-112945"
+          ],
+          "commitRef": "413fafd",
+          "commitUrl": "https://github.com/huseyindol/huseyindolcom/commit/413fafd9f1598fefd2f238fc1d7c0b392bdb1330",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "lighthouse",
+          "fromVersion": "13.5.0",
+          "toSafeVersion": "13.8.0",
+          "cveIds": [],
+          "commitRef": "413fafd",
+          "commitUrl": "https://github.com/huseyindol/huseyindolcom/commit/413fafd9f1598fefd2f238fc1d7c0b392bdb1330",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.apache.logging.log4j:log4j-api",
+          "fromVersion": "2.24.3",
+          "toSafeVersion": "2.25.5",
+          "cveIds": [
+            "CVE-2026-49844"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.apache.tomcat.embed:tomcat-embed-core",
+          "fromVersion": "10.1.55",
+          "toSafeVersion": "10.1.59",
+          "cveIds": [
+            "CVE-2026-65905",
+            "CVE-2026-65637",
+            "CVE-2026-65182",
+            "CVE-2026-68525",
+            "CVE-2026-55276",
+            "CVE-2026-53404",
+            "CVE-2026-55956"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.springframework:spring-web",
+          "fromVersion": "6.2.19",
+          "toSafeVersion": "7.0.9",
+          "cveIds": [
+            "CVE-2026-59281"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.springframework:spring-webmvc",
+          "fromVersion": "6.2.19",
+          "toSafeVersion": "7.0.9",
+          "cveIds": [
+            "CVE-2026-47890",
+            "CVE-2026-47884"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "io.netty:netty-handler",
+          "fromVersion": "4.1.135.Final",
+          "toSafeVersion": "4.1.137.Final",
+          "cveIds": [
+            "CVE-2026-75595",
+            "CVE-2026-75596"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "io.netty:netty-codec",
+          "fromVersion": "4.1.135.Final",
+          "toSafeVersion": "4.1.136.Final",
+          "cveIds": [
+            "CVE-2026-59901"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "com.fasterxml.jackson.core:jackson-core",
+          "fromVersion": "2.21.4",
+          "toSafeVersion": "2.21.7",
+          "cveIds": [
+            "CVE-2026-89425",
+            "CVE-2026-89407"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "com.fasterxml.jackson.core:jackson-databind",
+          "fromVersion": "2.21.4",
+          "toSafeVersion": "2.21.7",
+          "cveIds": [
+            "CVE-2026-91777",
+            "CVE-2026-68497",
+            "CVE-2026-91776",
+            "CVE-2026-59889",
+            "CVE-2026-54515",
+            "CVE-2026-83557",
+            "GHSA-mhm7-754m-9p8w",
+            "CVE-2026-77310",
+            "CVE-2026-19032"
+          ],
+          "commitRef": "6d29df6",
+          "commitUrl": "https://github.com/huseyindol/elly/commit/6d29df601bd65c7b8be4d0fd366148e714fcce88",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        }
+      ]
+    },
     {
       "id": "scan-run-1797364073866-7yfk",
       "timestamp": "2026-12-15T19:47:53.866Z",
