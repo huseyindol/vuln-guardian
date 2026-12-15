@@ -467,9 +467,33 @@ export function mergeManifestAndLockfilePackages(
   manifestPkgs: PackageDependency[],
   lockfilePkgs: PackageDependency[]
 ): PackageDependency[] {
-  const merged = [...manifestPkgs];
+  if (!lockfilePkgs || lockfilePkgs.length === 0) {
+    return [...manifestPkgs];
+  }
+
+  // Group lockfile resolved entries by package name
+  const lockByName = new Map<string, PackageDependency[]>();
+  for (const lp of lockfilePkgs) {
+    const list = lockByName.get(lp.name) || [];
+    list.push(lp);
+    lockByName.set(lp.name, list);
+  }
+
+  const merged: PackageDependency[] = manifestPkgs.map((mp) => {
+    const matches = lockByName.get(mp.name);
+    if (!matches || matches.length === 0) return { ...mp };
+    // Prefer root/hoisted entry (no nested dependencyPath), otherwise highest resolved version
+    const rootMatch =
+      matches.find((m) => !m.dependencyPath) ||
+      [...matches].sort((a, b) => compareSemver(b.cleanVersion, a.cleanVersion))[0];
+    return {
+      ...mp,
+      cleanVersion: rootMatch.cleanVersion,
+    };
+  });
+
   const existingKeys = new Set(
-    manifestPkgs.map((p) => `${p.name}@${p.cleanVersion}`)
+    merged.map((p) => `${p.name}@${p.cleanVersion}`)
   );
   for (const lpkg of lockfilePkgs) {
     const key = `${lpkg.name}@${lpkg.cleanVersion}`;

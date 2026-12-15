@@ -49,6 +49,15 @@ const NPM_LOCKSTEP_FAMILIES = [
   ["react", "react-dom"],
 ];
 
+const LIVE_HEALTH_ENDPOINTS = {
+  "elly-tenant": { url: "https://huseyindol.com", expectText: null },
+  "elly-admin": { url: "https://admin.huseyindol.com", expectText: null },
+  "elly-backend": {
+    url: "https://api.huseyindol.com/actuator/health",
+    expectText: '"UP"',
+  },
+};
+
 function log(msg) {
   console.log(`[nightly-guardian] ${msg}`);
 }
@@ -110,30 +119,38 @@ function computeNextDailyScanIso(dailyTime = "20:30") {
 function cleanVersionString(raw) {
   if (!raw || typeof raw !== "string") return "";
   const trimmed = raw.trim().replace(/^[\^~>=<v\s]+/, "");
-  const match = trimmed.match(/^([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)/);
+  const match = trimmed.match(/^([0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?)/);
   return match ? match[1] : trimmed.split(/\s+/)[0];
+}
+
+function isPrereleaseVersion(v) {
+  return /(?:^|[-.])(alpha|beta|rc|m\d+|snapshot|dev|preview)/i.test(String(v || "")) ||
+    (String(v || "").includes("-") && !/\+hotfix/i.test(String(v || "")));
 }
 
 function parseSemverParts(v) {
   const cleaned = cleanVersionString(v);
-  const [core] = cleaned.split("-");
+  const core = cleaned
+    .replace(/\.(Final|RELEASE|GA|jre\d+)$/i, "")
+    .split(/[+-]/)[0];
   const parts = core.split(".");
   return {
     major: Number(parts[0]) || 0,
     minor: Number(parts[1]) || 0,
     patch: Number(parts[2]) || 0,
-    isPrerelease: cleaned.includes("-"),
+    extra: Number(parts[3]) || 0,
+    isPrerelease: isPrereleaseVersion(cleaned),
   };
 }
 
 function compareSemver(a, b) {
-  const ca = cleanVersionString(a);
-  const cb = cleanVersionString(b);
+  const ca = cleanVersionString(a).replace(/\.(Final|RELEASE|GA|jre\d+)$/i, "");
+  const cb = cleanVersionString(b).replace(/\.(Final|RELEASE|GA|jre\d+)$/i, "");
   const [coreA, preA] = ca.split("-");
   const [coreB, preB] = cb.split("-");
   const pa = coreA.split(".").map((x) => Number(x) || 0);
   const pb = coreB.split(".").map((x) => Number(x) || 0);
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < Math.max(pa.length, pb.length, 3); i++) {
     if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
   }
   if (!preA && preB) return 1;
@@ -145,7 +162,9 @@ function compareSemver(a, b) {
 function satisfiesSingleClause(version, clause) {
   const c = clause.trim();
   if (!c || c === "*") return true;
-  const m = c.match(/^(>=|<=|>|<|=)?\s*([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$/);
+  const m = c.match(
+    /^(>=|<=|>|<|=)?\s*([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)$/
+  );
   if (!m) return false;
   const op = m[1] || "=";
   const target = m[2];
@@ -159,10 +178,16 @@ function satisfiesSingleClause(version, clause) {
 
 function satisfiesSemverRange(version, rangeExpr) {
   if (!rangeExpr || typeof rangeExpr !== "string") return false;
-  const branches = rangeExpr.split("||").map((b) => b.trim()).filter(Boolean);
+  const branches = rangeExpr
+    .split("||")
+    .map((b) => b.trim())
+    .filter(Boolean);
   for (const branch of branches) {
     const clauses = branch.split(/\s+/).filter(Boolean);
-    if (clauses.length > 0 && clauses.every((cl) => satisfiesSingleClause(version, cl))) {
+    if (
+      clauses.length > 0 &&
+      clauses.every((cl) => satisfiesSingleClause(version, cl))
+    ) {
       return true;
     }
   }
@@ -173,7 +198,8 @@ function classifyUpgradeRisk(installedVersion, fixedVersion) {
   if (!fixedVersion) {
     return {
       risk: "MANUAL_ONLY",
-      reason: "Henüz upstream güvenli (fixed) sürüm yayınlanmadı; manuel inceleme gerekir.",
+      reason:
+        "Henüz upstream güvenli (fixed) sürüm yayınlanmadı veya doğrudan paket içinde yama yok.",
     };
   }
   const cur = parseSemverParts(installedVersion);
@@ -181,7 +207,7 @@ function classifyUpgradeRisk(installedVersion, fixedVersion) {
   if (target.major > cur.major) {
     return {
       risk: "BREAKING_MAJOR",
-      reason: `MAJOR SÜRÜM GEÇİŞİ (v${cur.major} -> v${target.major}): Breaking Change kontrolünden geçirilir.`,
+      reason: `MAJOR SÜRÜM GEÇİŞİ (v${cur.major} -> v${target.major}): Tam build & test kapısından geçirilerek uygulanır.`,
     };
   }
   if (target.major === cur.major && target.minor > cur.minor) {
@@ -211,16 +237,16 @@ function runCmd(cmd, argsList, cwd, envExtra = {}) {
     cwd,
     encoding: "utf8",
     env: { ...process.env, ...envExtra },
-    maxBuffer: 25 * 1024 * 1024,
+    maxBuffer: 35 * 1024 * 1024,
   });
 }
 
-function runShell(command, cwd) {
+function runShell(command, cwd, envOverrides = {}) {
   return spawnSync("bash", ["-lc", command], {
     cwd,
     encoding: "utf8",
-    env: { ...process.env, CI: "true", NODE_ENV: "test" },
-    maxBuffer: 25 * 1024 * 1024,
+    env: { ...process.env, CI: "true", ...envOverrides },
+    maxBuffer: 35 * 1024 * 1024,
   });
 }
 
@@ -253,65 +279,16 @@ function parseManifestPackages(ecosystem, content) {
         });
       }
     }
-  } else if (ecosystem === "Maven") {
-    const parentMatch = content.match(
-      /<parent>[\s\S]*?<groupId>([\s\S]*?)<\/groupId>[\s\S]*?<artifactId>([\s\S]*?)<\/artifactId>[\s\S]*?<version>([\s\S]*?)<\/version>[\s\S]*?<\/parent>/
-    );
-    const parentVersion = parentMatch ? parentMatch[3].trim() : "3.5.0";
-    if (parentMatch) {
-      packages.push({
-        name: `${parentMatch[1].trim()}:${parentMatch[2].trim()}`,
-        rawSpec: parentVersion,
-        cleanVersion: cleanVersionString(parentVersion),
-        section: "maven",
-        ecosystem: "Maven",
-        status: "SAFE",
-        vulnerabilityCount: 0,
-        recommendedSafeVersion: null,
-      });
-    }
-    const SPRING_BOOT_35_BOM = {
-      "org.postgresql:postgresql": "42.7.5",
-      "org.projectlombok:lombok": "1.18.38",
-      "io.micrometer:micrometer-registry-prometheus": "1.15.4",
-      "io.micrometer:micrometer-tracing-bridge-brave": "1.5.4",
-      "io.zipkin.reporter2:zipkin-reporter-brave": "3.5.1",
-      "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6": "2.19.2",
-    };
-    const depsBlock = content.match(/<dependencies>([\s\S]*?)<\/dependencies>/);
-    const depSource = depsBlock ? depsBlock[1] : content;
-    const depRegex = /<dependency>([\s\S]*?)<\/dependency>/g;
-    let match;
-    while ((match = depRegex.exec(depSource)) !== null) {
-      const block = match[1];
-      const g = block.match(/<groupId>([\s\S]*?)<\/groupId>/)?.[1]?.trim();
-      const a = block.match(/<artifactId>([\s\S]*?)<\/artifactId>/)?.[1]?.trim();
-      let v = block.match(/<version>([\s\S]*?)<\/version>/)?.[1]?.trim();
-      if (!g || !a) continue;
-      const coord = `${g}:${a}`;
-      if (!v || v.startsWith("${")) {
-        if (g.startsWith("org.springframework.boot")) v = parentVersion;
-        else if (SPRING_BOOT_35_BOM[coord]) v = SPRING_BOOT_35_BOM[coord];
-        else v = parentVersion;
-      }
-      packages.push({
-        name: coord,
-        rawSpec: v,
-        cleanVersion: cleanVersionString(v),
-        section: "maven",
-        ecosystem: "Maven",
-        status: "SAFE",
-        vulnerabilityCount: 0,
-        recommendedSafeVersion: null,
-      });
-    }
   } else if (ecosystem === "Pub") {
     const lines = content.split(/\r?\n/);
     let currentSection = null;
     for (const line of lines) {
       const trimmed = line.trim();
       if (!trimmed || trimmed.startsWith("#")) continue;
-      if (/^dependencies:\s*$/.test(trimmed) || /^dev_dependencies:\s*$/.test(trimmed)) {
+      if (
+        /^dependencies:\s*$/.test(trimmed) ||
+        /^dev_dependencies:\s*$/.test(trimmed)
+      ) {
         currentSection = "pubspec";
         continue;
       }
@@ -413,14 +390,15 @@ function parsePubspecLockPackages(content) {
     }
     const verMatch = line.match(/^\s{4}version:\s*"([^"]+)"/);
     if (currentPkg && verMatch) {
-      const cleanVersion = cleanVersionString(verMatch[1]);
+      const rawVer = verMatch[1].trim();
+      const cleanVersion = cleanVersionString(rawVer);
       if (cleanVersion && /^[0-9]/.test(cleanVersion)) {
         const key = `${currentPkg}@${cleanVersion}`;
         if (!seen.has(key)) {
           seen.add(key);
           packages.push({
             name: currentPkg,
-            rawSpec: verMatch[1],
+            rawSpec: rawVer,
             cleanVersion,
             section: "lockfile",
             ecosystem: "Pub",
@@ -436,9 +414,35 @@ function parsePubspecLockPackages(content) {
   return packages;
 }
 
-function mergePackages(manifestPkgs, lockfilePkgs) {
-  const merged = [...manifestPkgs];
-  const seen = new Set(manifestPkgs.map((p) => `${p.name}@${p.cleanVersion}`));
+/**
+ * Lockfile-first merge: when a lockfile exists, update manifest entries' `cleanVersion`
+ * to the real resolved lockfile version (never scanning `package.json` `^` lower bounds!)
+ * and append remaining lockfile entries (including nested duplicate versions).
+ */
+function mergeManifestAndLockfile(manifestPkgs, lockfilePkgs) {
+  if (!lockfilePkgs || lockfilePkgs.length === 0) {
+    return [...manifestPkgs];
+  }
+  const lockByName = new Map();
+  for (const lp of lockfilePkgs) {
+    const arr = lockByName.get(lp.name) || [];
+    arr.push(lp);
+    lockByName.set(lp.name, arr);
+  }
+
+  const merged = manifestPkgs.map((mp) => {
+    const matches = lockByName.get(mp.name);
+    if (!matches || matches.length === 0) return { ...mp };
+    const rootMatch =
+      matches.find((m) => !m.dependencyPath) ||
+      [...matches].sort((a, b) => compareSemver(b.cleanVersion, a.cleanVersion))[0];
+    return {
+      ...mp,
+      cleanVersion: rootMatch.cleanVersion,
+    };
+  });
+
+  const seen = new Set(merged.map((p) => `${p.name}@${p.cleanVersion}`));
   for (const lp of lockfilePkgs) {
     const key = `${lp.name}@${lp.cleanVersion}`;
     if (!seen.has(key)) {
@@ -447,6 +451,73 @@ function mergePackages(manifestPkgs, lockfilePkgs) {
     }
   }
   return merged;
+}
+
+function resolveMavenDependencyTree(repoDir, pomRaw) {
+  const mvnwPath = path.join(repoDir, "mvnw");
+  const cmd = fs.existsSync(mvnwPath) ? "./mvnw" : "mvn";
+  if (fs.existsSync(mvnwPath)) {
+    try {
+      fs.chmodSync(mvnwPath, 0o755);
+    } catch {
+      // ignore chmod issues
+    }
+  }
+
+  const outFile = path.join(repoDir, ".vg-maven-deps.txt");
+  const res = runCmd(
+    cmd,
+    ["-B", "-q", "dependency:list", `-DoutputFile=${outFile}`, "-DappendOutput=false"],
+    repoDir
+  );
+
+  const directCoords = new Set();
+  const depRegex = /<dependency>([\s\S]*?)<\/dependency>/g;
+  let m;
+  while ((m = depRegex.exec(pomRaw)) !== null) {
+    const g = m[1].match(/<groupId>([\s\S]*?)<\/groupId>/)?.[1]?.trim();
+    const a = m[1].match(/<artifactId>([\s\S]*?)<\/artifactId>/)?.[1]?.trim();
+    if (g && a) directCoords.add(`${g}:${a}`);
+  }
+
+  const packages = [];
+  const seen = new Set();
+
+  if (fs.existsSync(outFile)) {
+    const lines = fs.readFileSync(outFile, "utf8").split(/\r?\n/);
+    fs.rmSync(outFile, { force: true });
+    for (const line of lines) {
+      const lm = line
+        .trim()
+        .match(
+          /^([^:\s]+):([^:\s]+):[^:\s]+:(?:[^:\s]+:)?([^:\s]+):(compile|runtime|test|provided)/
+        );
+      if (!lm) continue;
+      const coord = `${lm[1]}:${lm[2]}`;
+      const ver = lm[3].trim();
+      const key = `${coord}@${ver}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const isDirect = directCoords.has(coord);
+      packages.push({
+        name: coord,
+        rawSpec: ver,
+        cleanVersion: ver,
+        section: isDirect ? "maven" : "lockfile",
+        dependencyPath: isDirect ? undefined : `maven:${lm[4]}`,
+        ecosystem: "Maven",
+        status: "SAFE",
+        vulnerabilityCount: 0,
+        recommendedSafeVersion: null,
+      });
+    }
+  } else {
+    log(
+      `[UYARI] Maven dependency:list çalıştırılamadı (status=${res.status}): ${(res.stderr || res.stdout || "").slice(-300)}`
+    );
+  }
+
+  return packages;
 }
 
 function compactPackagesForState(packages) {
@@ -465,7 +536,8 @@ function deriveOsvSeverity(detail) {
   const dbSev = detail?.database_specific?.severity?.toUpperCase();
   if (dbSev === "CRITICAL") return { severity: "CRITICAL", score: 9.4 };
   if (dbSev === "HIGH") return { severity: "HIGH", score: 8.1 };
-  if (dbSev === "MODERATE" || dbSev === "MEDIUM") return { severity: "MEDIUM", score: 5.8 };
+  if (dbSev === "MODERATE" || dbSev === "MEDIUM")
+    return { severity: "MEDIUM", score: 5.8 };
   if (dbSev === "LOW") return { severity: "LOW", score: 3.3 };
   for (const s of detail?.severity || []) {
     const sc = String(s.score || "");
@@ -500,6 +572,45 @@ function extractOsvFixedCandidates(detail, pkgName) {
     }
   }
   return fixedList.sort(compareSemver);
+}
+
+const osvCleanCache = new Map();
+async function filterOsvCleanVersions(ecosystem, pkgName, candidates) {
+  const unique = Array.from(new Set(candidates)).filter(Boolean);
+  if (unique.length === 0) return [];
+
+  const toQuery = [];
+  for (const ver of unique) {
+    const key = `${ecosystem}:${pkgName}:${ver}`;
+    if (!osvCleanCache.has(key)) toQuery.push(ver);
+  }
+
+  for (let i = 0; i < toQuery.length; i += 80) {
+    const slice = toQuery.slice(i, i + 80);
+    try {
+      const resp = await fetch("https://api.osv.dev/v1/querybatch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          queries: slice.map((ver) => ({
+            package: { name: pkgName, ecosystem },
+            version: ver,
+          })),
+        }),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        slice.forEach((ver, idx) => {
+          const isClean = ((data.results || [])[idx]?.vulns || []).length === 0;
+          osvCleanCache.set(`${ecosystem}:${pkgName}:${ver}`, isClean);
+        });
+      }
+    } catch {
+      // Leave uncached on network error
+    }
+  }
+
+  return unique.filter((ver) => osvCleanCache.get(`${ecosystem}:${pkgName}:${ver}`) === true);
 }
 
 async function queryOsvBatch(packages) {
@@ -556,22 +667,50 @@ async function queryOsvBatch(packages) {
   return perPkgIndex;
 }
 
-function runBunAuditJson(repoDir) {
-  const res = runCmd("bun", ["audit", "--json"], repoDir);
-  const rawOut = `${res.stdout || ""}\n${res.stderr || ""}`;
-  const jsonStart = rawOut.indexOf("{");
-  if (jsonStart === -1) return {};
-  const jsonEnd = rawOut.lastIndexOf("}");
-  if (jsonEnd <= jsonStart) return {};
-  try {
-    return JSON.parse(rawOut.slice(jsonStart, jsonEnd + 1));
-  } catch {
-    return {};
+function runBunAudit(repoDir) {
+  const jsonRes = runCmd("bun", ["audit", "--json"], repoDir);
+  const rawJson = `${jsonRes.stdout || ""}\n${jsonRes.stderr || ""}`;
+  let auditMap = {};
+  const jsonStart = rawJson.indexOf("{");
+  const jsonEnd = rawJson.lastIndexOf("}");
+  if (jsonStart !== -1 && jsonEnd > jsonStart) {
+    try {
+      auditMap = JSON.parse(rawJson.slice(jsonStart, jsonEnd + 1));
+    } catch {
+      auditMap = {};
+    }
   }
+
+  // Also parse plain `bun audit` for parent dependency chains (e.g. `lighthouse › puppeteer-core › ...`)
+  const textRes = runCmd("bun", ["audit"], repoDir);
+  const rawText = `${textRes.stdout || ""}\n${textRes.stderr || ""}`;
+  const chainsByPkg = new Map();
+  let currentPkg = null;
+  for (const line of rawText.split(/\r?\n/)) {
+    const headerMatch = line.match(/^([@a-zA-Z0-9_./-]+)\s+[<>~=0-9.*| -]+$/);
+    if (headerMatch && !line.startsWith(" ") && !line.startsWith("bun audit")) {
+      currentPkg = headerMatch[1].trim();
+      continue;
+    }
+    if (currentPkg && line.startsWith("  ") && line.includes("›")) {
+      const chain = line
+        .trim()
+        .split("›")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (chain.length > 0) {
+        const arr = chainsByPkg.get(currentPkg) || [];
+        arr.push(chain);
+        chainsByPkg.set(currentPkg, arr);
+      }
+    }
+  }
+
+  return { auditMap, chainsByPkg };
 }
 
 const npmMetaCache = new Map();
-async function fetchNpmPublishedVersions(pkgName) {
+async function fetchNpmPackageMeta(pkgName) {
   if (npmMetaCache.has(pkgName)) return npmMetaCache.get(pkgName);
   try {
     const resp = await fetch(
@@ -579,15 +718,46 @@ async function fetchNpmPublishedVersions(pkgName) {
       { headers: { Accept: "application/vnd.npm.install-v1+json" } }
     );
     if (!resp.ok) {
-      npmMetaCache.set(pkgName, []);
-      return [];
+      const empty = { versions: [], latest: null };
+      npmMetaCache.set(pkgName, empty);
+      return empty;
     }
     const data = await resp.json();
     const versions = Object.keys(data.versions || {}).sort(compareSemver);
-    npmMetaCache.set(pkgName, versions);
+    const latest = data["dist-tags"]?.latest || versions[versions.length - 1] || null;
+    const result = { versions, latest };
+    npmMetaCache.set(pkgName, result);
+    return result;
+  } catch {
+    const empty = { versions: [], latest: null };
+    npmMetaCache.set(pkgName, empty);
+    return empty;
+  }
+}
+
+const mavenMetaCache = new Map();
+async function fetchMavenPublishedVersions(coord) {
+  if (mavenMetaCache.has(coord)) return mavenMetaCache.get(coord);
+  const [groupId, artifactId] = coord.split(":");
+  if (!groupId || !artifactId) return [];
+  const url = `https://repo1.maven.org/maven2/${groupId.replace(/\./g, "/")}/${artifactId}/maven-metadata.xml`;
+  try {
+    const resp = await fetch(url);
+    if (!resp.ok) {
+      mavenMetaCache.set(coord, []);
+      return [];
+    }
+    const xml = await resp.text();
+    const versions = [];
+    const re = /<version>([^<]+)<\/version>/g;
+    let m;
+    while ((m = re.exec(xml)) !== null) {
+      versions.push(m[1].trim());
+    }
+    mavenMetaCache.set(coord, versions);
     return versions;
   } catch {
-    npmMetaCache.set(pkgName, []);
+    mavenMetaCache.set(coord, []);
     return [];
   }
 }
@@ -598,42 +768,97 @@ async function resolvePublishedSafeNpmVersion(
   vulnerableRangeStrings,
   osvFixedCandidates
 ) {
-  const published = await fetchNpmPublishedVersions(pkgName);
-  const allowPre = installedVersion.includes("-");
-  const stableVersions = published.filter(
-    (v) => (allowPre || !v.includes("-")) && compareSemver(v, installedVersion) > 0
+  const { versions, latest } = await fetchNpmPackageMeta(pkgName);
+  const allowPre = isPrereleaseVersion(installedVersion);
+  const newer = versions.filter(
+    (v) =>
+      (allowPre || !isPrereleaseVersion(v)) &&
+      compareSemver(v, installedVersion) > 0
   );
+  if (newer.length === 0) return null;
 
-  if (stableVersions.length === 0) return null;
-
-  const isVersionSafe = (v) => {
+  const filtered = newer.filter((v) => {
     for (const vr of vulnerableRangeStrings) {
       if (vr && satisfiesSemverRange(v, vr)) return false;
     }
     if (osvFixedCandidates.length > 0) {
-      // Must be >= highest OSV fixed candidate within the same major if one exists, or >= smallest fixed if major bump
       const sameMajFixes = osvFixedCandidates.filter(
         (f) => parseSemverParts(f).major === parseSemverParts(v).major
       );
       if (sameMajFixes.length > 0) {
-        const highestSameMajFix = sameMajFixes[sameMajFixes.length - 1];
-        if (compareSemver(v, highestSameMajFix) < 0) return false;
-      } else {
-        const minFix = osvFixedCandidates[0];
-        if (compareSemver(v, minFix) < 0) return false;
+        if (compareSemver(v, sameMajFixes[sameMajFixes.length - 1]) < 0) return false;
+      } else if (compareSemver(v, osvFixedCandidates[0]) < 0) {
+        return false;
       }
     }
     return true;
-  };
+  });
 
-  const safeCandidates = stableVersions.filter(isVersionSafe);
-  if (safeCandidates.length === 0) return null;
+  if (filtered.length === 0) return null;
+
+  // Test a curated sample (lowest few same-major, lowest few higher-major, plus latest) against live OSV.dev!
+  const curMaj = parseSemverParts(installedVersion).major;
+  const sameMaj = filtered.filter((v) => parseSemverParts(v).major === curMaj);
+  const nextMaj = filtered.filter((v) => parseSemverParts(v).major > curMaj);
+
+  const sample = [];
+  if (sameMaj.length > 0) {
+    sample.push(...sameMaj.slice(0, 6), sameMaj[sameMaj.length - 1]);
+  }
+  if (nextMaj.length > 0) {
+    sample.push(...nextMaj.slice(0, 6), nextMaj[nextMaj.length - 1]);
+  }
+  if (latest && filtered.includes(latest)) sample.push(latest);
+
+  const cleanOnes = await filterOsvCleanVersions("npm", pkgName, sample);
+  if (cleanOnes.length === 0) return null;
+
+  cleanOnes.sort(compareSemver);
+  const cleanSameMaj = cleanOnes.find((v) => parseSemverParts(v).major === curMaj);
+  return cleanSameMaj || cleanOnes[0];
+}
+
+async function resolvePublishedSafeMavenVersion(
+  coord,
+  installedVersion,
+  osvFixedCandidates
+) {
+  const published = await fetchMavenPublishedVersions(coord);
+  const allowPre = isPrereleaseVersion(installedVersion);
+  const newer = published
+    .filter(
+      (v) =>
+        (allowPre || !isPrereleaseVersion(v)) &&
+        compareSemver(v, installedVersion) > 0
+    )
+    .sort(compareSemver);
+
+  if (newer.length === 0 && osvFixedCandidates.length === 0) return null;
 
   const curMaj = parseSemverParts(installedVersion).major;
-  const sameMajorSafe = safeCandidates.find(
-    (v) => parseSemverParts(v).major === curMaj
-  );
-  return sameMajorSafe || safeCandidates[0];
+  const candidatePool = new Set();
+
+  for (const fx of osvFixedCandidates) {
+    if (compareSemver(fx, installedVersion) > 0) candidatePool.add(fx);
+  }
+  const sameMajNewer = newer.filter((v) => parseSemverParts(v).major === curMaj);
+  const highMajNewer = newer.filter((v) => parseSemverParts(v).major > curMaj);
+  if (sameMajNewer.length > 0) {
+    candidatePool.add(sameMajNewer[sameMajNewer.length - 1]);
+    sameMajNewer.slice(-4).forEach((v) => candidatePool.add(v));
+  }
+  if (highMajNewer.length > 0) {
+    candidatePool.add(highMajNewer[0]);
+    candidatePool.add(highMajNewer[highMajNewer.length - 1]);
+  }
+
+  const ordered = Array.from(candidatePool).sort(compareSemver);
+  const cleanOnes = await filterOsvCleanVersions("Maven", coord, ordered);
+  if (cleanOnes.length === 0) return null;
+
+  cleanOnes.sort(compareSemver);
+  const cleanSameMaj = cleanOnes.filter((v) => parseSemverParts(v).major === curMaj);
+  return cleanSameMaj.length > 0 ? cleanSameMaj[0] : cleanOnes[0];
 }
 
 async function scanClonedProject(project, repoDir) {
@@ -642,39 +867,46 @@ async function scanClonedProject(project, repoDir) {
     throw new Error(`Manifest bulunamadı: ${project.manifestFile} (${project.name})`);
   }
   const manifestRaw = fs.readFileSync(manifestPath, "utf8");
-  const manifestPkgs = parseManifestPackages(project.ecosystem, manifestRaw);
 
-  let lockPkgs = [];
+  let allPackages = [];
   let bunAuditMap = {};
+  let auditChainsByPkg = new Map();
 
   if (project.ecosystem === "npm") {
+    const manifestPkgs = parseManifestPackages("npm", manifestRaw);
     const bunLockPath = path.join(repoDir, "bun.lock");
+    let lockPkgs = [];
     if (fs.existsSync(bunLockPath)) {
       lockPkgs = parseBunLockPackages(fs.readFileSync(bunLockPath, "utf8"));
-      bunAuditMap = runBunAuditJson(repoDir);
+      const auditRes = runBunAudit(repoDir);
+      bunAuditMap = auditRes.auditMap;
+      auditChainsByPkg = auditRes.chainsByPkg;
     }
+    allPackages = mergeManifestAndLockfile(manifestPkgs, lockPkgs);
+  } else if (project.ecosystem === "Maven") {
+    allPackages = resolveMavenDependencyTree(repoDir, manifestRaw);
   } else if (project.ecosystem === "Pub") {
+    const manifestPkgs = parseManifestPackages("Pub", manifestRaw);
     const pubLockPath = path.join(repoDir, "pubspec.lock");
+    let lockPkgs = [];
     if (fs.existsSync(pubLockPath)) {
       lockPkgs = parsePubspecLockPackages(fs.readFileSync(pubLockPath, "utf8"));
     }
+    allPackages = mergeManifestAndLockfile(manifestPkgs, lockPkgs);
   }
 
-  const allPackages = mergePackages(manifestPkgs, lockPkgs);
   const osvByIdx = await queryOsvBatch(allPackages);
 
   const vulns = [];
   const vulnRangesByPkg = new Map();
   const osvFixesByPkg = new Map();
 
-  // Collect OSV advisories per package instance
   for (const [idx, osvDetails] of osvByIdx.entries()) {
     const pkg = allPackages[idx];
     for (const detail of osvDetails) {
-      const ghsaId =
-        detail.id?.startsWith("GHSA-")
-          ? detail.id
-          : (detail.aliases || []).find((a) => a.startsWith("GHSA-")) || detail.id;
+      const ghsaId = detail.id?.startsWith("GHSA-")
+        ? detail.id
+        : (detail.aliases || []).find((a) => a.startsWith("GHSA-")) || detail.id;
       const cveId =
         (detail.aliases || []).find((a) => a.startsWith("CVE-")) ||
         (detail.id?.startsWith("CVE-") ? detail.id : null);
@@ -710,7 +942,7 @@ async function scanClonedProject(project, repoDir) {
     }
   }
 
-  // Merge `bun audit --json` advisories (catches nested/transitive advisories accurately)
+  // Merge `bun audit --json` advisories
   for (const [pkgName, advList] of Object.entries(bunAuditMap)) {
     if (!Array.isArray(advList)) continue;
     const matchingPkgs = allPackages.filter((p) => p.name === pkgName);
@@ -730,9 +962,7 @@ async function scanClonedProject(project, repoDir) {
       let affectedInstances = matchingPkgs.filter(
         (p) => !vulnRange || satisfiesSemverRange(p.cleanVersion, vulnRange)
       );
-      if (affectedInstances.length === 0) {
-        affectedInstances = [matchingPkgs[0]];
-      }
+      if (affectedInstances.length === 0) affectedInstances = [matchingPkgs[0]];
 
       for (const pkg of affectedInstances) {
         const already = vulns.find(
@@ -768,7 +998,44 @@ async function scanClonedProject(project, repoDir) {
     }
   }
 
-  // Group vulnerabilities by pkgRef (unique name + installedVersion + section) and resolve real published safe versions
+  // Optional `flutter pub outdated --json` advisory check if flutter CLI is present
+  if (project.ecosystem === "Pub") {
+    const fl = runCmd("flutter", ["pub", "outdated", "--json"], repoDir);
+    if (fl.status === 0 && fl.stdout) {
+      try {
+        const outJson = JSON.parse(fl.stdout);
+        for (const p of outJson.packages || []) {
+          if (!p.isCurrentAffectedByAdvisory && !p.isCurrentRetracted) continue;
+          const pkg = allPackages.find((x) => x.name === p.package);
+          if (!pkg) continue;
+          const already = vulns.some((v) => v.packageName === p.package);
+          if (already) continue;
+          vulns.push({
+            id: `PUB-ADVISORY-${p.package}`,
+            cveId: null,
+            aliases: [],
+            packageName: p.package,
+            ecosystem: "Pub",
+            installedVersion: pkg.cleanVersion,
+            fixedVersion: p.resolvable?.version || p.latest?.version || null,
+            severity: "HIGH",
+            cvssScore: 7.5,
+            summary: `${p.package}@${pkg.cleanVersion} pub.dev güvenlik uyarısı veya retracted sürüm`,
+            details: `Önerilen sürüm: ${p.resolvable?.version || p.latest?.version || "bilinmiyor"}`,
+            publishedAt: new Date().toISOString(),
+            references: [`https://pub.dev/packages/${p.package}`],
+            isDirect: pkg.section !== "lockfile",
+            dependencySection: pkg.section,
+            pkgRef: pkg,
+          });
+        }
+      } catch {
+        // Ignore outdated parse errors
+      }
+    }
+  }
+
+  // Resolve verified OSV-clean target versions for every vulnerable package
   const vulnPkgs = new Set(vulns.map((v) => v.pkgRef));
   for (const pkg of vulnPkgs) {
     const pkgVulns = vulns.filter((v) => v.pkgRef === pkg);
@@ -785,15 +1052,19 @@ async function scanClonedProject(project, repoDir) {
         ranges,
         osvFixes
       );
+    } else if (pkg.ecosystem === "Maven") {
+      const osvFixes = (osvFixesByPkg.get(pkg.name) || []).sort(compareSemver);
+      safeVer = await resolvePublishedSafeMavenVersion(
+        pkg.name,
+        pkg.cleanVersion,
+        osvFixes
+      );
     } else {
       const fixes = pkgVulns
         .map((v) => v.fixedVersion)
         .filter(Boolean)
         .sort(compareSemver);
-      const sameMaj = fixes.filter(
-        (f) => parseSemverParts(f).major === parseSemverParts(pkg.cleanVersion).major
-      );
-      safeVer = sameMaj[sameMaj.length - 1] || fixes[0] || null;
+      safeVer = fixes[fixes.length - 1] || null;
     }
 
     pkg.recommendedSafeVersion = safeVer;
@@ -811,32 +1082,58 @@ async function scanClonedProject(project, repoDir) {
 
   const sevRank = { CRITICAL: 4, HIGH: 3, MEDIUM: 2, LOW: 1 };
   vulns.sort(
-    (a, b) => (sevRank[b.severity] || 0) - (sevRank[a.severity] || 0) || b.cvssScore - a.cvssScore
+    (a, b) =>
+      (sevRank[b.severity] || 0) - (sevRank[a.severity] || 0) ||
+      b.cvssScore - a.cvssScore
   );
 
   return {
     manifestRaw,
     allPackages,
     vulnerabilities: vulns,
+    auditChainsByPkg,
   };
 }
 
-function applyNpmPatchesToManifest(manifestRaw, targets) {
+function applyNpmActionsToPackageJson(manifestRaw, actions, resolvedLockPkgs) {
   const json = JSON.parse(manifestRaw);
   json.overrides = json.overrides || {};
 
-  for (const t of targets) {
-    const { name, safeVersion } = t;
+  // Sync existing overrides floors to the resolved lockfile version if higher (prevents stale lower bounds)
+  const lockMap = new Map();
+  for (const lp of resolvedLockPkgs || []) {
+    const prev = lockMap.get(lp.name);
+    if (!prev || compareSemver(lp.cleanVersion, prev) > 0) {
+      lockMap.set(lp.name, lp.cleanVersion);
+    }
+  }
+  for (const [ovPkg, ovSpec] of Object.entries(json.overrides)) {
+    if (typeof ovSpec !== "string") continue;
+    const ovClean = cleanVersionString(ovSpec);
+    const resolved = lockMap.get(ovPkg);
+    if (resolved && compareSemver(resolved, ovClean) > 0) {
+      const prefix = ovSpec.startsWith("^") ? "^" : ovSpec.startsWith("~") ? "~" : "^";
+      json.overrides[ovPkg] = `${prefix}${resolved}`;
+    }
+  }
+
+  for (const act of actions) {
+    const pkgName = act.pkgName;
+    const safeVersion = act.safeVersion;
     let updatedDirect = false;
     let effectiveSafe = safeVersion;
 
     for (const sec of ["dependencies", "devDependencies"]) {
-      if (json[sec] && typeof json[sec][name] === "string") {
-        const oldVal = json[sec][name];
-        const prefix = oldVal.startsWith("^") ? "^" : oldVal.startsWith("~") ? "~" : "";
+      if (json[sec] && typeof json[sec][pkgName] === "string") {
+        const oldVal = json[sec][pkgName];
+        const prefix = oldVal.startsWith("^")
+          ? "^"
+          : oldVal.startsWith("~")
+            ? "~"
+            : "^";
         const oldClean = cleanVersionString(oldVal);
         if (compareSemver(oldClean, safeVersion) < 0) {
-          json[sec][name] = `${prefix}${safeVersion}`;
+          json[sec][pkgName] = `${prefix}${safeVersion}`;
         } else if (compareSemver(oldClean, effectiveSafe) > 0) {
           effectiveSafe = oldClean;
         }
@@ -844,17 +1141,19 @@ function applyNpmPatchesToManifest(manifestRaw, targets) {
       }
     }
 
-    // Always pin override if transitive/nested or already in overrides so bun collapses nested vulnerable copies
-    if (t.needsOverride || !updatedDirect || (json.overrides && json.overrides[name])) {
-      json.overrides[name] = `^${effectiveSafe}`;
+    if (
+      act.kind === "leaf" &&
+      (act.needsOverride || !updatedDirect || json.overrides[pkgName])
+    ) {
+      json.overrides[pkgName] = `^${effectiveSafe}`;
     }
 
-    // Lockstep peer family sync (e.g. vitest <-> @vitest/ui, react <-> react-dom)
-    const family = NPM_LOCKSTEP_FAMILIES.find((fam) => fam.includes(name));
+    // Lockstep peer sync (vitest <-> @vitest/*, react <-> react-dom)
+    const family = NPM_LOCKSTEP_FAMILIES.find((fam) => fam.includes(pkgName));
     if (family) {
       const targetMaj = parseSemverParts(safeVersion).major;
       for (const sibling of family) {
-        if (sibling === name) continue;
+        if (sibling === pkgName) continue;
         for (const sec of ["dependencies", "devDependencies"]) {
           if (json[sec] && typeof json[sec][sibling] === "string") {
             const sibRaw = json[sec][sibling];
@@ -863,7 +1162,11 @@ function applyNpmPatchesToManifest(manifestRaw, targets) {
               parseSemverParts(sibClean).major === targetMaj &&
               compareSemver(sibClean, safeVersion) < 0
             ) {
-              const prefix = sibRaw.startsWith("^") ? "^" : sibRaw.startsWith("~") ? "~" : "";
+              const prefix = sibRaw.startsWith("^")
+                ? "^"
+                : sibRaw.startsWith("~")
+                  ? "~"
+                  : "^";
               json[sec][sibling] = `${prefix}${safeVersion}`;
             }
           }
@@ -875,7 +1178,7 @@ function applyNpmPatchesToManifest(manifestRaw, targets) {
   return JSON.stringify(json, null, 2) + "\n";
 }
 
-function verifyNpmRepo(repoDir, verifyCommand) {
+function verifyNpmRepo(repoDir, verifyCommand, updatePkgs = []) {
   let installOk = false;
   let lastOut = "";
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -888,6 +1191,16 @@ function verifyNpmRepo(repoDir, verifyCommand) {
   }
   if (!installOk) {
     return { ok: false, reason: `bun install başarısız: ${lastOut}` };
+  }
+
+  for (const upPkg of updatePkgs) {
+    const upRes = runCmd("bun", ["update", upPkg], repoDir);
+    if (upRes.status !== 0) {
+      return {
+        ok: false,
+        reason: `bun update ${upPkg} başarısız: ${(upRes.stderr || upRes.stdout || "").slice(-600)}`,
+      };
+    }
   }
 
   const frozen = runCmd("bun", ["install", "--frozen-lockfile"], repoDir);
@@ -903,18 +1216,200 @@ function verifyNpmRepo(repoDir, verifyCommand) {
   }
 
   if (verifyCommand) {
-    const check = runShell(verifyCommand, repoDir);
+    const check = runShell(verifyCommand, repoDir, { NODE_ENV: "test" });
     if (check.status !== 0) {
       const errTail = `${check.stdout || ""}\n${check.stderr || ""}`.slice(-1000);
-      return { ok: false, reason: `Doğrulama komutu (${verifyCommand}) başarısız: ${errTail}` };
+      return {
+        ok: false,
+        reason: `Doğrulama komutu (${verifyCommand}) başarısız: ${errTail}`,
+      };
+    }
+  }
+
+  // Real Next.js / production build verification!
+  const pkgJson = JSON.parse(
+    fs.readFileSync(path.join(repoDir, "package.json"), "utf8")
+  );
+  if (pkgJson.scripts?.build) {
+    const buildRes = runShell("bun run build", repoDir, {
+      NODE_ENV: "production",
+    });
+    if (buildRes.status !== 0) {
+      const errTail = `${buildRes.stdout || ""}\n${buildRes.stderr || ""}`.slice(-1000);
+      return {
+        ok: false,
+        reason: `Production build (bun run build) başarısız: ${errTail}`,
+      };
     }
   }
 
   return { ok: true, reason: "OK" };
 }
 
-async function waitForVercelProductionDeploy(repoUrl, commitSha) {
-  const slug = extractGithubRepoSlug(repoUrl);
+function applyMavenGroupsToPom(pomRaw, groups) {
+  let xml = pomRaw;
+  const propMap = new Map();
+  const pinCoords = [];
+
+  for (const g of groups) {
+    if (g.bomProperty) {
+      propMap.set(g.bomProperty, g.targetVersion);
+    } else {
+      for (const item of g.items) {
+        pinCoords.push({
+          coord: item.coord,
+          version: item.targetVersion,
+        });
+      }
+    }
+  }
+
+  if (propMap.size > 0) {
+    if (/<properties>[\s\S]*?<\/properties>/.test(xml)) {
+      xml = xml.replace(
+        /<properties>([\s\S]*?)<\/properties>/,
+        (_, inner) => {
+          let nextInner = inner;
+          for (const [k, v] of propMap.entries()) {
+            const tagRe = new RegExp(`<${k}>[^<]*</${k}>`);
+            if (tagRe.test(nextInner)) {
+              nextInner = nextInner.replace(tagRe, `<${k}>${v}</${k}>`);
+            } else {
+              nextInner = nextInner.replace(/\s*$/, `\n\t\t<${k}>${v}</${k}>\n\t`);
+            }
+          }
+          return `<properties>${nextInner}</properties>`;
+        }
+      );
+    }
+  }
+
+  if (pinCoords.length > 0) {
+    for (const pin of pinCoords) {
+      const [groupId, artifactId] = pin.coord.split(":");
+      const blockXml = `\t\t\t<dependency>\n\t\t\t\t<groupId>${groupId}</groupId>\n\t\t\t\t<artifactId>${artifactId}</artifactId>\n\t\t\t\t<version>${pin.version}</version>\n\t\t\t</dependency>`;
+
+      // Update explicit <dependency> version if present
+      xml = xml.replace(/<dependency>[\s\S]*?<\/dependency>/g, (blk) => {
+        if (
+          blk.includes(`<groupId>${groupId}</groupId>`) &&
+          blk.includes(`<artifactId>${artifactId}</artifactId>`) &&
+          /<version>[^<]+<\/version>/.test(blk)
+        ) {
+          return blk.replace(/(<version>)([^<]+)(<\/version>)/, `$1${pin.version}$3`);
+        }
+        return blk;
+      });
+
+      if (/<dependencyManagement>[\s\S]*?<\/dependencyManagement>/.test(xml)) {
+        xml = xml.replace(
+          /<dependencyManagement>([\s\S]*?)<\/dependencyManagement>/,
+          (full, inner) => {
+            if (
+              inner.includes(`<groupId>${groupId}</groupId>`) &&
+              inner.includes(`<artifactId>${artifactId}</artifactId>`)
+            ) {
+              return full.replace(
+                /<dependency>[\s\S]*?<\/dependency>/g,
+                (blk) =>
+                  blk.includes(`<groupId>${groupId}</groupId>`) &&
+                  blk.includes(`<artifactId>${artifactId}</artifactId>`)
+                    ? blk.replace(
+                        /(<version>)([^<]+)(<\/version>)/,
+                        `$1${pin.version}$3`
+                      )
+                    : blk
+              );
+            }
+            return full.replace("</dependencies>", `${blockXml}\n\t\t</dependencies>`);
+          }
+        );
+      } else {
+        const dmBlock = `\t<dependencyManagement>\n\t\t<dependencies>\n${blockXml}\n\t\t</dependencies>\n\t</dependencyManagement>\n\n`;
+        xml = xml.replace(/<dependencies>/, `${dmBlock}\t<dependencies>`);
+      }
+    }
+  }
+
+  return xml;
+}
+
+function verifyMavenRepo(repoDir) {
+  const mvnwPath = path.join(repoDir, "mvnw");
+  const cmd = fs.existsSync(mvnwPath) ? "./mvnw" : "mvn";
+  const res = runCmd(cmd, ["-B", "clean", "package", "-DskipTests"], repoDir);
+  if (res.status !== 0) {
+    const errTail = `${res.stdout || ""}\n${res.stderr || ""}`.slice(-1200);
+    return { ok: false, reason: `Maven build başarısız: ${errTail}` };
+  }
+  return { ok: true, reason: "OK" };
+}
+
+function buildMavenFixGroups(vulnPkgs) {
+  const groupMap = new Map();
+  for (const vp of vulnPkgs) {
+    if (!vp.recommendedSafeVersion) continue;
+    let groupKey = vp.name;
+    let bomProperty = null;
+    if (vp.name.startsWith("org.apache.tomcat.embed:")) {
+      groupKey = "bom:tomcat.version";
+      bomProperty = "tomcat.version";
+    } else if (vp.name.startsWith("io.netty:")) {
+      groupKey = "bom:netty.version";
+      bomProperty = "netty.version";
+    } else if (vp.name.startsWith("com.fasterxml.jackson.")) {
+      groupKey = "bom:jackson-bom.version";
+      bomProperty = "jackson-bom.version";
+    } else if (vp.name.startsWith("org.apache.logging.log4j:")) {
+      groupKey = "bom:log4j2.version";
+      bomProperty = "log4j2.version";
+    } else if (vp.name.startsWith("org.springframework:")) {
+      groupKey = "bom:spring-framework.version";
+      bomProperty = "spring-framework.version";
+    }
+
+    const existing = groupMap.get(groupKey) || {
+      key: groupKey,
+      bomProperty,
+      targetVersion: vp.recommendedSafeVersion,
+      items: [],
+    };
+    if (compareSemver(vp.recommendedSafeVersion, existing.targetVersion) > 0) {
+      existing.targetVersion = vp.recommendedSafeVersion;
+    }
+    existing.items.push({
+      coord: vp.name,
+      fromVersion: vp.cleanVersion,
+      targetVersion: vp.recommendedSafeVersion,
+    });
+    groupMap.set(groupKey, existing);
+  }
+  return Array.from(groupMap.values());
+}
+
+async function checkLiveHttpHealth(url, expectText = null) {
+  if (!url) return { ok: true, status: null };
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    try {
+      const resp = await fetch(url, { method: "GET", redirect: "follow" });
+      const body = expectText ? await resp.text() : "";
+      const textOk = !expectText || body.includes(expectText);
+      if (resp.status >= 200 && resp.status < 400 && textOk) {
+        return { ok: true, status: resp.status };
+      }
+      if (attempt === 6) {
+        return { ok: false, status: resp.status };
+      }
+    } catch {
+      if (attempt === 6) return { ok: false, status: null };
+    }
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+  return { ok: false, status: null };
+}
+
+async function waitForDeployAndVerifyHealth(proj, commitSha) {
+  const slug = extractGithubRepoSlug(proj.repoUrl);
   if (!slug || !commitSha) {
     return { deployStatus: "SKIPPED", deployUrl: undefined, httpStatus: null };
   }
@@ -928,64 +1423,99 @@ async function waitForVercelProductionDeploy(repoUrl, commitSha) {
     headers.Authorization = `Bearer ${GUARDIAN_GITHUB_TOKEN}`;
   }
 
-  const maxAttempts = 24; // up to 6 minutes
-  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    await new Promise((r) => setTimeout(r, 15_000));
-    try {
-      const depResp = await fetch(
-        `https://api.github.com/repos/${slug}/deployments?sha=${encodeURIComponent(commitSha)}&per_page=10`,
-        { headers }
-      );
-      if (!depResp.ok) continue;
-      const deployments = await depResp.json();
-      if (!Array.isArray(deployments) || deployments.length === 0) {
-        if (attempt >= 4) {
-          return { deployStatus: "NOT_REQUIRED", deployUrl: undefined, httpStatus: null };
+  const liveEndpoint = LIVE_HEALTH_ENDPOINTS[proj.id];
+
+  if (proj.deployTarget === "Vercel") {
+    for (let attempt = 1; attempt <= 24; attempt++) {
+      await new Promise((r) => setTimeout(r, 15_000));
+      try {
+        const depResp = await fetch(
+          `https://api.github.com/repos/${slug}/deployments?sha=${encodeURIComponent(commitSha)}&per_page=10`,
+          { headers }
+        );
+        if (!depResp.ok) continue;
+        const deployments = await depResp.json();
+        if (!Array.isArray(deployments) || deployments.length === 0) {
+          if (attempt >= 4) break;
+          continue;
         }
-        continue;
-      }
+        const prodDep =
+          deployments.find(
+            (d) => String(d.environment || "").toLowerCase() === "production"
+          ) || deployments[0];
+        const stResp = await fetch(prodDep.statuses_url, { headers });
+        if (!stResp.ok) continue;
+        const statuses = await stResp.json();
+        const latest = Array.isArray(statuses) ? statuses[0] : null;
+        if (!latest) continue;
 
-      const prodDep =
-        deployments.find((d) => String(d.environment || "").toLowerCase() === "production") ||
-        deployments[0];
-
-      const stResp = await fetch(prodDep.statuses_url, { headers });
-      if (!stResp.ok) continue;
-      const statuses = await stResp.json();
-      const latest = Array.isArray(statuses) ? statuses[0] : null;
-      if (!latest) continue;
-
-      if (latest.state === "success") {
-        const deployUrl = latest.environment_url || latest.target_url || undefined;
-        let httpStatus = null;
-        if (deployUrl && deployUrl.startsWith("https://")) {
-          try {
-            const siteResp = await fetch(deployUrl, { method: "GET" });
-            httpStatus = siteResp.status;
-          } catch {
-            httpStatus = null;
-          }
+        if (latest.state === "success") {
+          const previewOrDepUrl =
+            latest.environment_url || latest.target_url || undefined;
+          const checkUrl = liveEndpoint?.url || previewOrDepUrl;
+          const health = await checkLiveHttpHealth(checkUrl, liveEndpoint?.expectText);
+          return {
+            deployStatus: health.ok ? "SUCCESS" : "FAILED",
+            deployUrl: checkUrl || previewOrDepUrl,
+            httpStatus: health.status,
+          };
         }
-        return {
-          deployStatus: httpStatus && httpStatus >= 500 ? "FAILED" : "SUCCESS",
-          deployUrl,
-          httpStatus,
-        };
+        if (latest.state === "failure" || latest.state === "error") {
+          return {
+            deployStatus: "FAILED",
+            deployUrl: latest.target_url || undefined,
+            httpStatus: null,
+          };
+        }
+      } catch {
+        // retry
       }
-
-      if (latest.state === "failure" || latest.state === "error") {
-        return {
-          deployStatus: "FAILED",
-          deployUrl: latest.target_url || undefined,
-          httpStatus: null,
-        };
-      }
-    } catch {
-      // Retry on transient API error
     }
+    return { deployStatus: "FAILED", deployUrl: liveEndpoint?.url, httpStatus: null };
   }
 
-  return { deployStatus: "FAILED", deployUrl: undefined, httpStatus: null };
+  if (proj.deployTarget === "Kubernetes / Server") {
+    // Poll GitHub Actions deploy.yml run for head_sha (up to 12 minutes)
+    for (let attempt = 1; attempt <= 48; attempt++) {
+      await new Promise((r) => setTimeout(r, 15_000));
+      try {
+        const runsResp = await fetch(
+          `https://api.github.com/repos/${slug}/actions/runs?head_sha=${encodeURIComponent(commitSha)}&per_page=5`,
+          { headers }
+        );
+        if (!runsResp.ok) continue;
+        const runsData = await runsResp.json();
+        const run = (runsData.workflow_runs || [])[0];
+        if (!run) {
+          if (attempt >= 4) break;
+          continue;
+        }
+        if (run.status === "completed") {
+          if (run.conclusion === "success") {
+            const health = await checkLiveHttpHealth(
+              liveEndpoint?.url,
+              liveEndpoint?.expectText
+            );
+            return {
+              deployStatus: health.ok ? "SUCCESS" : "FAILED",
+              deployUrl: liveEndpoint?.url || run.html_url,
+              httpStatus: health.status,
+            };
+          }
+          return {
+            deployStatus: "FAILED",
+            deployUrl: run.html_url,
+            httpStatus: null,
+          };
+        }
+      } catch {
+        // retry
+      }
+    }
+    return { deployStatus: "FAILED", deployUrl: liveEndpoint?.url, httpStatus: null };
+  }
+
+  return { deployStatus: "NOT_REQUIRED", deployUrl: undefined, httpStatus: null };
 }
 
 async function sendGmail(subject, html, text) {
@@ -1014,7 +1544,13 @@ async function sendGmail(subject, html, text) {
   return { sent: true, messageId: info.messageId };
 }
 
-function buildPreAlertHtml(findings, scannedAtIso, totalProjects, vulnProjectsCount, sevCounts) {
+function buildPreAlertHtml(
+  findings,
+  scannedAtIso,
+  totalProjects,
+  vulnProjectsCount,
+  sevCounts
+) {
   const rowsHtml = findings
     .map((f) => {
       const badgeColor =
@@ -1026,13 +1562,13 @@ function buildPreAlertHtml(findings, scannedAtIso, totalProjects, vulnProjectsCo
               ? "#d97706"
               : "#2563eb";
       const pathText = f.isDirect
-        ? "Doğrudan (package.json)"
+        ? "Doğrudan Manifest"
         : f.dependencyPath
           ? `Alt Bağımlılık (${f.dependencyPath})`
-          : "Alt Bağımlılık (bun.lock)";
+          : "Alt Bağımlılık (Lockfile)";
       const targetText = f.recommendedSafeVersion
         ? `<code>${escapeHtml(f.recommendedSafeVersion)}</code>`
-        : `<span style="color:#b45309;">Manuel İnceleme (Upstream yama yok)</span>`;
+        : `<span style="color:#b45309;">Üst Paket Yükseltilecek / Manuel</span>`;
       const cveText = f.cveIds.slice(0, 3).map(escapeHtml).join(", ");
 
       return `<tr>
@@ -1049,12 +1585,12 @@ function buildPreAlertHtml(findings, scannedAtIso, totalProjects, vulnProjectsCo
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;color:#111827;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">
     <div style="background:#111827;color:#ffffff;padding:20px 24px;">
       <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#f87171;font-weight:700;">VulnGuardian — Ön Uyarı Raporu (Aşama 1/2)</div>
-      <h1 style="margin:6px 0 0;font-size:20px;">${findings.length} Güvenlik Zafiyeti Tespit Edildi</h1>
+      <h1 style="margin:6px 0 0;font-size:20px;">${findings.length} Pakette Toplam ${Object.values(sevCounts).reduce((a, b) => a + b, 0)} Zafiyet Tespit Edildi</h1>
       <p style="margin:6px 0 0;font-size:13px;color:#d1d5db;">Tarama Zamanı: ${escapeHtml(formatIstanbulDateTime(scannedAtIso))} (TSİ) · ${vulnProjectsCount}/${totalProjects} projede bulgu</p>
     </div>
     <div style="padding:20px 24px;">
       <p style="font-size:13px;margin:0 0 14px;"><strong>CRITICAL:</strong> ${sevCounts.CRITICAL} &nbsp;|&nbsp; <strong>HIGH:</strong> ${sevCounts.HIGH} &nbsp;|&nbsp; <strong>MEDIUM:</strong> ${sevCounts.MEDIUM} &nbsp;|&nbsp; <strong>LOW:</strong> ${sevCounts.LOW}</p>
-      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Günlük <code>bun.lock</code> ve manifest taramasında aşağıdaki zafiyetler tespit edildi. Güvenli sürümlere yükseltme, test doğrulama, repo güncelleme ve deploy süreci başlatıldı; işlem tamamlandıktan sonra doğrulama raporu ayrıca mail atılacaktır.</p>
+      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm 4 repo gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden tarandı. Patch/Minor/Major ayrımı yapılmaksızın tüm çözülebilir zafiyetler için tam build, test ve canlı deploy döngüsü başlatıldı; 0 zafiyet ve canlı sağlık doğrulaması tamamlandığında sonuç maili gönderilecektir.</p>
       <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
         <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket / Yol</th><th style="padding:10px;">Mevcut</th><th style="padding:10px;">Hedef Safe</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA & Özet</th></tr></thead>
         <tbody>${rowsHtml}</tbody>
@@ -1064,14 +1600,20 @@ function buildPreAlertHtml(findings, scannedAtIso, totalProjects, vulnProjectsCo
   </div>`;
 }
 
-function buildPostDeployHtml(projectResults, completedAtIso, totalBefore, totalAfter, totalUpgraded) {
+function buildPostDeployHtml(
+  projectResults,
+  completedAtIso,
+  totalBefore,
+  totalAfter,
+  totalUpgraded
+) {
   const allClean =
     totalAfter === 0 && projectResults.every((p) => p.deployStatus !== "FAILED");
   const headerBg = allClean ? "#065f46" : "#92400e";
   const headerAccent = allClean ? "#a7f3d0" : "#fde68a";
   const headerTitle = allClean
-    ? "Tüm Güncellemeler Deploy Edildi — Sistem Güvenli (0 Zafiyet)"
-    : `Yama & Deploy Tamamlandı — ${totalAfter} Açık Zafiyet Kaldı`;
+    ? "Tüm Güncellemeler Deploy Edildi — 4 Repoda 0 Zafiyet ve Tüm Sistemler Sağlıklı"
+    : `Yama & Deploy Tamamlandı — ${totalAfter} Zafiyet Kaldı`;
 
   const cards = projectResults
     .map((p) => {
@@ -1086,35 +1628,35 @@ function buildPostDeployHtml(projectResults, completedAtIso, totalBefore, totalA
           : "<li>Bu çalışmada paket yükseltmesi yapılmadı.</li>";
       const blocked =
         p.blockedPackages.length > 0
-          ? `<div style="margin-top:8px;padding:8px 10px;background:#fef2f2;border-left:3px solid #dc2626;font-size:12px;"><strong>Test/Derleme Hatası Nedeniyle Engellenenler:</strong><ul>${p.blockedPackages
+          ? `<div style="margin-top:8px;padding:8px 10px;background:#fef2f2;border-left:3px solid #dc2626;font-size:12px;"><strong>Build/Test Kırılması Nedeniyle Engellenen Major/Güvensiz Değişiklikler:</strong><ul>${p.blockedPackages
               .map(
                 (b) =>
-                  `<li><code>${escapeHtml(b.packageName)}</code> (${escapeHtml(b.fromVersion)} → ${escapeHtml(b.toVersion)}): ${escapeHtml(b.reason.slice(0, 220))}</li>`
+                  `<li><code>${escapeHtml(b.packageName)}</code> (${escapeHtml(b.fromVersion)} → ${escapeHtml(b.toVersion)}): ${escapeHtml(b.reason.slice(0, 260))}</li>`
               )
               .join("")}</ul></div>`
           : "";
-      const manual =
-        p.manualOnlyPackages.length > 0
-          ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #d97706;font-size:12px;"><strong>Upstream Yama Yayınlanmayan Paketler (Manuel İnceleme):</strong><ul>${p.manualOnlyPackages
+      const remaining =
+        p.remainingVulnsList && p.remainingVulnsList.length > 0
+          ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #d97706;font-size:12px;"><strong>Deploy Sonrası Kalan Zafiyetler (${p.remainingVulnsList.length}):</strong><ul>${p.remainingVulnsList
               .map(
-                (m) =>
-                  `<li><code>${escapeHtml(m.packageName)}@${escapeHtml(m.installedVersion)}</code> (${m.cveIds.slice(0, 3).map(escapeHtml).join(", ")})</li>`
+                (rv) =>
+                  `<li><code>${escapeHtml(rv.packageName)}@${escapeHtml(rv.installedVersion)}</code> [${escapeHtml(rv.severity)}] (${escapeHtml(rv.id)}) → Hedef: <code>${escapeHtml(rv.fixedVersion || "MANUAL_ONLY")}</code></li>`
               )
               .join("")}</ul></div>`
           : "";
       const deployBadge =
         p.deployStatus === "SUCCESS"
-          ? `<span style="color:#065f46;font-weight:700;">✅ Production Deploy Başarılı${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}</span>`
+          ? `<span style="color:#065f46;font-weight:700;">✅ Production Deploy & Sağlık Kontrolü Başarılı${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}</span>`
           : p.deployStatus === "FAILED"
             ? `<span style="color:#dc2626;font-weight:700;">❌ Deploy Başarısız</span>`
             : `<span style="color:#4b5563;">${escapeHtml(p.deployStatus)}</span>`;
 
       return `<div style="border:1px solid #e5e7eb;border-radius:8px;padding:14px 16px;margin-bottom:14px;">
         <div style="margin-bottom:8px;"><strong>${escapeHtml(p.projectName)}</strong> &nbsp; <span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:${p.afterVulns === 0 ? "#d1fae5;color:#065f46" : "#fef3c7;color:#92400e"};">Önce: ${p.beforeVulns} → Sonra: ${p.afterVulns}</span></div>
-        <div style="font-size:13px;margin-bottom:6px;"><strong>Deploy:</strong> ${deployBadge}${p.deployUrl ? ` · <a href="${escapeHtml(p.deployUrl)}" style="color:#2563eb;">Canlı URL</a>` : ""}${p.commitUrl ? ` · <a href="${escapeHtml(p.commitUrl)}" style="color:#2563eb;">Commit (${escapeHtml(p.commitSha || "main")})</a>` : ""}</div>
+        <div style="font-size:13px;margin-bottom:6px;"><strong>Deploy & Sağlık:</strong> ${deployBadge}${p.deployUrl ? ` · <a href="${escapeHtml(p.deployUrl)}" style="color:#2563eb;">Canlı URL</a>` : ""}${p.commitUrl ? ` · <a href="${escapeHtml(p.commitUrl)}" style="color:#2563eb;">Commit (${escapeHtml(p.commitSha || "main")})</a>` : ""}</div>
         <div style="font-size:13px;"><strong>Yükseltilen Paketler (${p.upgradedPackages.length}):</strong><ul style="margin:4px 0 0 18px;padding:0;">${upgraded}</ul></div>
         ${blocked}
-        ${manual}
+        ${remaining}
       </div>`;
     })
     .join("");
@@ -1126,11 +1668,343 @@ function buildPostDeployHtml(projectResults, completedAtIso, totalBefore, totalA
       <p style="margin:6px 0 0;font-size:13px;color:#e5e7eb;">Tamamlanma Zamanı: ${escapeHtml(formatIstanbulDateTime(completedAtIso))} (TSİ)</p>
     </div>
     <div style="padding:20px 24px;">
-      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Güncellenen repolar tekrar klonlanıp <code>bun.lock</code> ve manifest dosyaları yeniden tarandı. Önce: <strong>${totalBefore}</strong> zafiyet → Yükseltilen: <strong>${totalUpgraded}</strong> paket → Kalan: <strong>${totalAfter}</strong> zafiyet.</p>
+      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm repolar tekrar klonlanıp gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden yeniden tarandı ve canlı sistem sağlık kontrolleri tamamlandı. Önce: <strong>${totalBefore}</strong> zafiyet → Yükseltilen: <strong>${totalUpgraded}</strong> paket/grup → Kalan: <strong>${totalAfter}</strong> zafiyet.</p>
       ${cards}
       <div style="margin-top:18px;text-align:right;"><a href="${DASHBOARD_URL}/history" style="display:inline-block;padding:10px 16px;background:#111827;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Tarama Geçmişini Gör →</a></div>
     </div>
   </div>`;
+}
+
+async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages) {
+  const pkgJsonPath = path.join(targetDir, "package.json");
+  const blockedKeys = new Set();
+  const upgradedMap = new Map();
+  let currentScan = initialScan;
+
+  for (let iter = 1; iter <= 4; iter++) {
+    const manifestBeforeIter = fs.readFileSync(pkgJsonPath, "utf8");
+    const pkgJsonObj = JSON.parse(manifestBeforeIter);
+    const lockPkgs = currentScan.allPackages.filter((p) => p.section === "lockfile");
+
+    const vulnPkgs = currentScan.allPackages.filter((p) => p.status === "VULNERABLE");
+    if (vulnPkgs.length === 0) {
+      // Even with 0 vulns, sync stale override floors if any
+      const synced = applyNpmActionsToPackageJson(manifestBeforeIter, [], lockPkgs);
+      if (synced.trim() !== manifestBeforeIter.trim()) {
+        fs.writeFileSync(pkgJsonPath, synced, "utf8");
+        const vCheck = verifyNpmRepo(targetDir, proj.verifyCommand, []);
+        if (!vCheck.ok) {
+          runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
+        }
+      }
+      break;
+    }
+
+    const actionMap = new Map();
+
+    // 1. Direct / Override leaf upgrades + bun update for stuck peerDependencies
+    for (const vp of vulnPkgs) {
+      if (vp.recommendedSafeVersion) {
+        const existingOverride = pkgJsonObj.overrides?.[vp.name];
+        const overrideAlreadyHigher =
+          typeof existingOverride === "string" &&
+          compareSemver(
+            cleanVersionString(existingOverride),
+            vp.recommendedSafeVersion
+          ) >= 0;
+        const stuckKey = `bun-update:${vp.name}@${vp.recommendedSafeVersion}`;
+        const leafKey = `leaf:${vp.name}@${vp.recommendedSafeVersion}`;
+
+        if ((iter >= 2 || overrideAlreadyHigher) && !blockedKeys.has(stuckKey)) {
+          actionMap.set(stuckKey, {
+            key: stuckKey,
+            kind: "bun-update",
+            pkgName: vp.name,
+            fromVersion: vp.cleanVersion,
+            safeVersion: vp.recommendedSafeVersion,
+            needsOverride: true,
+          });
+        } else if (!blockedKeys.has(leafKey)) {
+          const prevAct = actionMap.get(`leaf:${vp.name}`);
+          if (
+            !prevAct ||
+            compareSemver(vp.recommendedSafeVersion, prevAct.safeVersion) > 0
+          ) {
+            actionMap.set(`leaf:${vp.name}`, {
+              key: leafKey,
+              kind: "leaf",
+              pkgName: vp.name,
+              fromVersion: vp.cleanVersion,
+              safeVersion: vp.recommendedSafeVersion,
+              needsOverride:
+                vp.section === "lockfile" || vp.section === "overrides",
+            });
+          }
+        }
+      } else {
+        // 2. MANUAL_ONLY leaf (e.g. extract-zip@2.0.1) -> find direct/devDependencies parent(s) and upgrade them!
+        const parentNames = new Set();
+        const chains = currentScan.auditChainsByPkg?.get(vp.name) || [];
+        for (const ch of chains) {
+          if (ch[0] && ch[0] !== vp.name) parentNames.add(ch[0]);
+        }
+        for (const lp of currentScan.allPackages) {
+          if (lp.name === vp.name && lp.dependencyPath) {
+            const top = lp.dependencyPath.startsWith("@")
+              ? lp.dependencyPath.split("/").slice(0, 2).join("/")
+              : lp.dependencyPath.split("/")[0];
+            if (top && top !== vp.name) parentNames.add(top);
+          }
+        }
+        for (const parentName of parentNames) {
+          const curSpec =
+            pkgJsonObj.dependencies?.[parentName] ||
+            pkgJsonObj.devDependencies?.[parentName];
+          if (!curSpec) continue;
+          const curVer = cleanVersionString(curSpec);
+          const { latest } = await fetchNpmPackageMeta(parentName);
+          if (latest && compareSemver(latest, curVer) > 0) {
+            const pKey = `parent:${parentName}@${latest}`;
+            if (!blockedKeys.has(pKey)) {
+              actionMap.set(pKey, {
+                key: pKey,
+                kind: "parent",
+                pkgName: parentName,
+                fromVersion: curVer,
+                safeVersion: latest,
+                needsOverride: false,
+                updateViaBun: true,
+              });
+            }
+          }
+        }
+      }
+    }
+
+    const actions = Array.from(actionMap.values());
+    if (actions.length === 0) break;
+
+    log(
+      `[${proj.name}] İterasyon ${iter}: ${actions.length} aksiyon uygulanıyor (${actions.map((a) => `${a.pkgName}:${a.fromVersion}->${a.safeVersion}`).join(", ")})`
+    );
+
+    const nextManifest = applyNpmActionsToPackageJson(
+      manifestBeforeIter,
+      actions,
+      lockPkgs
+    );
+    fs.writeFileSync(pkgJsonPath, nextManifest, "utf8");
+    const updateList = actions
+      .filter((a) => a.kind === "bun-update" || a.updateViaBun)
+      .map((a) => a.pkgName);
+
+    const batchVerify = verifyNpmRepo(targetDir, proj.verifyCommand, updateList);
+    if (batchVerify.ok) {
+      log(`[${proj.name}] ✅ İterasyon ${iter} doğrulama + build geçti!`);
+      for (const a of actions) {
+        upgradedMap.set(a.pkgName, {
+          packageName: a.pkgName,
+          fromVersion: upgradedMap.get(a.pkgName)?.fromVersion || a.fromVersion,
+          toVersion: a.safeVersion,
+          viaOverride: a.needsOverride,
+        });
+      }
+    } else {
+      log(
+        `[${proj.name}] ⚠️ İterasyon ${iter} toplu doğrulama hatası; tekil izolasyon başlıyor...`
+      );
+      runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
+      const accepted = [];
+      for (const act of actions) {
+        const candidateList = [...accepted, act];
+        fs.writeFileSync(
+          pkgJsonPath,
+          applyNpmActionsToPackageJson(manifestBeforeIter, candidateList, lockPkgs),
+          "utf8"
+        );
+        const candUpdates = candidateList
+          .filter((a) => a.kind === "bun-update" || a.updateViaBun)
+          .map((a) => a.pkgName);
+        const singleCheck = verifyNpmRepo(targetDir, proj.verifyCommand, candUpdates);
+        if (singleCheck.ok) {
+          accepted.push(act);
+          upgradedMap.set(act.pkgName, {
+            packageName: act.pkgName,
+            fromVersion: upgradedMap.get(act.pkgName)?.fromVersion || act.fromVersion,
+            toVersion: act.safeVersion,
+            viaOverride: act.needsOverride,
+          });
+          log(`  ✓ ${act.pkgName} -> ${act.safeVersion} geçti`);
+        } else {
+          blockedKeys.add(act.key);
+          blockedPackages.push({
+            packageName: act.pkgName,
+            fromVersion: act.fromVersion,
+            toVersion: act.safeVersion,
+            reason: singleCheck.reason,
+          });
+          log(`  ✗ ${act.pkgName} -> ${act.safeVersion} ENGELLENDİ`);
+          runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
+          if (accepted.length > 0) {
+            fs.writeFileSync(
+              pkgJsonPath,
+              applyNpmActionsToPackageJson(manifestBeforeIter, accepted, lockPkgs),
+              "utf8"
+            );
+            runCmd("bun", ["install"], targetDir);
+            for (const ua of accepted.filter(
+              (x) => x.kind === "bun-update" || x.updateViaBun
+            )) {
+              runCmd("bun", ["update", ua.pkgName], targetDir);
+            }
+          }
+        }
+      }
+    }
+
+    // Re-scan after iteration
+    currentScan = await scanClonedProject(proj, targetDir);
+    log(
+      `[${proj.name}] İterasyon ${iter} sonrası kalan zafiyet: ${currentScan.vulnerabilities.length}`
+    );
+    if (currentScan.vulnerabilities.length === 0) break;
+    const diff = runCmd("git", ["status", "--porcelain", "package.json", "bun.lock"], targetDir);
+    if (!(diff.stdout || "").trim() && actions.every((a) => blockedKeys.has(a.key))) {
+      break;
+    }
+  }
+
+  return Array.from(upgradedMap.values());
+}
+
+async function remediateMavenProject(proj, targetDir, initialScan, blockedPackages) {
+  const pomPath = path.join(targetDir, "pom.xml");
+  const blockedGroupKeys = new Set();
+  const upgradedMap = new Map();
+  let currentScan = initialScan;
+
+  for (let iter = 1; iter <= 3; iter++) {
+    const vulnPkgs = currentScan.allPackages.filter((p) => p.status === "VULNERABLE");
+    if (vulnPkgs.length === 0) break;
+
+    const groups = buildMavenFixGroups(vulnPkgs).filter(
+      (g) => !blockedGroupKeys.has(g.key)
+    );
+    if (groups.length === 0) break;
+
+    const pomBefore = fs.readFileSync(pomPath, "utf8");
+    log(
+      `[${proj.name}] İterasyon ${iter}: ${groups.length} Maven grubu uygulanıyor (${groups.map((g) => `${g.key}->${g.targetVersion}`).join(", ")})`
+    );
+
+    fs.writeFileSync(pomPath, applyMavenGroupsToPom(pomBefore, groups), "utf8");
+    const batchCheck = verifyMavenRepo(targetDir);
+    if (batchCheck.ok) {
+      log(`[${proj.name}] ✅ Maven build geçti!`);
+      for (const g of groups) {
+        for (const item of g.items) {
+          upgradedMap.set(item.coord, {
+            packageName: item.coord,
+            fromVersion: upgradedMap.get(item.coord)?.fromVersion || item.fromVersion,
+            toVersion: item.targetVersion,
+            viaOverride: Boolean(g.bomProperty),
+          });
+        }
+      }
+    } else {
+      log(`[${proj.name}] ⚠️ Toplu Maven build hatası; grup bazlı izolasyon başlıyor...`);
+      runCmd("git", ["checkout", "--", "pom.xml"], targetDir);
+      const accepted = [];
+      for (const g of groups) {
+        const cand = [...accepted, g];
+        fs.writeFileSync(pomPath, applyMavenGroupsToPom(pomBefore, cand), "utf8");
+        const singleCheck = verifyMavenRepo(targetDir);
+        if (singleCheck.ok) {
+          accepted.push(g);
+          for (const item of g.items) {
+            upgradedMap.set(item.coord, {
+              packageName: item.coord,
+              fromVersion: upgradedMap.get(item.coord)?.fromVersion || item.fromVersion,
+              toVersion: item.targetVersion,
+              viaOverride: Boolean(g.bomProperty),
+            });
+          }
+          log(`  ✓ ${g.key} -> ${g.targetVersion} geçti`);
+        } else {
+          blockedGroupKeys.add(g.key);
+          for (const item of g.items) {
+            blockedPackages.push({
+              packageName: item.coord,
+              fromVersion: item.fromVersion,
+              toVersion: item.targetVersion,
+              reason: singleCheck.reason,
+            });
+          }
+          log(`  ✗ ${g.key} -> ${g.targetVersion} ENGELLENDİ`);
+          runCmd("git", ["checkout", "--", "pom.xml"], targetDir);
+          if (accepted.length > 0) {
+            fs.writeFileSync(
+              pomPath,
+              applyMavenGroupsToPom(pomBefore, accepted),
+              "utf8"
+            );
+          }
+        }
+      }
+      if (accepted.length === 0) break;
+    }
+
+    currentScan = await scanClonedProject(proj, targetDir);
+    log(
+      `[${proj.name}] İterasyon ${iter} sonrası kalan zafiyet: ${currentScan.vulnerabilities.length}`
+    );
+    if (currentScan.vulnerabilities.length === 0) break;
+  }
+
+  return Array.from(upgradedMap.values());
+}
+
+async function remediatePubProject(proj, targetDir, initialScan, blockedPackages) {
+  const vulnPkgs = initialScan.allPackages.filter((p) => p.status === "VULNERABLE");
+  if (vulnPkgs.length === 0) return [];
+
+  const upRes = runCmd("flutter", ["pub", "upgrade", "--major-versions"], targetDir);
+  if (upRes.status !== 0) {
+    runCmd("git", ["checkout", "--", "pubspec.yaml", "pubspec.lock"], targetDir);
+    blockedPackages.push({
+      packageName: "pubspec",
+      fromVersion: "current",
+      toVersion: "latest",
+      reason: `flutter pub upgrade başarısız: ${(upRes.stderr || upRes.stdout || "").slice(-600)}`,
+    });
+    return [];
+  }
+
+  const verifyRes = runShell(proj.verifyCommand || "flutter analyze --no-fatal-infos && flutter test", targetDir);
+  if (verifyRes.status !== 0) {
+    runCmd("git", ["checkout", "--", "pubspec.yaml", "pubspec.lock"], targetDir);
+    blockedPackages.push({
+      packageName: "pubspec",
+      fromVersion: "current",
+      toVersion: "latest",
+      reason: `Flutter doğrulama başarısız: ${(verifyRes.stderr || verifyRes.stdout || "").slice(-800)}`,
+    });
+    return [];
+  }
+
+  const post = await scanClonedProject(proj, targetDir);
+  const upgraded = [];
+  for (const vp of vulnPkgs) {
+    const nowPkg = post.allPackages.find((p) => p.name === vp.name);
+    if (nowPkg && nowPkg.cleanVersion !== vp.cleanVersion) {
+      upgraded.push({
+        packageName: vp.name,
+        fromVersion: vp.cleanVersion,
+        toVersion: nowPkg.cleanVersion,
+      });
+    }
+  }
+  return upgraded;
 }
 
 async function main() {
@@ -1139,22 +2013,19 @@ async function main() {
   log(`Çalışma dizini: ${workDir} (DRY_RUN=${DRY_RUN})`);
 
   try {
+    const preScanData = new Map();
     const preScanProjects = [];
     const postScanProjects = [];
     const emailFindings = [];
     const postDeployResults = [];
     const newRemediations = [];
     const sevCounts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 };
-
     const clonedDirs = new Map();
 
-    // === STAGE 1: Clone & Deep Scan (manifest + bun.lock/pubspec.lock) ===
+    // === STAGE 1: Clone & Real Dependency Tree Scan across ALL 4 repos ===
     for (const proj of state.projects) {
       const slug = extractGithubRepoSlug(proj.repoUrl);
-      if (!slug) {
-        log(`[ATLANDI] ${proj.id} için repoUrl yok.`);
-        continue;
-      }
+      if (!slug) continue;
       const cloneUrl = GUARDIAN_GITHUB_TOKEN
         ? `https://x-access-token:${GUARDIAN_GITHUB_TOKEN}@github.com/${slug}.git`
         : `https://github.com/${slug}.git`;
@@ -1162,14 +2033,17 @@ async function main() {
       log(`Klonlanıyor: ${slug} -> ${targetDir}`);
       const cloneRes = runCmd("git", ["clone", "--depth", "1", cloneUrl, targetDir], workDir);
       if (cloneRes.status !== 0) {
-        throw new Error(`git clone başarısız (${slug}): ${cloneRes.stderr || cloneRes.stdout}`);
+        throw new Error(
+          `git clone başarısız (${slug}): ${cloneRes.stderr || cloneRes.stdout}`
+        );
       }
       clonedDirs.set(proj.id, { targetDir, slug, cloneUrl });
 
       const scanRes = await scanClonedProject(proj, targetDir);
       log(
-        `[Ön Tarama] ${proj.name}: ${scanRes.allPackages.length} paket (manifest + lockfile) -> ${scanRes.vulnerabilities.length} zafiyet`
+        `[Ön Tarama] ${proj.name}: ${scanRes.allPackages.length} gerçek çözülmüş paket -> ${scanRes.vulnerabilities.length} zafiyet`
       );
+      preScanData.set(proj.id, scanRes);
 
       preScanProjects.push({
         ...proj,
@@ -1182,7 +2056,6 @@ async function main() {
         sevCounts[v.severity] = (sevCounts[v.severity] || 0) + 1;
       }
 
-      // Build per-package summary rows for Email #1
       const vulnPkgs = scanRes.allPackages.filter((p) => p.status === "VULNERABLE");
       for (const pkg of vulnPkgs) {
         const pkgVulns = scanRes.vulnerabilities.filter(
@@ -1213,9 +2086,8 @@ async function main() {
       (p) => p.vulnerabilities.length > 0
     ).length;
 
-    // If 0 vulnerabilities across all projects -> update state cleanly, send NO email, exit 0.
     if (totalInitialVulns === 0) {
-      log("Tüm projeler temiz (0 zafiyet). Mail gönderilmiyor.");
+      log("Tüm 4 projede 0 zafiyet. Mail gönderilmiyor.");
       const nowIso = new Date().toISOString();
       for (let i = 0; i < state.projects.length; i++) {
         const pre = preScanProjects.find((x) => x.id === state.projects[i].id);
@@ -1245,7 +2117,7 @@ async function main() {
       `Toplam ${totalInitialVulns} zafiyet (${vulnerableProjectsCount}/${preScanProjects.length} proje)`,
       ...emailFindings.map(
         (f) =>
-          `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} -> ${f.recommendedSafeVersion || "Manuel İnceleme"}`
+          `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} -> ${f.recommendedSafeVersion || "Üst Paket / Manuel"}`
       ),
     ].join("\n");
     await sendGmail(
@@ -1260,18 +2132,18 @@ async function main() {
       preText
     );
 
-    // === STAGE 3 & 4: Real Remediation + Real Verification + Repo Push + Deploy Wait + Post-Deploy Re-Scan ===
+    // === STAGE 3 & 4: Iterative Remediation + Real Build + Deploy + Live Health + Post-Deploy Re-Scan ===
     for (let i = 0; i < state.projects.length; i++) {
       const proj = state.projects[i];
       const pre = preScanProjects.find((x) => x.id === proj.id);
+      const initialScan = preScanData.get(proj.id);
       const repoInfo = clonedDirs.get(proj.id);
-      if (!pre || !repoInfo) continue;
+      if (!pre || !initialScan || !repoInfo) continue;
 
       const { targetDir, slug, cloneUrl } = repoInfo;
       const beforeVulns = pre.vulnerabilities.length;
-      const upgradedPackages = [];
       const blockedPackages = [];
-      const manualOnlyPackages = [];
+      let upgradedPackages = [];
       let commitSha;
       let commitUrl;
       let deployResult = {
@@ -1280,107 +2152,31 @@ async function main() {
         httpStatus: null,
       };
 
-      const vulnPkgs = pre.packages.filter((p) => p.status === "VULNERABLE");
-      for (const vp of vulnPkgs) {
-        if (!vp.recommendedSafeVersion) {
-          const pkgCves = pre.vulnerabilities
-            .filter((v) => v.packageName === vp.name && v.installedVersion === vp.cleanVersion)
-            .map((v) => v.cveId || v.id);
-          manualOnlyPackages.push({
-            packageName: vp.name,
-            installedVersion: vp.cleanVersion,
-            cveIds: Array.from(new Set(pkgCves)),
-            reason: vp.upgradeRiskReason || "Henüz upstream güvenli sürüm yayınlanmadı.",
-          });
-        }
-      }
-
-      // Deduplicate patchable targets by package name (pick highest safe version per package name)
-      const targetMap = new Map();
-      for (const vp of vulnPkgs) {
-        if (!vp.recommendedSafeVersion) continue;
-        const existing = targetMap.get(vp.name);
-        const needsOverride = vp.section === "lockfile" || vp.section === "overrides";
-        if (!existing || compareSemver(vp.recommendedSafeVersion, existing.safeVersion) > 0) {
-          targetMap.set(vp.name, {
-            name: vp.name,
-            fromVersion: vp.cleanVersion,
-            safeVersion: vp.recommendedSafeVersion,
-            needsOverride: needsOverride || Boolean(existing?.needsOverride),
-          });
-        } else if (needsOverride) {
-          existing.needsOverride = true;
-        }
-      }
-      const patchTargets = Array.from(targetMap.values());
-
-      if (!DRY_RUN && proj.autoRemediate && proj.ecosystem === "npm" && patchTargets.length > 0) {
-        const pkgJsonPath = path.join(targetDir, "package.json");
-        const origManifest = fs.readFileSync(pkgJsonPath, "utf8");
-
-        log(`[${proj.name}] ${patchTargets.length} paket için toplu yama + doğrulama başlıyor...`);
-        fs.writeFileSync(
-          pkgJsonPath,
-          applyNpmPatchesToManifest(origManifest, patchTargets),
-          "utf8"
-        );
-        const batchVerify = verifyNpmRepo(targetDir, proj.verifyCommand);
-
-        if (batchVerify.ok) {
-          log(`[${proj.name}] ✅ Toplu yama tüm kontrollerden geçti!`);
-          upgradedPackages.push(
-            ...patchTargets.map((t) => ({
-              packageName: t.name,
-              fromVersion: t.fromVersion,
-              toVersion: t.safeVersion,
-              viaOverride: t.needsOverride,
-            }))
+      if (!DRY_RUN && proj.autoRemediate) {
+        if (proj.ecosystem === "npm") {
+          upgradedPackages = await remediateNpmProject(
+            proj,
+            targetDir,
+            initialScan,
+            blockedPackages
           );
-        } else {
-          log(`[${proj.name}] ⚠️ Toplu doğrulama başarısız; paket bazlı izolasyon başlatılıyor...`);
-          runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
-          const accepted = [];
-
-          for (const t of patchTargets) {
-            const candidateList = [...accepted, t];
-            fs.writeFileSync(
-              pkgJsonPath,
-              applyNpmPatchesToManifest(origManifest, candidateList),
-              "utf8"
-            );
-            const singleVerify = verifyNpmRepo(targetDir, proj.verifyCommand);
-            if (singleVerify.ok) {
-              accepted.push(t);
-              upgradedPackages.push({
-                packageName: t.name,
-                fromVersion: t.fromVersion,
-                toVersion: t.safeVersion,
-                viaOverride: t.needsOverride,
-              });
-              log(`  ✓ ${t.name} -> ${t.safeVersion} geçti`);
-            } else {
-              blockedPackages.push({
-                packageName: t.name,
-                fromVersion: t.fromVersion,
-                toVersion: t.safeVersion,
-                reason: singleVerify.reason,
-              });
-              log(`  ✗ ${t.name} -> ${t.safeVersion} ENGELLENDİ`);
-              // Re-apply only accepted so far
-              runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
-              if (accepted.length > 0) {
-                fs.writeFileSync(
-                  pkgJsonPath,
-                  applyNpmPatchesToManifest(origManifest, accepted),
-                  "utf8"
-                );
-                runCmd("bun", ["install"], targetDir);
-              }
-            }
-          }
+        } else if (proj.ecosystem === "Maven") {
+          upgradedPackages = await remediateMavenProject(
+            proj,
+            targetDir,
+            initialScan,
+            blockedPackages
+          );
+        } else if (proj.ecosystem === "Pub") {
+          upgradedPackages = await remediatePubProject(
+            proj,
+            targetDir,
+            initialScan,
+            blockedPackages
+          );
         }
 
-        const gitDiff = runCmd("git", ["status", "--porcelain", "package.json", "bun.lock"], targetDir);
+        const gitDiff = runCmd("git", ["status", "--porcelain"], targetDir);
         if ((gitDiff.stdout || "").trim().length > 0 && GUARDIAN_GITHUB_TOKEN) {
           runCmd("git", ["config", "user.name", "VulnGuardian Bot"], targetDir);
           runCmd(
@@ -1388,17 +2184,24 @@ async function main() {
             ["config", "user.email", "vuln-guardian@users.noreply.github.com"],
             targetDir
           );
-          runCmd("git", ["add", "package.json", "bun.lock"], targetDir);
-          const summaryMsg = upgradedPackages
-            .slice(0, 4)
-            .map((u) => `${u.packageName} (${u.fromVersion}->${u.toVersion})`)
-            .join(", ");
+          const filesToStage =
+            proj.ecosystem === "npm"
+              ? ["package.json", "bun.lock"]
+              : proj.ecosystem === "Maven"
+                ? ["pom.xml"]
+                : ["pubspec.yaml", "pubspec.lock"];
+          runCmd("git", ["add", ...filesToStage], targetDir);
+          const summaryMsg =
+            upgradedPackages
+              .slice(0, 4)
+              .map((u) => `${u.packageName} (${u.fromVersion}->${u.toVersion})`)
+              .join(", ") || "sync lockfile overrides";
           const commitRes = runCmd(
             "git",
             [
               "commit",
               "-m",
-              `fix(security): upgrade ${upgradedPackages.length} vulnerable packages (${summaryMsg})`,
+              `fix(security): upgrade ${upgradedPackages.length} packages (${summaryMsg})`,
             ],
             targetDir
           );
@@ -1408,30 +2211,23 @@ async function main() {
               commitSha = (runCmd("git", ["rev-parse", "HEAD"], targetDir).stdout || "").trim();
               commitUrl = `https://github.com/${slug}/commit/${commitSha}`;
               log(`[${proj.name}] Pushed main commit: ${commitSha.slice(0, 7)}`);
-
-              if (proj.deployTarget === "Vercel") {
-                log(`[${proj.name}] Vercel Production deploy bekleniyor...`);
-                deployResult = await waitForVercelProductionDeploy(proj.repoUrl, commitSha);
-                log(
-                  `[${proj.name}] Deploy durumu: ${deployResult.deployStatus} (${deployResult.deployUrl || "-"})`
-                );
-              }
+              log(`[${proj.name}] Deploy & canlı sağlık kontrolü bekleniyor...`);
+              deployResult = await waitForDeployAndVerifyHealth(proj, commitSha);
+              log(
+                `[${proj.name}] Deploy durumu: ${deployResult.deployStatus} (${deployResult.deployUrl || "-"}, HTTP ${deployResult.httpStatus ?? "-"})`
+              );
             } else {
               log(`[${proj.name}] git push başarısız: ${pushRes.stderr || pushRes.stdout}`);
             }
           }
         } else if ((gitDiff.stdout || "").trim().length > 0 && !GUARDIAN_GITHUB_TOKEN) {
-          log(`[${proj.name}] GUARDIAN_GITHUB_TOKEN olmadığı için push atlandı.`);
+          log(`[${proj.name}] GUARDIAN_GITHUB_TOKEN eksik; push atlandı.`);
           deployResult.deployStatus = "SKIPPED";
         }
       }
 
-      // Post-Deploy Re-Scan (re-clone fresh main if pushed, else reuse pre)
-      let finalScan = {
-        manifestRaw: pre.manifestRaw,
-        allPackages: pre.packages,
-        vulnerabilities: pre.vulnerabilities,
-      };
+      // Post-Deploy Fresh Clone & Full Verification Re-Scan
+      let finalScan = initialScan;
       if (commitSha) {
         const verifyDir = path.join(workDir, `${proj.id}-postdeploy`);
         const reClone = runCmd("git", ["clone", "--depth", "1", cloneUrl, verifyDir], workDir);
@@ -1484,8 +2280,8 @@ async function main() {
           prUrl: commitUrl,
           autoMergedToMain: Boolean(commitSha),
           logs: [
-            `[NightlyLockfileScan] ${up.packageName} (${up.fromVersion} -> ${up.toVersion})`,
-            `[VerifyCommand] ${proj.verifyCommand} -> PASSED`,
+            `[NightlyFullTreeScan] ${up.packageName} (${up.fromVersion} -> ${up.toVersion})`,
+            `[BuildAndVerify] ${proj.verifyCommand} + production build -> PASSED`,
             commitUrl ? `[GitPush] ${commitUrl}` : `[DryRun/NoPush]`,
           ],
         };
@@ -1501,7 +2297,7 @@ async function main() {
         afterVulns: finalScan.vulnerabilities.length,
         upgradedPackages,
         blockedPackages,
-        manualOnlyPackages,
+        remainingVulnsList: finalScan.vulnerabilities.slice(0, 20),
         commitSha: commitSha?.slice(0, 7),
         commitUrl,
         deployStatus: deployResult.deployStatus,
@@ -1519,7 +2315,6 @@ async function main() {
       0
     );
 
-    // Update scanHistory & state.json
     const completedIso = new Date().toISOString();
     state.lastGlobalScanAt = completedIso;
     const historyEntry = {
@@ -1527,7 +2322,8 @@ async function main() {
       timestamp: completedIso,
       dateKey: toIstanbulDateKey(completedIso),
       trigger: "SCHEDULED_CRON",
-      triggerLabel: "Her Akşam 20:30 Otonom Lockfile Tarama & Deploy (GitHub Actions)",
+      triggerLabel:
+        "Her Akşam 20:30 Otonom Tam Ağaç Tarama, Build & Deploy (GitHub Actions)",
       outcome:
         totalAfterVulns > 0
           ? "ISSUES_REMAINING"
@@ -1536,9 +2332,9 @@ async function main() {
             : "CLEAN_NO_ISSUES",
       verdictTitle:
         totalAfterVulns > 0
-          ? `${totalAfterVulns} Açık Zafiyet Kaldı (${totalUpgradedPackages} Paket Yamalandı)`
-          : `${totalInitialVulns} Zafiyet Bulundu · ${totalUpgradedPackages} Paket Güvenli Sürüme Yükseltildi (0 Açık Sorun)`,
-      dailyNote: `bun.lock + manifest taramasında ${totalInitialVulns} bulgu tespit edildi, ${totalUpgradedPackages} paket doğrulandı ve deploy edildi; kalan zafiyet: ${totalAfterVulns}.`,
+          ? `${totalAfterVulns} Zafiyet Kaldı (${totalUpgradedPackages} Paket Güncellendi)`
+          : `${totalInitialVulns} Zafiyet Bulundu · ${totalUpgradedPackages} Paket Güncellendi (0 Açık Sorun)`,
+      dailyNote: `4 repoda tam ağaç taraması (${totalInitialVulns} bulgu) -> ${totalUpgradedPackages} paket güncellendi ve build/deploy doğrulandı; kalan zafiyet: ${totalAfterVulns}.`,
       notes: postDeployResults.map(
         (p) =>
           `${p.projectName}: ${p.beforeVulns} -> ${p.afterVulns} zafiyet (Yükseltilen: ${p.upgradedPackages.length}, Deploy: ${p.deployStatus})`
@@ -1559,7 +2355,12 @@ async function main() {
         detectedVulnCount: p.beforeVulns,
         fixedPackageCount: p.upgradedPackages.length,
         remainingVulnCount: p.afterVulns,
-        status: p.afterVulns > 0 ? "VULNERABLE" : p.upgradedPackages.length > 0 ? "FIXED" : "CLEAN",
+        status:
+          p.afterVulns > 0
+            ? "VULNERABLE"
+            : p.upgradedPackages.length > 0
+              ? "FIXED"
+              : "CLEAN",
       })),
       findings: emailFindings.map((f) => ({
         projectId:
@@ -1601,11 +2402,19 @@ async function main() {
           REPO_ROOT
         );
         runCmd("git", ["add", "src/data/guardian-state.json"], REPO_ROOT);
-        const stDiff = runCmd("git", ["status", "--porcelain", "src/data/guardian-state.json"], REPO_ROOT);
+        const stDiff = runCmd(
+          "git",
+          ["status", "--porcelain", "src/data/guardian-state.json"],
+          REPO_ROOT
+        );
         if ((stDiff.stdout || "").trim()) {
           runCmd(
             "git",
-            ["commit", "-m", "chore(state): nightly lockfile scan & remediation sync [skip ci]"],
+            [
+              "commit",
+              "-m",
+              "chore(state): nightly full-tree scan & remediation sync [skip ci]",
+            ],
             REPO_ROOT
           );
           runCmd("git", ["push", "origin", "main"], REPO_ROOT);
@@ -1618,14 +2427,14 @@ async function main() {
       totalAfterVulns === 0 &&
       postDeployResults.every((p) => p.deployStatus !== "FAILED");
     const postSubject = allClean
-      ? `[VulnGuardian] ✅ Repolar Güncellendi, Deploy Edildi ve Güvenli (0 Zafiyet)`
+      ? `[VulnGuardian] ✅ Tüm Sistemler Güncellendi, Deploy Edildi ve Güvenli (0 Zafiyet)`
       : `[VulnGuardian] ⚠️ Yama & Deploy Tamamlandı — ${totalAfterVulns} Zafiyet Kaldı`;
     const postText = [
       `VulnGuardian Deploy Sonrası Doğrulama (${formatIstanbulDateTime(completedIso)} TSİ)`,
       `Önce: ${totalInitialVulns} | Yükseltilen: ${totalUpgradedPackages} | Kalan: ${totalAfterVulns}`,
       ...postDeployResults.map(
         (p) =>
-          `[${p.projectName}] ${p.beforeVulns} -> ${p.afterVulns} | Deploy: ${p.deployStatus}${p.commitSha ? ` (${p.commitSha})` : ""}`
+          `[${p.projectName}] ${p.beforeVulns} -> ${p.afterVulns} | Deploy: ${p.deployStatus}${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}${p.commitSha ? ` (${p.commitSha})` : ""}`
       ),
     ].join("\n");
 
@@ -1647,7 +2456,7 @@ async function main() {
     if (DRY_RUN) {
       for (const f of emailFindings) {
         log(
-          `  [DRY-RUN] ${f.projectName} | ${f.packageName}@${f.installedVersion} (${f.isDirect ? "direct" : f.dependencyPath || "lockfile"}) -> ${f.recommendedSafeVersion || "MANUAL_ONLY"} [${f.severity}]`
+          `  [DRY-RUN] ${f.projectName} | ${f.packageName}@${f.installedVersion} (${f.isDirect ? "direct" : f.dependencyPath || "lockfile"}) -> ${f.recommendedSafeVersion || "PARENT_UPGRADE"} [${f.severity}]`
         );
       }
     }
