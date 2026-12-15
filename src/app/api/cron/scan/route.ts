@@ -4,13 +4,19 @@ import {
   applySafeVersionToManifest,
   buildSecurityNewsFeed,
   classifyUpgradeRisk,
+  compactPackagesForState,
   computeNextDailyScanIso,
+  mergeManifestAndLockfilePackages,
+  parseBunLockContent,
   parseManifestContent,
+  parsePackageLockContent,
+  parsePubspecLockContent,
   queryOsvForPackages,
   runCanaryVerificationPipeline,
 } from "@/lib/scanner-engine";
 import {
   extractGithubRepoSlug,
+  fetchLockfileFromGithub,
   fetchManifestFromGithub,
   verifyAndMergeBatchCanaryBranchOnGithub,
 } from "@/lib/github-sync";
@@ -103,7 +109,26 @@ export async function GET(request: Request) {
     }
 
     if (!manifestRaw) continue;
-    let packages = parseManifestContent(p.ecosystem, manifestRaw);
+    let lockfileRaw: { filename: string; content: string } | null = null;
+    if (p.ecosystem === "npm" || p.ecosystem === "Pub") {
+      lockfileRaw = await fetchLockfileFromGithub(
+        p.repoUrl,
+        p.manifestFile,
+        p.ecosystem,
+        "main"
+      );
+    }
+    const manifestPkgs = parseManifestContent(p.ecosystem, manifestRaw);
+    const lockPkgs = !lockfileRaw?.content
+      ? []
+      : lockfileRaw.filename.endsWith("bun.lock")
+        ? parseBunLockContent(lockfileRaw.content)
+        : lockfileRaw.filename.endsWith("package-lock.json")
+          ? parsePackageLockContent(lockfileRaw.content)
+          : lockfileRaw.filename.endsWith("pubspec.lock")
+            ? parsePubspecLockContent(lockfileRaw.content)
+            : [];
+    let packages = mergeManifestAndLockfilePackages(manifestPkgs, lockPkgs);
     let vulnerabilities = await queryOsvForPackages(packages);
 
     // STEP 1: Initial Scan Report (Ön Tarama Raporu)
@@ -117,7 +142,7 @@ export async function GET(request: Request) {
 
     preRemediationProjects.push({
       ...p,
-      packages: [...packages],
+      packages: compactPackagesForState([...packages]),
       vulnerabilities: [...vulnerabilities],
     });
 
@@ -309,7 +334,7 @@ export async function GET(request: Request) {
       lastScanAt: scanTime.toISOString(),
       nextScanAt: computeNextDailyScanIso(dailyTime),
       status: vulnerabilities.length > 0 ? "VULNERABLE" : "HEALTHY",
-      packages,
+      packages: compactPackagesForState(packages),
       vulnerabilities,
     };
     scannedIds.push(p.id);

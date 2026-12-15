@@ -108,6 +108,38 @@ export async function fetchManifestFromGithub(
   return null;
 }
 
+export async function fetchLockfileFromGithub(
+  repoUrl: string | undefined,
+  manifestFile: string,
+  ecosystem: string,
+  branch = "main",
+  customToken?: string
+): Promise<{ filename: string; content: string } | null> {
+  const dirPrefix = manifestFile.includes("/")
+    ? manifestFile.slice(0, manifestFile.lastIndexOf("/") + 1)
+    : "";
+
+  const candidates =
+    ecosystem === "npm"
+      ? [`${dirPrefix}bun.lock`, `${dirPrefix}package-lock.json`]
+      : ecosystem === "Pub"
+        ? [`${dirPrefix}pubspec.lock`]
+        : [];
+
+  for (const filename of candidates) {
+    const res = await fetchManifestFromGithub(
+      repoUrl,
+      filename,
+      branch,
+      customToken
+    );
+    if (res?.content) {
+      return { filename, content: res.content };
+    }
+  }
+  return null;
+}
+
 function parseSemverTuple(v: string): [number, number, number] {
   const m = String(v)
     .trim()

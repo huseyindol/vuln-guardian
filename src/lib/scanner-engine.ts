@@ -301,6 +301,198 @@ export function parseManifestContent(
   return packages;
 }
 
+/**
+ * Parses `bun.lock` (JSONC) and extracts all resolved packages (both root-hoisted and nested copies).
+ */
+export function parseBunLockContent(content: string): PackageDependency[] {
+  const packages: PackageDependency[] = [];
+  if (!content || typeof content !== "string") return packages;
+
+  const cleanJsonText = content.replace(/,\s*([}\]])/g, "$1");
+  let parsed: { packages?: Record<string, unknown> };
+  try {
+    parsed = JSON.parse(cleanJsonText) as { packages?: Record<string, unknown> };
+  } catch {
+    return packages;
+  }
+
+  const entries = parsed.packages;
+  if (!entries || typeof entries !== "object") return packages;
+
+  const seen = new Set<string>();
+  for (const [resolutionKey, val] of Object.entries(entries)) {
+    if (!Array.isArray(val) || typeof val[0] !== "string") continue;
+    const specStr = val[0].trim();
+    const atIdx = specStr.lastIndexOf("@");
+    if (atIdx <= 0) continue;
+
+    const pkgName = specStr.slice(0, atIdx);
+    const rawVersion = specStr.slice(atIdx + 1);
+    if (
+      !pkgName ||
+      !rawVersion ||
+      rawVersion.startsWith("workspace:") ||
+      rawVersion.startsWith("file:") ||
+      rawVersion.startsWith("link:")
+    ) {
+      continue;
+    }
+
+    const cleanVersion = cleanVersionString(rawVersion);
+    if (!cleanVersion || !/^[0-9]/.test(cleanVersion)) continue;
+
+    const dedupeKey = `${pkgName}@${cleanVersion}`;
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+
+    packages.push({
+      name: pkgName,
+      rawSpec: rawVersion,
+      cleanVersion,
+      section: "lockfile",
+      dependencyPath: resolutionKey !== pkgName ? resolutionKey : undefined,
+      ecosystem: "npm",
+      status: "SAFE",
+      vulnerabilityCount: 0,
+      recommendedSafeVersion: null,
+    });
+  }
+
+  return packages;
+}
+
+/**
+ * Parses `package-lock.json` v2/v3 `packages` map for all resolved dependencies.
+ */
+export function parsePackageLockContent(content: string): PackageDependency[] {
+  const packages: PackageDependency[] = [];
+  if (!content || typeof content !== "string") return packages;
+
+  let parsed: {
+    packages?: Record<string, { version?: string; link?: boolean }>;
+  };
+  try {
+    parsed = JSON.parse(content) as {
+      packages?: Record<string, { version?: string; link?: boolean }>;
+    };
+  } catch {
+    return packages;
+  }
+
+  if (!parsed.packages || typeof parsed.packages !== "object") return packages;
+
+  const seen = new Set<string>();
+  for (const [pkgPath, meta] of Object.entries(parsed.packages)) {
+    if (!pkgPath || pkgPath === "" || meta?.link || !meta?.version) continue;
+    const parts = pkgPath.split("node_modules/");
+    const pkgName = parts[parts.length - 1];
+    if (!pkgName) continue;
+    const cleanVersion = cleanVersionString(meta.version);
+    if (!cleanVersion || !/^[0-9]/.test(cleanVersion)) continue;
+
+    const dedupeKey = `${pkgName}@${cleanVersion}`;
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+
+    packages.push({
+      name: pkgName,
+      rawSpec: meta.version,
+      cleanVersion,
+      section: "lockfile",
+      dependencyPath: pkgPath,
+      ecosystem: "npm",
+      status: "SAFE",
+      vulnerabilityCount: 0,
+      recommendedSafeVersion: null,
+    });
+  }
+  return packages;
+}
+
+/**
+ * Parses `pubspec.lock` YAML for resolved Pub packages.
+ */
+export function parsePubspecLockContent(content: string): PackageDependency[] {
+  const packages: PackageDependency[] = [];
+  if (!content || typeof content !== "string") return packages;
+
+  const lines = content.split(/\r?\n/);
+  let inPackages = false;
+  let currentPkg: string | null = null;
+  const seen = new Set<string>();
+
+  for (const line of lines) {
+    if (/^packages:\s*$/.test(line.trim())) {
+      inPackages = true;
+      continue;
+    }
+    if (!inPackages) continue;
+    if (/^[a-zA-Z0-9_]+:\s*$/.test(line) && !line.startsWith(" ")) {
+      break;
+    }
+    const pkgMatch = line.match(/^  ([a-zA-Z0-9_-]+):\s*$/);
+    if (pkgMatch) {
+      currentPkg = pkgMatch[1];
+      continue;
+    }
+    const verMatch = line.match(/^\s{4}version:\s*"([^"]+)"/);
+    if (currentPkg && verMatch) {
+      const cleanVersion = cleanVersionString(verMatch[1]);
+      if (cleanVersion && /^[0-9]/.test(cleanVersion)) {
+        const key = `${currentPkg}@${cleanVersion}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          packages.push({
+            name: currentPkg,
+            rawSpec: verMatch[1],
+            cleanVersion,
+            section: "lockfile",
+            ecosystem: "Pub",
+            status: "SAFE",
+            vulnerabilityCount: 0,
+            recommendedSafeVersion: null,
+          });
+        }
+      }
+      currentPkg = null;
+    }
+  }
+  return packages;
+}
+
+/**
+ * Merges direct manifest packages with resolved lockfile packages without duplicating (name, version).
+ */
+export function mergeManifestAndLockfilePackages(
+  manifestPkgs: PackageDependency[],
+  lockfilePkgs: PackageDependency[]
+): PackageDependency[] {
+  const merged = [...manifestPkgs];
+  const existingKeys = new Set(
+    manifestPkgs.map((p) => `${p.name}@${p.cleanVersion}`)
+  );
+  for (const lpkg of lockfilePkgs) {
+    const key = `${lpkg.name}@${lpkg.cleanVersion}`;
+    if (!existingKeys.has(key)) {
+      existingKeys.add(key);
+      merged.push(lpkg);
+    }
+  }
+  return merged;
+}
+
+/**
+ * Keeps all manifest packages plus any lockfile packages that are VULNERABLE or PATCHED,
+ * avoiding storing ~1500 safe transitive packages inside guardian-state.json.
+ */
+export function compactPackagesForState(
+  packages: PackageDependency[]
+): PackageDependency[] {
+  return packages.filter(
+    (p) => p.section !== "lockfile" || p.status !== "SAFE"
+  );
+}
+
 export function compareSemver(a: string, b: string): number {
   const pa = cleanVersionString(a)
     .split(/[.-]/)
@@ -557,8 +749,9 @@ export async function queryOsvForPackages(
           .slice(0, 8)
           .map((ref) => ref.url || "")
           .filter(Boolean),
-        isDirect: pkg.section !== "overrides",
+        isDirect: pkg.section !== "overrides" && pkg.section !== "lockfile",
         dependencySection: pkg.section,
+        ...(pkg.dependencyPath ? { dependencyPath: pkg.dependencyPath } : {}),
       });
     }
 

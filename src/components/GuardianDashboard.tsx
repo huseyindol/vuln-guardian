@@ -2446,6 +2446,7 @@ export default function GuardianDashboard({ initialState }: Props) {
                           <option value="dependencies">dependencies</option>
                           <option value="devDependencies">devDependencies</option>
                           <option value="overrides">overrides</option>
+                          <option value="lockfile">lockfile (transitive)</option>
                           <option value="maven">maven (pom.xml)</option>
                           <option value="pubspec">pubspec.yaml</option>
                         </select>
@@ -2501,9 +2502,16 @@ export default function GuardianDashboard({ initialState }: Props) {
                                 (v) => v.packageName === pkg.name
                               );
                             return (
-                              <tr key={`${pkg.section}:${pkg.name}`}>
+                              <tr
+                                key={`${pkg.section}:${pkg.name}:${pkg.cleanVersion}:${pkg.dependencyPath || ""}`}
+                              >
                                 <th scope="row" className="font-mono text-xs">
                                   {pkg.name}
+                                  {pkg.dependencyPath && (
+                                    <div className="text-[10px] font-normal text-zinc-400">
+                                      {pkg.dependencyPath}
+                                    </div>
+                                  )}
                                 </th>
                                 <td className="font-mono text-xs text-zinc-400">
                                   {pkg.section}

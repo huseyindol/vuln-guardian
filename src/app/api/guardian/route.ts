@@ -6,14 +6,20 @@ import {
   applySafeVersionToManifest,
   buildSecurityNewsFeed,
   classifyUpgradeRisk,
+  compactPackagesForState,
   computeNextDailyScanIso,
   getEcosystemDefaults,
+  mergeManifestAndLockfilePackages,
+  parseBunLockContent,
   parseManifestContent,
+  parsePackageLockContent,
+  parsePubspecLockContent,
   queryOsvForPackages,
   runCanaryVerificationPipeline,
 } from "@/lib/scanner-engine";
 import {
   extractGithubRepoSlug,
+  fetchLockfileFromGithub,
   fetchManifestFromGithub,
   verifyAndMergeBatchCanaryBranchOnGithub,
 } from "@/lib/github-sync";
@@ -56,13 +62,59 @@ async function rescanProjectObject(
     throw new Error(`Manifest içeriği okunamadı: ${project.name}`);
   }
 
-  let packages = parseManifestContent(project.ecosystem, manifestRaw);
+  let lockfileRaw: { filename: string; content: string } | null = null;
+  if (project.ecosystem === "npm" || project.ecosystem === "Pub") {
+    lockfileRaw = await fetchLockfileFromGithub(
+      project.repoUrl,
+      project.manifestFile,
+      project.ecosystem,
+      "main"
+    );
+    if (!lockfileRaw) {
+      const dirPrefix = project.manifestFile.includes("/")
+        ? project.manifestFile.slice(0, project.manifestFile.lastIndexOf("/") + 1)
+        : "";
+      const lockCandidates =
+        project.ecosystem === "npm"
+          ? [`${dirPrefix}bun.lock`, `${dirPrefix}package-lock.json`]
+          : [`${dirPrefix}pubspec.lock`];
+      for (const candidate of lockCandidates) {
+        const localLockPath = path.join(project.path, candidate);
+        if (fs.existsSync(localLockPath)) {
+          try {
+            lockfileRaw = {
+              filename: candidate,
+              content: fs.readFileSync(localLockPath, "utf8"),
+            };
+            break;
+          } catch {
+            // Ignore unreadable local lockfile
+          }
+        }
+      }
+    }
+  }
+
+  const parseWithLockfile = (manifestText: string) => {
+    const manifestPkgs = parseManifestContent(project.ecosystem, manifestText);
+    if (!lockfileRaw?.content) return manifestPkgs;
+    const lockPkgs = lockfileRaw.filename.endsWith("bun.lock")
+      ? parseBunLockContent(lockfileRaw.content)
+      : lockfileRaw.filename.endsWith("package-lock.json")
+        ? parsePackageLockContent(lockfileRaw.content)
+        : lockfileRaw.filename.endsWith("pubspec.lock")
+          ? parsePubspecLockContent(lockfileRaw.content)
+          : [];
+    return mergeManifestAndLockfilePackages(manifestPkgs, lockPkgs);
+  };
+
+  let packages = parseWithLockfile(manifestRaw);
   let vulnerabilities = await queryOsvForPackages(packages);
 
   if (preRemediationList) {
     preRemediationList.push({
       ...project,
-      packages: [...packages],
+      packages: compactPackagesForState([...packages]),
       vulnerabilities: [...vulnerabilities],
     });
   }
@@ -250,6 +302,8 @@ async function rescanProjectObject(
   const now = new Date();
   const dailyTime = project.dailyScanTime || "20:30";
 
+  const finalPackages = compactPackagesForState(packages);
+
   return {
     ...project,
     dailyScanTime: dailyTime,
@@ -257,7 +311,7 @@ async function rescanProjectObject(
     lastScanAt: now.toISOString(),
     nextScanAt: computeNextDailyScanIso(dailyTime),
     status: vulnerabilities.length > 0 ? "VULNERABLE" : "HEALTHY",
-    packages,
+    packages: finalPackages,
     vulnerabilities,
   };
 }

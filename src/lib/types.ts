@@ -8,6 +8,7 @@ export type DependencySection =
   | "dependencies"
   | "devDependencies"
   | "overrides"
+  | "lockfile"
   | "maven"
   | "pubspec"
   | "pypi"
@@ -37,6 +38,7 @@ export interface VulnerabilityItem {
   references: string[];
   isDirect: boolean;
   dependencySection: DependencySection;
+  dependencyPath?: string;
 }
 
 export interface PackageDependency {
@@ -44,6 +46,7 @@ export interface PackageDependency {
   rawSpec: string;
   cleanVersion: string;
   section: DependencySection;
+  dependencyPath?: string;
   ecosystem: Ecosystem;
   status: "SAFE" | "VULNERABLE" | "PATCHED";
   vulnerabilityCount: number;
