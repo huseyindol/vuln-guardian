@@ -824,6 +824,7 @@ async function resolvePublishedSafeMavenVersion(
   osvFixedCandidates
 ) {
   const published = await fetchMavenPublishedVersions(coord);
+  const publishedSet = new Set(published);
   const allowPre = isPrereleaseVersion(installedVersion);
   const newer = published
     .filter(
@@ -839,17 +840,21 @@ async function resolvePublishedSafeMavenVersion(
   const candidatePool = new Set();
 
   for (const fx of osvFixedCandidates) {
-    if (compareSemver(fx, installedVersion) > 0) candidatePool.add(fx);
+    if (
+      (published.length === 0 || publishedSet.has(fx)) &&
+      compareSemver(fx, installedVersion) > 0
+    ) {
+      candidatePool.add(fx);
+    }
   }
   const sameMajNewer = newer.filter((v) => parseSemverParts(v).major === curMaj);
   const highMajNewer = newer.filter((v) => parseSemverParts(v).major > curMaj);
   if (sameMajNewer.length > 0) {
-    candidatePool.add(sameMajNewer[sameMajNewer.length - 1]);
-    sameMajNewer.slice(-4).forEach((v) => candidatePool.add(v));
+    sameMajNewer.slice(-10).forEach((v) => candidatePool.add(v));
   }
   if (highMajNewer.length > 0) {
-    candidatePool.add(highMajNewer[0]);
-    candidatePool.add(highMajNewer[highMajNewer.length - 1]);
+    highMajNewer.slice(0, 6).forEach((v) => candidatePool.add(v));
+    highMajNewer.slice(-2).forEach((v) => candidatePool.add(v));
   }
 
   const ordered = Array.from(candidatePool).sort(compareSemver);
@@ -1366,6 +1371,9 @@ function buildMavenFixGroups(vulnPkgs) {
     } else if (vp.name.startsWith("org.springframework:")) {
       groupKey = "bom:spring-framework.version";
       bomProperty = "spring-framework.version";
+    } else if (vp.name === "com.rabbitmq:amqp-client") {
+      groupKey = "bom:rabbit-amqp-client.version";
+      bomProperty = "rabbit-amqp-client.version";
     }
 
     const existing = groupMap.get(groupKey) || {
@@ -1675,6 +1683,68 @@ function buildPostDeployHtml(
   </div>`;
 }
 
+function findDirectParentsInBunLock(repoDir, leafPkgName, pkgJsonObj) {
+  const directParents = new Set();
+  const bunLockPath = path.join(repoDir, "bun.lock");
+  if (!fs.existsSync(bunLockPath)) return directParents;
+
+  let parsed;
+  try {
+    const raw = fs.readFileSync(bunLockPath, "utf8").replace(/,\s*([}\]])/g, "$1");
+    parsed = JSON.parse(raw);
+  } catch {
+    return directParents;
+  }
+
+  const entries = parsed?.packages || {};
+  const directDeps = new Set([
+    ...Object.keys(pkgJsonObj.dependencies || {}),
+    ...Object.keys(pkgJsonObj.devDependencies || {}),
+  ]);
+
+  const queue = [leafPkgName];
+  const visited = new Set([leafPkgName]);
+  let depth = 0;
+
+  while (queue.length > 0 && depth < 6) {
+    const batch = queue.splice(0, queue.length);
+    for (const target of batch) {
+      for (const [resKey, val] of Object.entries(entries)) {
+        if (!Array.isArray(val) || typeof val[0] !== "string") continue;
+        const meta = val[2] && typeof val[2] === "object" ? val[2] : {};
+        const hasEdge =
+          Boolean(meta.dependencies && Object.prototype.hasOwnProperty.call(meta.dependencies, target)) ||
+          Boolean(meta.optionalDependencies && Object.prototype.hasOwnProperty.call(meta.optionalDependencies, target)) ||
+          Boolean(meta.peerDependencies && Object.prototype.hasOwnProperty.call(meta.peerDependencies, target));
+        if (!hasEdge) continue;
+
+        const topRoot = resKey.startsWith("@")
+          ? resKey.split("/").slice(0, 2).join("/")
+          : resKey.split("/")[0];
+        if (topRoot && directDeps.has(topRoot) && topRoot !== leafPkgName) {
+          directParents.add(topRoot);
+        }
+
+        const spec = val[0].trim();
+        const atIdx = spec.lastIndexOf("@");
+        if (atIdx > 0) {
+          const ownPkg = spec.slice(0, atIdx);
+          if (directDeps.has(ownPkg) && ownPkg !== leafPkgName) {
+            directParents.add(ownPkg);
+          }
+          if (!visited.has(ownPkg)) {
+            visited.add(ownPkg);
+            queue.push(ownPkg);
+          }
+        }
+      }
+    }
+    depth++;
+  }
+
+  return directParents;
+}
+
 async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages) {
   const pkgJsonPath = path.join(targetDir, "package.json");
   const blockedKeys = new Set();
@@ -1755,6 +1825,9 @@ async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages
               : lp.dependencyPath.split("/")[0];
             if (top && top !== vp.name) parentNames.add(top);
           }
+        }
+        for (const bp of findDirectParentsInBunLock(targetDir, vp.name, pkgJsonObj)) {
+          parentNames.add(bp);
         }
         for (const parentName of parentNames) {
           const curSpec =
