@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastGlobalScanAt": "2026-12-16T18:23:19.074Z",
+  "lastGlobalScanAt": "2026-12-17T18:23:04.333Z",
   "schedulerActive": true,
   "dailyScheduleCron": "30 20 * * *",
   "dailyScheduleLabel": "Her Akşam 20:30 (TSİ / UTC+3)",
@@ -22,8 +22,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run test:ci",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-16T18:23:09.252Z",
-      "nextScanAt": "2026-12-17T17:30:00.000Z",
+      "lastScanAt": "2026-12-17T18:23:02.979Z",
+      "nextScanAt": "2026-12-18T17:30:00.000Z",
       "lastDeployAt": "2026-12-16T18:23:08.850Z",
       "status": "HEALTHY",
       "packages": [
@@ -1008,8 +1008,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run format:check",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-16T18:23:17.460Z",
-      "nextScanAt": "2026-12-17T17:30:00.000Z",
+      "lastScanAt": "2026-12-17T18:23:03.681Z",
+      "nextScanAt": "2026-12-18T17:30:00.000Z",
       "lastDeployAt": "2026-12-16T18:23:17.040Z",
       "status": "HEALTHY",
       "packages": [
@@ -2209,8 +2209,8 @@
       "verifyCommand": "./mvnw -q -DskipTests compile",
       "deployCommand": "kubectl rollout restart deployment/elly-backend",
       "deployTarget": "Kubernetes / Server",
-      "lastScanAt": "2026-12-16T18:23:18.683Z",
-      "nextScanAt": "2026-12-17T17:30:00.000Z",
+      "lastScanAt": "2026-12-17T18:23:03.990Z",
+      "nextScanAt": "2026-12-18T17:30:00.000Z",
       "lastDeployAt": "2026-12-15T20:48:06.910Z",
       "status": "HEALTHY",
       "packages": [
@@ -2537,8 +2537,8 @@
       "verifyCommand": "flutter analyze --no-fatal-infos && flutter test",
       "deployCommand": "gh workflow run release-mobile.yml",
       "deployTarget": "GitHub Actions",
-      "lastScanAt": "2026-12-16T18:23:19.072Z",
-      "nextScanAt": "2026-12-17T17:30:00.000Z",
+      "lastScanAt": "2026-12-17T18:23:04.332Z",
+      "nextScanAt": "2026-12-18T17:30:00.000Z",
       "lastDeployAt": null,
       "status": "HEALTHY",
       "packages": [
@@ -6529,6 +6529,73 @@
     }
   ],
   "scanHistory": [
+    {
+      "id": "scan-run-1797531784333-njvc",
+      "timestamp": "2026-12-17T18:23:04.332Z",
+      "dateKey": "2026-12-17",
+      "trigger": "SCHEDULED_CRON",
+      "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
+      "outcome": "CLEAN_NO_ISSUES",
+      "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
+      "dailyNote": "Taranan 4 projedeki toplam 255 paketin tamamı güncel OSV.dev ve GHSA kayıtlarına karşı kontrol edildi; hiçbir güvenlik açığı veya kırık bağımlılık tespit edilmedi.",
+      "notes": [
+        "4 proje (255 bağımlılık paketi) canlı OSV.dev ve GitHub Advisory veritabanlarına karşı tarandı.",
+        "✅ elly-admin (npm): 94 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-tenant (huseyindolcom) (npm): 115 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-backend (Maven): 30 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
+      ],
+      "scannedProjectsCount": 4,
+      "totalPackagesScanned": 255,
+      "detectedVulnCount": 0,
+      "detectedPackageCount": 0,
+      "fixedPackageCount": 0,
+      "remainingVulnCount": 0,
+      "projectSummaries": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "ecosystem": "npm",
+          "totalPackages": 94,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "ecosystem": "npm",
+          "totalPackages": 115,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "ecosystem": "Maven",
+          "totalPackages": 30,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-mobile-app",
+          "projectName": "elly-mobile-app",
+          "ecosystem": "Pub",
+          "totalPackages": 16,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        }
+      ],
+      "findings": [],
+      "fixes": []
+    },
     {
       "id": "scan-run-1797445399073-9b8s",
       "timestamp": "2026-12-16T18:23:19.073Z",
@@ -14059,155 +14126,6 @@
       ],
       "findings": [],
       "fixes": []
-    },
-    {
-      "id": "scan-hist-2026-10-28-evening",
-      "timestamp": "2026-10-28T18:02:40.000Z",
-      "dateKey": "2026-10-28",
-      "trigger": "SCHEDULED_CRON",
-      "triggerLabel": "Otonom Akşam 20:30 Taraması + Lockstep Peer Senkronizasyonu",
-      "outcome": "ISSUES_FOUND_AND_FIXED",
-      "verdictTitle": "6 Bulguda 3 Paket Otomatik Yamalandı — 0 Açık Sorun Kaldı",
-      "dailyNote": "Akşam 20:30 otonom taraması sonrası elly-tenant (huseyindolcom) ve elly-admin projelerinde @vitest/ui@5.0.5 ile kardeş paketleri (vitest ve @vitest/coverage-v8) arasındaki peer dependency farkı ve bun.lock frozen-lockfile durumu tespit edilip tek atomik commit (8c91f46 ve 99ad3ca) ile düzeltildi. Tüm CI/CD hatları yeşile döndü.",
-      "notes": [
-        "4 kayıtlı proje (240 bağımlılık paketi) OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı.",
-        "elly-admin: 2 zafiyet/uyumsuzluk tespit edildi → 1 paket güvenli sürüme yükseltildi [vitest & @vitest/coverage-v8 (+ bun.lock) (5.0.3 → 5.0.5)].",
-        "elly-tenant (huseyindolcom): 4 zafiyet/uyumsuzluk tespit edildi → 2 paket güvenli sürüme yükseltildi [vitest & @vitest/coverage-v8 (+ bun.lock) (5.0.3 → 5.0.5), @vitest/ui & basic-ftp (5.0.3 / 6.0.0 → 5.0.5 / 6.2.1)].",
-        "elly-backend (Maven): 30 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-mobile-app (Pub): 16 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "GitHub Actions frozen-lockfile doğrulaması (bun install --frozen-lockfile && bun run lint && bun run type-check) 1m48s içinde hatasız tamamlandı."
-      ],
-      "scannedProjectsCount": 4,
-      "totalPackagesScanned": 240,
-      "detectedVulnCount": 6,
-      "detectedPackageCount": 3,
-      "fixedPackageCount": 3,
-      "remainingVulnCount": 0,
-      "projectSummaries": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "ecosystem": "npm",
-          "totalPackages": 86,
-          "detectedVulnCount": 2,
-          "fixedPackageCount": 1,
-          "remainingVulnCount": 0,
-          "status": "FIXED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "ecosystem": "npm",
-          "totalPackages": 108,
-          "detectedVulnCount": 4,
-          "fixedPackageCount": 2,
-          "remainingVulnCount": 0,
-          "status": "FIXED"
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "ecosystem": "Maven",
-          "totalPackages": 30,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-mobile-app",
-          "projectName": "elly-mobile-app",
-          "ecosystem": "Pub",
-          "totalPackages": 16,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        }
-      ],
-      "findings": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "vitest & @vitest/coverage-v8 (+ bun.lock)",
-          "installedVersion": "5.0.3",
-          "recommendedSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948",
-            "PEER-LOCKSTEP-SYNC"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "packageName": "vitest & @vitest/coverage-v8 (+ bun.lock)",
-          "installedVersion": "5.0.3",
-          "recommendedSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948",
-            "PEER-LOCKSTEP-SYNC"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "packageName": "@vitest/ui & basic-ftp",
-          "installedVersion": "5.0.3 / 6.0.0",
-          "recommendedSafeVersion": "5.0.5 / 6.2.1",
-          "cveIds": [
-            "CVE-2026-112948",
-            "CVE-2026-102990"
-          ],
-          "severity": "HIGH",
-          "fixedInThisRun": true
-        }
-      ],
-      "fixes": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "packageName": "vitest & @vitest/coverage-v8 (+ bun.lock)",
-          "fromVersion": "5.0.3",
-          "toSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948"
-          ],
-          "commitRef": "fix(security): sync vitest lockstep peer group (5.0.5) and bun.lock for frozen-lockfile CI (99ad3ca)",
-          "commitUrl": "https://github.com/huseyindol/elly-admin-panel/commit/99ad3ca",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "packageName": "vitest & @vitest/coverage-v8 (+ bun.lock)",
-          "fromVersion": "5.0.3",
-          "toSafeVersion": "5.0.5",
-          "cveIds": [
-            "CVE-2026-112948"
-          ],
-          "commitRef": "fix(security): sync vitest lockstep peer group (5.0.5) and bun.lock for frozen-lockfile CI (8c91f46)",
-          "commitUrl": "https://github.com/huseyindol/huseyindolcom/commit/8c91f463c4f68a2f624118c08d8b7666e2af2354",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "packageName": "@vitest/ui & basic-ftp",
-          "fromVersion": "5.0.3 / 6.0.0",
-          "toSafeVersion": "5.0.5 / 6.2.1",
-          "cveIds": [
-            "CVE-2026-112948",
-            "CVE-2026-102990"
-          ],
-          "commitRef": "fix(security): auto-remediate 2 packages (@vitest/ui (5.0.3->5.0.5), basic-ftp (6.0.0->6.2.1)) (13c8225)",
-          "commitUrl": "https://github.com/huseyindol/huseyindolcom/commit/13c8225",
-          "deployStatus": "AUTO_MERGED_DEPLOYED"
-        }
-      ]
     }
   ]
 }
