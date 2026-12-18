@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastGlobalScanAt": "2026-12-17T18:23:04.333Z",
+  "lastGlobalScanAt": "2026-12-18T18:23:05.496Z",
   "schedulerActive": true,
   "dailyScheduleCron": "30 20 * * *",
   "dailyScheduleLabel": "Her Akşam 20:30 (TSİ / UTC+3)",
@@ -22,8 +22,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run test:ci",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-17T18:23:02.979Z",
-      "nextScanAt": "2026-12-18T17:30:00.000Z",
+      "lastScanAt": "2026-12-18T18:23:03.130Z",
+      "nextScanAt": "2026-12-19T17:30:00.000Z",
       "lastDeployAt": "2026-12-16T18:23:08.850Z",
       "status": "HEALTHY",
       "packages": [
@@ -1008,8 +1008,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run format:check",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-17T18:23:03.681Z",
-      "nextScanAt": "2026-12-18T17:30:00.000Z",
+      "lastScanAt": "2026-12-18T18:23:03.937Z",
+      "nextScanAt": "2026-12-19T17:30:00.000Z",
       "lastDeployAt": "2026-12-16T18:23:17.040Z",
       "status": "HEALTHY",
       "packages": [
@@ -2209,8 +2209,8 @@
       "verifyCommand": "./mvnw -q -DskipTests compile",
       "deployCommand": "kubectl rollout restart deployment/elly-backend",
       "deployTarget": "Kubernetes / Server",
-      "lastScanAt": "2026-12-17T18:23:03.990Z",
-      "nextScanAt": "2026-12-18T17:30:00.000Z",
+      "lastScanAt": "2026-12-18T18:23:04.508Z",
+      "nextScanAt": "2026-12-19T17:30:00.000Z",
       "lastDeployAt": "2026-12-15T20:48:06.910Z",
       "status": "HEALTHY",
       "packages": [
@@ -2537,8 +2537,8 @@
       "verifyCommand": "flutter analyze --no-fatal-infos && flutter test",
       "deployCommand": "gh workflow run release-mobile.yml",
       "deployTarget": "GitHub Actions",
-      "lastScanAt": "2026-12-17T18:23:04.332Z",
-      "nextScanAt": "2026-12-18T17:30:00.000Z",
+      "lastScanAt": "2026-12-18T18:23:05.495Z",
+      "nextScanAt": "2026-12-19T17:30:00.000Z",
       "lastDeployAt": null,
       "status": "HEALTHY",
       "packages": [
@@ -6529,6 +6529,73 @@
     }
   ],
   "scanHistory": [
+    {
+      "id": "scan-run-1797618185495-ihhu",
+      "timestamp": "2026-12-18T18:23:05.495Z",
+      "dateKey": "2026-12-18",
+      "trigger": "SCHEDULED_CRON",
+      "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
+      "outcome": "CLEAN_NO_ISSUES",
+      "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
+      "dailyNote": "Taranan 4 projedeki toplam 255 paketin tamamı güncel OSV.dev ve GHSA kayıtlarına karşı kontrol edildi; hiçbir güvenlik açığı veya kırık bağımlılık tespit edilmedi.",
+      "notes": [
+        "4 proje (255 bağımlılık paketi) canlı OSV.dev ve GitHub Advisory veritabanlarına karşı tarandı.",
+        "✅ elly-admin (npm): 94 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-tenant (huseyindolcom) (npm): 115 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-backend (Maven): 30 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
+      ],
+      "scannedProjectsCount": 4,
+      "totalPackagesScanned": 255,
+      "detectedVulnCount": 0,
+      "detectedPackageCount": 0,
+      "fixedPackageCount": 0,
+      "remainingVulnCount": 0,
+      "projectSummaries": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "ecosystem": "npm",
+          "totalPackages": 94,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "ecosystem": "npm",
+          "totalPackages": 115,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "ecosystem": "Maven",
+          "totalPackages": 30,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-mobile-app",
+          "projectName": "elly-mobile-app",
+          "ecosystem": "Pub",
+          "totalPackages": 16,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        }
+      ],
+      "findings": [],
+      "fixes": []
+    },
     {
       "id": "scan-run-1797531784333-njvc",
       "timestamp": "2026-12-17T18:23:04.332Z",
@@ -14002,73 +14069,6 @@
       "outcome": "CLEAN_NO_ISSUES",
       "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
       "dailyNote": "3 Kasım 2026 Salı akşam 20:30 otonom taramasında 4 kayıtlı projenin tamamı (elly-admin, elly-tenant, elly-backend, elly-mobile-app — toplam 277 paket) OSV.dev ve GitHub Security Advisories veritabanlarına karşı kontrol edildi. Hiçbir projede yeni güvenlik açığı tespit edilmedi (0 Açık Zafiyet).",
-      "notes": [
-        "4 kayıtlı proje (240 bağımlılık paketi) OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı.",
-        "elly-admin (npm): 86 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-tenant (huseyindolcom) (npm): 108 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-backend (Maven): 30 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-mobile-app (Pub): 16 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz)."
-      ],
-      "scannedProjectsCount": 4,
-      "totalPackagesScanned": 240,
-      "detectedVulnCount": 0,
-      "detectedPackageCount": 0,
-      "fixedPackageCount": 0,
-      "remainingVulnCount": 0,
-      "projectSummaries": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "ecosystem": "npm",
-          "totalPackages": 86,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "ecosystem": "npm",
-          "totalPackages": 108,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "ecosystem": "Maven",
-          "totalPackages": 30,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-mobile-app",
-          "projectName": "elly-mobile-app",
-          "ecosystem": "Pub",
-          "totalPackages": 16,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        }
-      ],
-      "findings": [],
-      "fixes": []
-    },
-    {
-      "id": "scan-hist-2026-11-03-manual",
-      "timestamp": "2026-11-03T11:42:57.288Z",
-      "dateKey": "2026-11-03",
-      "trigger": "MANUAL_ALL",
-      "triggerLabel": "Tüm Kayıtlı Projeler — Manuel Tam Tarama (3 Kasım 2026)",
-      "outcome": "CLEAN_NO_ISSUES",
-      "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
-      "dailyNote": "3 Kasım 2026 Salı saat 14:42'de 4 kayıtlı projenin tamamı (elly-admin, elly-tenant, elly-backend, elly-mobile-app — toplam 277 paket) canlı OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı. Hiçbir projede yeni güvenlik zafiyeti (CVE/GHSA) veya kırık bağımlılık tespit edilmedi; önceki yamaların tamamı aktif ve güvenli durumda.",
       "notes": [
         "4 kayıtlı proje (240 bağımlılık paketi) OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı.",
         "elly-admin (npm): 86 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
