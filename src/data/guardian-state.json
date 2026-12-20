@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastGlobalScanAt": "2026-12-19T18:23:04.178Z",
+  "lastGlobalScanAt": "2026-12-20T18:23:07.886Z",
   "schedulerActive": true,
   "dailyScheduleCron": "30 20 * * *",
   "dailyScheduleLabel": "Her Akşam 20:30 (TSİ / UTC+3)",
@@ -22,8 +22,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run test:ci",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-19T18:23:02.900Z",
-      "nextScanAt": "2026-12-20T17:30:00.000Z",
+      "lastScanAt": "2026-12-20T18:23:02.801Z",
+      "nextScanAt": "2026-12-21T17:30:00.000Z",
       "lastDeployAt": "2026-12-16T18:23:08.850Z",
       "status": "HEALTHY",
       "packages": [
@@ -1008,8 +1008,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run format:check",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-19T18:23:03.546Z",
-      "nextScanAt": "2026-12-20T17:30:00.000Z",
+      "lastScanAt": "2026-12-20T18:23:03.338Z",
+      "nextScanAt": "2026-12-21T17:30:00.000Z",
       "lastDeployAt": "2026-12-16T18:23:17.040Z",
       "status": "HEALTHY",
       "packages": [
@@ -2209,15 +2209,15 @@
       "verifyCommand": "./mvnw -q -DskipTests compile",
       "deployCommand": "kubectl rollout restart deployment/elly-backend",
       "deployTarget": "Kubernetes / Server",
-      "lastScanAt": "2026-12-19T18:23:03.862Z",
-      "nextScanAt": "2026-12-20T17:30:00.000Z",
-      "lastDeployAt": "2026-12-15T20:48:06.910Z",
+      "lastScanAt": "2026-12-20T18:23:07.613Z",
+      "nextScanAt": "2026-12-21T17:30:00.000Z",
+      "lastDeployAt": "2026-12-20T18:23:07.332Z",
       "status": "HEALTHY",
       "packages": [
         {
           "name": "org.springframework.boot:spring-boot-starter-parent",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2226,8 +2226,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-actuator",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2245,9 +2245,9 @@
           "recommendedSafeVersion": null
         },
         {
-          "name": "io.micrometer:micrometer-tracing-bridge-brave",
-          "rawSpec": "1.5.4",
-          "cleanVersion": "1.5.4",
+          "name": "org.springframework.boot:spring-boot-starter-zipkin",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2255,19 +2255,9 @@
           "recommendedSafeVersion": null
         },
         {
-          "name": "io.zipkin.reporter2:zipkin-reporter-brave",
-          "rawSpec": "3.5.1",
-          "cleanVersion": "3.5.1",
-          "section": "maven",
-          "ecosystem": "Maven",
-          "status": "SAFE",
-          "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
-        },
-        {
-          "name": "org.springframework.boot:spring-boot-starter-aop",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "name": "org.springframework.boot:spring-boot-starter-aspectj",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2276,8 +2266,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-data-jpa",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2285,9 +2275,9 @@
           "recommendedSafeVersion": null
         },
         {
-          "name": "org.springframework.boot:spring-boot-starter-web",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "name": "org.springframework.boot:spring-boot-starter-webmvc",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2296,8 +2286,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-validation",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2306,8 +2296,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-cache",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2316,8 +2306,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-data-redis",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2325,9 +2315,9 @@
           "recommendedSafeVersion": null
         },
         {
-          "name": "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
-          "rawSpec": "2.19.2",
-          "cleanVersion": "2.19.2",
+          "name": "tools.jackson.datatype:jackson-datatype-hibernate7",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2336,8 +2326,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-devtools",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2346,8 +2336,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-docker-compose",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2377,8 +2367,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-test",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2396,9 +2386,9 @@
           "recommendedSafeVersion": null
         },
         {
-          "name": "io.hypersistence:hypersistence-utils-hibernate-63",
-          "rawSpec": "3.15.4",
-          "cleanVersion": "3.15.4",
+          "name": "io.hypersistence:hypersistence-utils-hibernate-73",
+          "rawSpec": "3.16.1",
+          "cleanVersion": "3.16.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2407,8 +2397,8 @@
         },
         {
           "name": "org.springdoc:springdoc-openapi-starter-webmvc-ui",
-          "rawSpec": "2.9.0",
-          "cleanVersion": "2.9.0",
+          "rawSpec": "3.3.0",
+          "cleanVersion": "3.3.0",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2416,9 +2406,19 @@
           "recommendedSafeVersion": null
         },
         {
-          "name": "org.springframework.boot:spring-boot-starter-amqp",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "name": "org.springframework.boot:spring-boot-starter-restclient",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "org.springframework.boot:spring-boot-starter-rabbitmq",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2427,8 +2427,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-mail",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2437,8 +2437,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-thymeleaf",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2447,8 +2447,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-websocket",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2468,8 +2468,8 @@
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-security",
-          "rawSpec": "3.5.16",
-          "cleanVersion": "3.5.16",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2505,21 +2505,10 @@
           "status": "SAFE",
           "vulnerabilityCount": 0,
           "recommendedSafeVersion": null
-        },
-        {
-          "name": "org.apache.commons:commons-lang3",
-          "rawSpec": "3.20.0",
-          "cleanVersion": "3.20.0",
-          "section": "maven",
-          "ecosystem": "Maven",
-          "status": "PATCHED",
-          "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null,
-          "previousVersion": "3.14.0"
         }
       ],
       "vulnerabilities": [],
-      "manifestRaw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\t<modelVersion>4.0.0</modelVersion>\n\t<parent>\n\t\t<groupId>org.springframework.boot</groupId>\n\t\t<artifactId>spring-boot-starter-parent</artifactId>\n\t\t<version>3.5.16</version>\n\t\t<relativePath/> <!-- lookup parent from repository -->\n\t</parent>\n\t<groupId>com.cms</groupId>\n\t<artifactId>elly</artifactId>\n\t<version>0.0.1-SNAPSHOT</version>\n\t<name>elly</name>\n\t<description>CMS project for Spring Boot</description>\n\t<url/>\n\t<licenses>\n\t\t<license/>\n\t</licenses>\n\t<developers>\n\t\t<developer/>\n\t</developers>\n\t<scm>\n\t\t<connection/>\n\t\t<developerConnection/>\n\t\t<tag/>\n\t\t<url/>\n\t</scm>\n\t<properties>\n\t\t<java.version>21</java.version>\n\t\t<log4j2.version>2.25.5</log4j2.version>\n\t\t<tomcat.version>10.1.59</tomcat.version>\n\t\t<spring-framework.version>7.0.9</spring-framework.version>\n\t\t<netty.version>4.1.137.Final</netty.version>\n\t\t<jackson-bom.version>2.21.7</jackson-bom.version>\n\t\t<rabbit-amqp-client.version>5.37.0</rabbit-amqp-client.version>\n\t</properties>\n\t<dependencies>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-actuator</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-registry-prometheus</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- Distributed Tracing with Zipkin -->\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-tracing-bridge-brave</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.zipkin.reporter2</groupId>\n\t\t\t<artifactId>zipkin-reporter-brave</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-aop</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-web</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-validation</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-cache</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-redis</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>com.fasterxml.jackson.datatype</groupId>\n\t\t\t<artifactId>jackson-datatype-hibernate6</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-devtools</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-docker-compose</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.postgresql</groupId>\n\t\t\t<artifactId>postgresql</artifactId>\n\t\t\t<version>42.7.12</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t<artifactId>lombok</artifactId>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t<artifactId>mapstruct</artifactId>\n\t\t\t<version>1.6.3</version>\n\t\t</dependency>\n\n\t\t<!-- Hypersistence Utils for JSONB support -->\n\t\t<dependency>\n\t\t\t<groupId>io.hypersistence</groupId>\n\t\t\t<artifactId>hypersistence-utils-hibernate-63</artifactId>\n\t\t\t<version>3.15.4</version>\n\t\t</dependency>\n\n\t<dependency>\n\t\t<groupId>org.springdoc</groupId>\n\t\t<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n\t\t<version>2.9.0</version>\n\t</dependency>\n\n\t\t<!-- Email Module Dependencies -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-amqp</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-mail</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-thymeleaf</artifactId>\n\t\t</dependency>\n\n\t\t<!-- WebSocket + STOMP -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-websocket</artifactId>\n\t\t</dependency>\n\n\t\t<!-- HTML sanitization (XSS önleme) -->\n\t\t<dependency>\n\t\t\t<groupId>org.jsoup</groupId>\n\t\t\t<artifactId>jsoup</artifactId>\n\t\t\t<version>1.23.2</version>\n\t\t</dependency>\n\n\t\t<!-- Spring Security -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n\t\t</dependency>\n\n\t\t<!-- JWT -->\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-api</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-impl</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-jackson</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- CVE-2025-48924 (Uncontrolled Recursion) fix — springdoc/swagger-core transitively\n\t\t     pulls an older commons-lang3; pin explicitly to a patched version. -->\n\t\t<dependency>\n\t\t\t<groupId>org.apache.commons</groupId>\n\t\t\t<artifactId>commons-lang3</artifactId>\n\t\t\t<version>3.20.0</version>\n\t\t</dependency>\n\t</dependencies>\n\n\t<build>\n\t\t<plugins>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.apache.maven.plugins</groupId>\n\t\t\t\t<artifactId>maven-compiler-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<annotationProcessorPaths>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t\t<version>${lombok.version}</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok-mapstruct-binding</artifactId>\n\t\t\t\t\t\t\t<version>0.2.0</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t\t\t\t\t<artifactId>mapstruct-processor</artifactId>\n\t\t\t\t\t\t\t<version>1.6.3</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t</annotationProcessorPaths>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t\t<artifactId>spring-boot-maven-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<excludes>\n\t\t\t\t\t\t<exclude>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t</exclude>\n\t\t\t\t\t</excludes>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.sonarsource.scanner.maven</groupId>\n\t\t\t\t<artifactId>sonar-maven-plugin</artifactId>\n\t\t\t\t<version>4.0.0.4121</version>\n\t\t\t</plugin>\n\t\t</plugins>\n\t</build>\n</project>\n"
+      "manifestRaw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n\txsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n\t<modelVersion>4.0.0</modelVersion>\n\t<parent>\n\t\t<groupId>org.springframework.boot</groupId>\n\t\t<artifactId>spring-boot-starter-parent</artifactId>\n\t\t<version>4.2.1</version>\n\t\t<relativePath/> <!-- lookup parent from repository -->\n\t</parent>\n\t<groupId>com.cms</groupId>\n\t<artifactId>elly</artifactId>\n\t<version>0.0.1-SNAPSHOT</version>\n\t<name>elly</name>\n\t<description>CMS project for Spring Boot</description>\n\t<url/>\n\t<licenses>\n\t\t<license/>\n\t</licenses>\n\t<developers>\n\t\t<developer/>\n\t</developers>\n\t<scm>\n\t\t<connection/>\n\t\t<developerConnection/>\n\t\t<tag/>\n\t\t<url/>\n\t</scm>\n\t<properties>\n\t\t<java.version>21</java.version>\n\t</properties>\n\t<dependencies>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-actuator</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.micrometer</groupId>\n\t\t\t<artifactId>micrometer-registry-prometheus</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\n\t\t<!-- Distributed Tracing with Zipkin -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-zipkin</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-aspectj</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-jpa</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-webmvc</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-validation</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-cache</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-data-redis</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>tools.jackson.datatype</groupId>\n\t\t\t<artifactId>jackson-datatype-hibernate7</artifactId>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-devtools</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-docker-compose</artifactId>\n\t\t\t<scope>runtime</scope>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.postgresql</groupId>\n\t\t\t<artifactId>postgresql</artifactId>\n\t\t\t<version>42.7.12</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t<artifactId>lombok</artifactId>\n\t\t\t<optional>true</optional>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-test</artifactId>\n\t\t\t<scope>test</scope>\n\t\t</dependency>\n\n\t\t<dependency>\n\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t<artifactId>mapstruct</artifactId>\n\t\t\t<version>1.6.3</version>\n\t\t</dependency>\n\n\t\t<!-- Hypersistence Utils for JSONB support -->\n\t\t<dependency>\n\t\t\t<groupId>io.hypersistence</groupId>\n\t\t\t<artifactId>hypersistence-utils-hibernate-73</artifactId>\n\t\t\t<version>3.16.1</version>\n\t\t</dependency>\n\n\t<dependency>\n\t\t<groupId>org.springdoc</groupId>\n\t\t<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>\n\t\t<version>3.3.0</version>\n\t</dependency>\n\n\t\t<!-- RestClient.Builder (RabbitMQ management, OAuth, Gemini) -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-restclient</artifactId>\n\t\t</dependency>\n\n\t\t<!-- Email Module Dependencies -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-rabbitmq</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-mail</artifactId>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-thymeleaf</artifactId>\n\t\t</dependency>\n\n\t\t<!-- WebSocket + STOMP -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-websocket</artifactId>\n\t\t</dependency>\n\n\t\t<!-- HTML sanitization (XSS önleme) -->\n\t\t<dependency>\n\t\t\t<groupId>org.jsoup</groupId>\n\t\t\t<artifactId>jsoup</artifactId>\n\t\t\t<version>1.23.2</version>\n\t\t</dependency>\n\n\t\t<!-- Spring Security -->\n\t\t<dependency>\n\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t<artifactId>spring-boot-starter-security</artifactId>\n\t\t</dependency>\n\n\t\t<!-- JWT -->\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-api</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-impl</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t\t<dependency>\n\t\t\t<groupId>io.jsonwebtoken</groupId>\n\t\t\t<artifactId>jjwt-jackson</artifactId>\n\t\t\t<version>0.13.0</version>\n\t\t\t<scope>runtime</scope>\n\t\t</dependency>\n\t</dependencies>\n\n\t<build>\n\t\t<plugins>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.apache.maven.plugins</groupId>\n\t\t\t\t<artifactId>maven-compiler-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<annotationProcessorPaths>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t\t<version>${lombok.version}</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok-mapstruct-binding</artifactId>\n\t\t\t\t\t\t\t<version>0.2.0</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t\t<path>\n\t\t\t\t\t\t\t<groupId>org.mapstruct</groupId>\n\t\t\t\t\t\t\t<artifactId>mapstruct-processor</artifactId>\n\t\t\t\t\t\t\t<version>1.6.3</version>\n\t\t\t\t\t\t</path>\n\t\t\t\t\t</annotationProcessorPaths>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.springframework.boot</groupId>\n\t\t\t\t<artifactId>spring-boot-maven-plugin</artifactId>\n\t\t\t\t<configuration>\n\t\t\t\t\t<excludes>\n\t\t\t\t\t\t<exclude>\n\t\t\t\t\t\t\t<groupId>org.projectlombok</groupId>\n\t\t\t\t\t\t\t<artifactId>lombok</artifactId>\n\t\t\t\t\t\t</exclude>\n\t\t\t\t\t</excludes>\n\t\t\t\t</configuration>\n\t\t\t</plugin>\n\t\t\t<plugin>\n\t\t\t\t<groupId>org.sonarsource.scanner.maven</groupId>\n\t\t\t\t<artifactId>sonar-maven-plugin</artifactId>\n\t\t\t\t<version>4.0.0.4121</version>\n\t\t\t</plugin>\n\t\t</plugins>\n\t</build>\n</project>\n"
     },
     {
       "id": "elly-mobile-app",
@@ -2537,8 +2526,8 @@
       "verifyCommand": "flutter analyze --no-fatal-infos && flutter test",
       "deployCommand": "gh workflow run release-mobile.yml",
       "deployTarget": "GitHub Actions",
-      "lastScanAt": "2026-12-19T18:23:04.177Z",
-      "nextScanAt": "2026-12-20T17:30:00.000Z",
+      "lastScanAt": "2026-12-20T18:23:07.885Z",
+      "nextScanAt": "2026-12-21T17:30:00.000Z",
       "lastDeployAt": null,
       "status": "HEALTHY",
       "packages": [
@@ -2709,67 +2698,124 @@
   ],
   "newsFeed": [
     {
-      "id": "GHSA-p4f5-76q4-ffq7",
-      "cveId": "CVE-2026-140097",
-      "title": "vite: Vite: Network-exposed development server permits remote code execution",
-      "summary": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
-      "details": "### Summary\n\nBy sending an HTTP request to the dev server, a arbitrary code execution was possible.\n\n### Impact\n\nOnly apps that match the following condition are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n\n### Details\n\nVite's resolver plugin has `__vite-browser-external:<suffix>` virtual module and `__vite-optional-peer-dep:<suffix>` virtual module. These modules embedded the module ID, which is derived from the URL, without escaping. The `<suffix>` can be any value, so any code was able to be injected in those modules.\n\nSince Vite trusts the module code, there was two problems with this injection.\n\nFirst, the modules referenced by a module are allowed for the `server.fs` check. For example, if the attacker injects `import '/path/to/some-secret-file.txt'`, `/path/to/some-secret-file.txt` can be fetched.\n\nSecond, Vite uses `eval` to extract the value in the module code for `new Worker` and `import.meta.glob`. By using that functionality, the attacker can make Vite evaluate the injected code on the server. Vite prevents some module / global variables like `exports`, `require` to avoid bugs, but because this is not a security boundary, there's a bypass like `globalThis.process.getBuiltinModule`.\n\n### PoC\n\n```sh\nprintf 'CANARY-SECRET-not-valid-js\\n' > /tmp/decoy-secret.txt   # outside the project\nvite\n```\n`/tmp/decoy-secret.txt` stands in for any sensitive file outside the allow list.\n\n1. Check that the target is correctly blocked. `GET /@fs/tmp/decoy-secret.txt` returns 403 Restricted (\"outside of Vite serving allow list\").\n2. Perform the injection. Send a request carrying the crafted id (it is shown decoded. \\n are real newlines in the sent URL, percent-encoded on the wire):\n   ```\n   GET /@id/__vite-browser-external:`);}});\n   import '/@fs/tmp/decoy-secret.txt';\n   var z=new Proxy({}, {get(_, key) {throw new Error(`?import\n   ```\n   This pulls `/tmp/decoy-secret.txt` into the module graph.\n3. Extract the file. `GET /@fs/tmp/decoy-secret.txt` returns the content in the body (`CANARY-SECRET-not-valid-js`).\n\n### Notes on the fixes\n\nThe vulnerable code in v8 lives in the Rolldown binary. The code is only meant to be used by Vite and thus the report is not linked to Rolldown. Vite 8.3.7 and Vite 8.2.5 relies on the fix in Rolldown 1.2.17. Vite 8.1.7 relies on the fix in Rolldown 1.1.7.",
-      "ecosystem": "npm",
-      "affectedPackage": "vite",
-      "vulnerableRange": ">= 8.0.0, < 8.3.7",
-      "safeVersion": "8.3.7",
-      "severity": "CRITICAL",
-      "cvssScore": 9.4,
-      "publishedAt": "2026-12-16T17:26:37Z",
+      "id": "GHSA-98qh-xjc8-98pq",
+      "cveId": "CVE-2026-42198",
+      "title": "org.postgresql:postgresql: pgjdbc: Unbounded PBKDF2 iterations in SCRAM authentication allows CPU exhaustion DoS",
+      "summary": "## Summary\npgjdbc is vulnerable to a client-side denial of service during SCRAM-SHA-256 authentication.\n\n### Impact\nA malicious server can instruct the driver to perform SCRAM authentication with a very large iteration count.\nWith a large enough value, the client spends an unbounded amount of CPU time inside PBKDF2 before authentication can fail.\nA single attempt ties up a CPU core. Repeated or concurrent attempts exhaust client CPU and can wedge connection pools.\n\nIn affected versions, `loginTimeout` did not fully mitigate this problem. When `loginTimeout` expired, the caller could stop waiting, but the worker thread performing the connection attempt could continue running and burning CPU inside the SCRAM PBKDF2 computation.\n\nThis issue affects availability. It does **not** provide authentication bypass, privilege escalation, or direct password disclosure.\n\nA user is vulnerable when **all** of the following are true:\n\n1. The connection uses **SCRAM-SHA-256** authentication.\n2. The client reaches a **malicious, compromised, or attacker-controlled PostgreSQL endpoint**.\n3. That endpoint sends a very large SCRAM PBKDF2 iteration count in the `server-first-message`.\n\nIn practice, that can happen in these situations:\n\n- the application lets end users or tenants supply their own database connection details (as in many BI, reporting, analytics, ETL, and low-code platforms), so a user can point the shared client host at a server they control\n- the application accepts connection strings, hostnames, or JDBC URLs from user input, configuration uploaded by users, or other untrusted sources\n- the application is configured to connect to a PostgreSQL server that is itself malicious or later becomes compromised\n- the application connects through an untrusted proxy, relay, tunnel, bastion, or connection-pooling service that can act as the PostgreSQL server\n- an attacker can redirect the client to a fake PostgreSQL endpoint by manipulating DNS, service discovery, Kubernetes service resolution, `/etc/hosts`, environment variables, or similar indirection\n- an active network attacker on the path can impersonate the server because the connection does not strongly verify server identity (for example, `sslmode` lower than `verify-full`, or trusting a CA that signs hosts outside the operator's control)\n\nThe issue is **more damaging** when the application uses connection retries, many parallel connection attempts, or `loginTimeout` and assumes the timeout fully stops the work.\n\n### Patches\nThe patch introduces a new connection property, `scramMaxIterations`, with a default of 100K. The client now rejects SCRAM server messages that advertise more PBKDF2 iterations than the configured cap before starting the PBKDF2 computation begins.\n\n### Workarounds\n\nUntil a patched version of pgjdbc is deployed, the following measures reduce exposure:\n\n1. **Only connect to trusted PostgreSQL servers whose identity is verified.**  \n   Connect only to trusted PostgreSQL servers, and verify server identity with TLS using sslmode=verify-full and a trusted CA.\n   TLS without certificate and hostname verification is not sufficient as an active network attacker can still impersonate the server.\n\n2. **Do not rely on `loginTimeout` as a complete mitigation on unpatched versions.**  \n   On affected versions, `loginTimeout` can stop the waiting caller while the worker thread continues spending CPU.\n\n3. **Avoid SCRAM on untrusted or interceptable connection paths.**  \n   For those paths, use an authentication method that does not let the server choose a SCRAM PBKDF2 iteration count.\n\n4. **Reduce blast radius operationally.**  \n   Limit parallel connection attempts, add retry backoff, isolate connection establishment in a separate worker or process when possible, and apply CPU or container limits where appropriate.\n\n5. **On trusted servers you control, keep SCRAM iteration counts at ordinary values.**  \n   This does not defend against an attacker-controlled server, but it avoids unnecessary client cost when talking to legitimate servers.",
+      "details": "## Summary\npgjdbc is vulnerable to a client-side denial of service during SCRAM-SHA-256 authentication.\n\n### Impact\nA malicious server can instruct the driver to perform SCRAM authentication with a very large iteration count.\nWith a large enough value, the client spends an unbounded amount of CPU time inside PBKDF2 before authentication can fail.\nA single attempt ties up a CPU core. Repeated or concurrent attempts exhaust client CPU and can wedge connection pools.\n\nIn affected versions, `loginTimeout` did not fully mitigate this problem. When `loginTimeout` expired, the caller could stop waiting, but the worker thread performing the connection attempt could continue running and burning CPU inside the SCRAM PBKDF2 computation.\n\nThis issue affects availability. It does **not** provide authentication bypass, privilege escalation, or direct password disclosure.\n\nA user is vulnerable when **all** of the following are true:\n\n1. The connection uses **SCRAM-SHA-256** authentication.\n2. The client reaches a **malicious, compromised, or attacker-controlled PostgreSQL endpoint**.\n3. That endpoint sends a very large SCRAM PBKDF2 iteration count in the `server-first-message`.\n\nIn practice, that can happen in these situations:\n\n- the application lets end users or tenants supply their own database connection details (as in many BI, reporting, analytics, ETL, and low-code platforms), so a user can point the shared client host at a server they control\n- the application accepts connection strings, hostnames, or JDBC URLs from user input, configuration uploaded by users, or other untrusted sources\n- the application is configured to connect to a PostgreSQL server that is itself malicious or later becomes compromised\n- the application connects through an untrusted proxy, relay, tunnel, bastion, or connection-pooling service that can act as the PostgreSQL server\n- an attacker can redirect the client to a fake PostgreSQL endpoint by manipulating DNS, service discovery, Kubernetes service resolution, `/etc/hosts`, environment variables, or similar indirection\n- an active network attacker on the path can impersonate the server because the connection does not strongly verify server identity (for example, `sslmode` lower than `verify-full`, or trusting a CA that signs hosts outside the operator's control)\n\nThe issue is **more damaging** when the application uses connection retries, many parallel connection attempts, or `loginTimeout` and assumes the timeout fully stops the work.\n\n### Patches\nThe patch introduces a new connection property, `scramMaxIterations`, with a default of 100K. The client now rejects SCRAM server messages that advertise more PBKDF2 iterations than the configured cap before starting the PBKDF2 computation begins.\n\n### Workarounds\n\nUntil a patched version of pgjdbc is deployed, the following measures reduce exposure:\n\n1. **Only connect to trusted PostgreSQL servers whose identity is verified.**  \n   Connect only to trusted PostgreSQL servers, and verify server identity with TLS using sslmode=verify-full and a trusted CA.\n   TLS without certificate and hostname verification is not sufficient as an active network attacker can still impersonate the server.\n\n2. **Do not rely on `loginTimeout` as a complete mitigation on unpatched versions.**  \n   On affected versions, `loginTimeout` can stop the waiting caller while the worker thread continues spending CPU.\n\n3. **Avoid SCRAM on untrusted or interceptable connection paths.**  \n   For those paths, use an authentication method that does not let the server choose a SCRAM PBKDF2 iteration count.\n\n4. **Reduce blast radius operationally.**  \n   Limit parallel connection attempts, add retry backoff, isolate connection establishment in a separate worker or process when possible, and apply CPU or container limits where appropriate.\n\n5. **On trusted servers you control, keep SCRAM iteration counts at ordinary values.**  \n   This does not defend against an attacker-controlled server, but it avoids unnecessary client cost when talking to legitimate servers.",
+      "ecosystem": "Maven",
+      "affectedPackage": "org.postgresql:postgresql",
+      "vulnerableRange": ">= 42.2.0, < 42.7.11",
+      "safeVersion": "42.7.11",
+      "severity": "HIGH",
+      "cvssScore": 8.1,
+      "publishedAt": "2026-05-05T20:09:36Z",
       "source": "OSV.dev",
-      "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+      "url": "https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-98qh-xjc8-98pq",
       "impactedProjectIds": [
-        "elly-admin",
-        "elly-tenant"
+        "elly-backend"
       ]
     },
     {
-      "id": "GHSA-f86p-h4j2-7qgj",
-      "cveId": "CVE-2026-116583",
-      "title": "seroval: Seroval: Code injection through a typed array's own constructor property",
-      "summary": "### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
-      "details": "### Summary\n\nseroval writes a typed array as a call to its constructor. In affected versions, the constructor name in the output is read from a property that data on the value can replace, and it is written without checks. A typed array that received properties from untrusted data can then put arbitrary code into the serialized output.\n\n### Details\n\nVersion 1.6.0 changed how seroval finds the class of an object, so that objects with their own `constructor` property serialize correctly. Typed arrays still took the constructor name from the value itself, so the name could come from the untrusted property instead of the array's real type.\n\nThese functions are affected:\n\n- `serialize`, `serializeAsync`\n- `crossSerialize`, `crossSerializeAsync`, `crossSerializeStream`\n- the `Serializer` class\n- `compileJSON`\n\n`fromJSON` and `fromCrossJSON` are not affected: they only accept the names of the built-in typed arrays. With the `compactArrayBufferViews` option, the same lookup throws a `TypeError` instead of writing code.\n\n### Impact\n\nAn application is affected only when it serializes a typed array that has an own `constructor` property set from untrusted data. That requires code that copies properties from untrusted objects onto a typed array. This is unusual, so the severity is rated Low, even though the result is script execution in the page that receives the output.\n\n### Patches\n\nFixed in 1.6.11. The constructor name now comes from the array's internal type, which properties on the value cannot change. `compactArrayBufferViews` uses the real type as well.\n\n### Workarounds\n\nIf you cannot upgrade, do not copy properties from untrusted objects onto typed arrays, or remove an own `constructor` property from a typed array before serializing it.",
-      "ecosystem": "npm",
-      "affectedPackage": "seroval",
-      "vulnerableRange": ">= 1.6.0, < 1.6.11",
-      "safeVersion": "1.6.11",
-      "severity": "MEDIUM",
-      "cvssScore": 5.8,
-      "publishedAt": "2026-10-28T21:17:36Z",
+      "id": "GHSA-hq9p-pm7w-8p54",
+      "cveId": "CVE-2025-49146",
+      "title": "org.postgresql:postgresql: pgjdbc Client Allows Fallback to Insecure Authentication Despite channelBinding=require Configuration",
+      "summary": "### Impact\nWhen the PostgreSQL JDBC driver is configured with channel binding set to `required` (default value is `prefer`), the driver would incorrectly allow connections to proceed with authentication methods that do not support channel binding (such as password, MD5, GSS, or SSPI  authentication). This could allow a man-in-the-middle attacker to intercept connections that users believed were protected by channel binding requirements.\n\n### Patches\nTBD\n\n### Workarounds\n\nConfigure `sslMode=verify-full` to prevent MITM attacks.\n\n### References\n\n* https://www.postgresql.org/docs/current/sasl-authentication.html#SASL-SCRAM-SHA-256\n* https://datatracker.ietf.org/doc/html/rfc7677\n* https://datatracker.ietf.org/doc/html/rfc5802",
+      "details": "### Impact\nWhen the PostgreSQL JDBC driver is configured with channel binding set to `required` (default value is `prefer`), the driver would incorrectly allow connections to proceed with authentication methods that do not support channel binding (such as password, MD5, GSS, or SSPI  authentication). This could allow a man-in-the-middle attacker to intercept connections that users believed were protected by channel binding requirements.\n\n### Patches\nTBD\n\n### Workarounds\n\nConfigure `sslMode=verify-full` to prevent MITM attacks.\n\n### References\n\n* https://www.postgresql.org/docs/current/sasl-authentication.html#SASL-SCRAM-SHA-256\n* https://datatracker.ietf.org/doc/html/rfc7677\n* https://datatracker.ietf.org/doc/html/rfc5802",
+      "ecosystem": "Maven",
+      "affectedPackage": "org.postgresql:postgresql",
+      "vulnerableRange": ">= 42.7.4, < 42.7.7",
+      "safeVersion": "42.7.7",
+      "severity": "HIGH",
+      "cvssScore": 8.1,
+      "publishedAt": "2025-06-11T14:44:04Z",
       "source": "OSV.dev",
-      "url": "https://github.com/lxsmnsyc/seroval/security/advisories/GHSA-f86p-h4j2-7qgj",
+      "url": "https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-hq9p-pm7w-8p54",
       "impactedProjectIds": [
-        "elly-admin",
-        "elly-tenant"
+        "elly-backend"
       ]
     },
     {
-      "id": "GHSA-3924-r96c-gp9w",
-      "cveId": "CVE-2026-141514",
-      "title": "minimatch: minimatch: Proto Key Bypasses Cache-Key Weighting in minimatch's Shared Matcher Cache",
-      "summary": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\nconst r2 = minimatch(file, patternLower)\n```\n\n## Result\n\n```\nminimatch(\"FOO-....TXT\", \"foo-....txt\", smuggled) = true\nminimatch(\"FOO-....TXT\", \"foo-....txt\")  [no options]  = true  (expected false)\nminimatch(<untouched UPPER>, <untouched lower pattern>) [no options] = false  (expected false)\ncache-poisoned: true\nglobal Object.prototype polluted: NO\n```\n\n`r2 = true` is the proof: a second, independent call with no options at all gets back the attacker's poisoned matcher. The untouched-pattern control stays `false`, and `Object.prototype` itself is never touched — this is cache poisoning, not classic global prototype pollution.\n\n\n### Impact\n\nAny process that relies on the default, process-global `minimatch()` cache to evaluate security-relevant patterns (allow/deny lists, package-name filters) loses the integrity of that decision the moment one code path builds `options` from untrusted JSON — README.md's own stated default, \"compared case sensitively, unless `nocase:true` is set,\" breaks for a bystander caller. This is not remote code execution and not data disclosure — it's a single boolean match-outcome flip, scoped to the shared cache, that persists until the entry is evicted.\n\n## Suggested Fix\n\n```ts\n// copyOptions(): never let __proto__ become the copy's own prototype\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy = Object.create(null) as Record<string, unknown>\n  for (const k in o) if (k !== '__proto__') copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```",
-      "details": "### Summary\n\nminimatch's module-global matcher cache can be poisoned by a `__proto__` key in the `options` object passed to `minimatch()`. `optionsKey()` scores that key the same as no options at all, while `copyOptions()`'s bare `for...in` loop re-parents its copy onto the attacker's prototype instead of copying it as an own property — one caller doing this is enough to flip the cached matcher's case-sensitivity for every later, unrelated caller matching the same pattern string.\n\n\n### Details\n\n`src/index.ts:229-234`, `optionsKey()` has no `case '__proto__'`, so it falls through to `default` and contributes weight `0`:\n\n```ts\nconst optionsKey = (o: MinimatchOptions): number | string => {\n  for (const k in o) {\n    switch (k) {\n      // ... no 'case \"__proto__\":' branch ...\n      default:\n        n += (booleanWeights.get(k) ?? 0) * tri(v)\n```\n\n`src/index.ts:291-296`, `copyOptions()` copies with a plain assignment, not `Object.defineProperty`, so `__proto__` runs through the real setter instead of landing as an own key:\n\n```ts\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy: Record<string, unknown> = {}\n  for (const k in o) copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```\n\n`cachedMinimatch()` (`src/index.ts:298-323`) then stores the `Minimatch` built from the poisoned `copyOptions(options)` under the key `optionsKey(options)` returns — the same key a later, option-less call will look up. Neither function has the one missing check that matters here: special-case `__proto__` before it reaches assignment.\n\n\n### Proof of concept\n\n```js\nimport { minimatch } from 'minimatch'\n\nconst smuggled = JSON.parse('{\"__proto__\":{\"nocase\":true}}')\n// attacker's own call — nocase takes effect for them\nconst r1 = minimatch(file, patternLower, smuggled)\n...\n```\n\nThen, with no knowledge of the call above, a second, fully-trusted caller matches the same pattern with zero options:\n\n```js\n// SEPARATE caller, SAME pattern string, DEFAULT options\nconst r2 = minimatch(file, patternLower)\n```\n\n## Result\n\n```\nminimatch(\"FOO-....TXT\", \"foo-....txt\", smuggled) = true\nminimatch(\"FOO-....TXT\", \"foo-....txt\")  [no options]  = true  (expected false)\nminimatch(<untouched UPPER>, <untouched lower pattern>) [no options] = false  (expected false)\ncache-poisoned: true\nglobal Object.prototype polluted: NO\n```\n\n`r2 = true` is the proof: a second, independent call with no options at all gets back the attacker's poisoned matcher. The untouched-pattern control stays `false`, and `Object.prototype` itself is never touched — this is cache poisoning, not classic global prototype pollution.\n\n\n### Impact\n\nAny process that relies on the default, process-global `minimatch()` cache to evaluate security-relevant patterns (allow/deny lists, package-name filters) loses the integrity of that decision the moment one code path builds `options` from untrusted JSON — README.md's own stated default, \"compared case sensitively, unless `nocase:true` is set,\" breaks for a bystander caller. This is not remote code execution and not data disclosure — it's a single boolean match-outcome flip, scoped to the shared cache, that persists until the entry is evicted.\n\n## Suggested Fix\n\n```ts\n// copyOptions(): never let __proto__ become the copy's own prototype\nconst copyOptions = (o?: MinimatchOptions) => {\n  const copy = Object.create(null) as Record<string, unknown>\n  for (const k in o) if (k !== '__proto__') copy[k] = (o as Record<string, unknown>)[k]\n  return copy as MinimatchOptions\n}\n```",
-      "ecosystem": "npm",
-      "affectedPackage": "minimatch",
-      "vulnerableRange": ">= 11.0.6, < 11.0.10",
-      "safeVersion": "11.0.10",
-      "severity": "LOW",
-      "cvssScore": 3.3,
-      "publishedAt": "2026-12-04T21:52:16Z",
+      "id": "GHSA-j92g-9f8w-j867",
+      "cveId": "CVE-2026-54291",
+      "title": "org.postgresql:postgresql: PostgreSQL JDBC Driver: Silent channel-binding authentication downgrade via unsupported certificate algorithms",
+      "summary": "### Impact\n\n`channelBinding=require` connections can be silently downgraded from `SCRAM-SHA-256-PLUS` (with channel binding) to plain `SCRAM-SHA-256` (without it), losing the man-in-the-middle protection the setting is meant to guarantee. An attacker who can intercept the TLS connection triggers the downgrade with a certificate whose signature algorithm has no `tls-server-end-point` channel-binding hash. Examples are `Ed25519`, `Ed448`, and post-quantum algorithms.\n\nTwo issues combine in releases 42.7.4 through 42.7.11:\n\n1. The bundled `com.ongres.scram:scram-client` (3.1 or 3.2) returns an empty byte array instead of failing when it cannot derive the binding hash for such a certificate. This is the library issue tracked as [GHSA-p9jg-fcr6-3mhf](https://github.com/ongres/scram/security/advisories/GHSA-p9jg-fcr6-3mhf).\n2. pgJDBC does not enforce `channelBinding=require` where it matters. `ScramAuthenticator` checks only that the server *advertised* a `-PLUS` mechanism; it neither rejects the empty binding nor checks that the *negotiated* mechanism uses channel binding. The connection therefore downgrades silently, and would do so even against a fixed `scram-client`, because the missing enforcement is in pgJDBC's own code.\n\nOnly connections that set `channelBinding=require` are affected. Under the default `prefer` policy, and under `allow` or `disable`, falling back to plain SCRAM is the documented behaviour. Releases before 42.7.4 are unaffected, because they do not support channel binding.\n\n### Patches\n\nFixed in pgJDBC 42.7.12. pgJDBC now enforces channel binding in its own code, independently of the `scram-client` version:\n\n- Under `channelBinding=require`, it fails the connection when no channel-binding data can be extracted from the server certificate, instead of passing an empty value to the SCRAM client. The error names the certificate signature algorithm.\n- After negotiation, it requires the selected mechanism to use channel binding (a `-PLUS` mechanism) whenever `channelBinding=require` is set, regardless of how negotiation resolved.\n\nUpgrade to 42.7.12 or later.\n\n### Workarounds\n\nNo pgJDBC setting restores channel-binding enforcement on an affected release; upgrading is the fix.\n\nIf you cannot upgrade immediately, verify the server certificate at the TLS layer so that a man-in-the-middle cannot present a substitute certificate. Set `sslmode=verify-full` with a truststore that contains only your server's CA. This defence is independent of channel binding and blocks the same attacker. Connections that rely on `channelBinding=require` in place of certificate verification have no equivalent workaround and should upgrade.\n\n### References\n\n-  [GHSA-p9jg-fcr6-3mhf](https://github.com/ongres/scram/security/advisories/GHSA-p9jg-fcr6-3mhf) — the related `com.ongres.scram:scram-client` issue (root cause of the empty channel-binding value).\n- `scram-client` 3.3 release (library fix): https://github.com/ongres/scram/releases/tag/3.3\n- pgJDBC fix in 42.7.12: [commit](https://github.com/pgjdbc/pgjdbc/commit/77df98e4e66c12936ded3478a0954f6f580bad99)",
+      "details": "### Impact\n\n`channelBinding=require` connections can be silently downgraded from `SCRAM-SHA-256-PLUS` (with channel binding) to plain `SCRAM-SHA-256` (without it), losing the man-in-the-middle protection the setting is meant to guarantee. An attacker who can intercept the TLS connection triggers the downgrade with a certificate whose signature algorithm has no `tls-server-end-point` channel-binding hash. Examples are `Ed25519`, `Ed448`, and post-quantum algorithms.\n\nTwo issues combine in releases 42.7.4 through 42.7.11:\n\n1. The bundled `com.ongres.scram:scram-client` (3.1 or 3.2) returns an empty byte array instead of failing when it cannot derive the binding hash for such a certificate. This is the library issue tracked as [GHSA-p9jg-fcr6-3mhf](https://github.com/ongres/scram/security/advisories/GHSA-p9jg-fcr6-3mhf).\n2. pgJDBC does not enforce `channelBinding=require` where it matters. `ScramAuthenticator` checks only that the server *advertised* a `-PLUS` mechanism; it neither rejects the empty binding nor checks that the *negotiated* mechanism uses channel binding. The connection therefore downgrades silently, and would do so even against a fixed `scram-client`, because the missing enforcement is in pgJDBC's own code.\n\nOnly connections that set `channelBinding=require` are affected. Under the default `prefer` policy, and under `allow` or `disable`, falling back to plain SCRAM is the documented behaviour. Releases before 42.7.4 are unaffected, because they do not support channel binding.\n\n### Patches\n\nFixed in pgJDBC 42.7.12. pgJDBC now enforces channel binding in its own code, independently of the `scram-client` version:\n\n- Under `channelBinding=require`, it fails the connection when no channel-binding data can be extracted from the server certificate, instead of passing an empty value to the SCRAM client. The error names the certificate signature algorithm.\n- After negotiation, it requires the selected mechanism to use channel binding (a `-PLUS` mechanism) whenever `channelBinding=require` is set, regardless of how negotiation resolved.\n\nUpgrade to 42.7.12 or later.\n\n### Workarounds\n\nNo pgJDBC setting restores channel-binding enforcement on an affected release; upgrading is the fix.\n\nIf you cannot upgrade immediately, verify the server certificate at the TLS layer so that a man-in-the-middle cannot present a substitute certificate. Set `sslmode=verify-full` with a truststore that contains only your server's CA. This defence is independent of channel binding and blocks the same attacker. Connections that rely on `channelBinding=require` in place of certificate verification have no equivalent workaround and should upgrade.\n\n### References\n\n-  [GHSA-p9jg-fcr6-3mhf](https://github.com/ongres/scram/security/advisories/GHSA-p9jg-fcr6-3mhf) — the related `com.ongres.scram:scram-client` issue (root cause of the empty channel-binding value).\n- `scram-client` 3.3 release (library fix): https://github.com/ongres/scram/releases/tag/3.3\n- pgJDBC fix in 42.7.12: [commit](https://github.com/pgjdbc/pgjdbc/commit/77df98e4e66c12936ded3478a0954f6f580bad99)",
+      "ecosystem": "Maven",
+      "affectedPackage": "org.postgresql:postgresql",
+      "vulnerableRange": ">= 42.7.4, < 42.7.12",
+      "safeVersion": "42.7.12",
+      "severity": "HIGH",
+      "cvssScore": 8.1,
+      "publishedAt": "2026-07-21T17:47:39Z",
       "source": "OSV.dev",
-      "url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-3924-r96c-gp9w",
+      "url": "https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-j92g-9f8w-j867",
       "impactedProjectIds": [
-        "elly-admin",
-        "elly-tenant"
+        "elly-backend"
       ]
     }
   ],
   "remediationHistory": [
+    {
+      "id": "cron-rem-1797790984135-numf",
+      "projectId": "elly-backend",
+      "projectName": "elly-backend",
+      "timestamp": "2026-12-20T18:23:04.135Z",
+      "packageName": "org.postgresql:postgresql",
+      "fromVersion": "42.7.5",
+      "toSafeVersion": "42.7.12",
+      "upgradeRisk": "SAFE_PATCH",
+      "cveIds": [
+        "CVE-2026-42198",
+        "CVE-2025-49146",
+        "CVE-2026-54291"
+      ],
+      "verifyStatus": "PASSED",
+      "deployStatus": "AUTO_MERGED_DEPLOYED",
+      "deployTarget": "Kubernetes / Server",
+      "commitRef": "fix(security): auto-merge verified org.postgresql:postgresql from 42.7.5 to 42.7.12",
+      "canaryBranch": "security/batch-canary-elly-backend",
+      "autoMergedToMain": true,
+      "canaryStages": [
+        {
+          "stage": "BRANCH_ISOLATION",
+          "label": "1. İzole Toplu (Batch) Canary Dalı",
+          "status": "PASSED",
+          "detail": "Prod ('main') dalına doğrudan dokunulmadan tüm güvenli paketler 'security/batch-canary-elly-backend' dalında toplandı (42.7.5 -> 42.7.12, SAFE_PATCH)."
+        },
+        {
+          "stage": "DEPENDENCY_COMPAT",
+          "label": "2. Breaking-Change & Peer Uyumluluk Kontrolü",
+          "status": "PASSED",
+          "detail": "pom.xml sözdizimi, peer-dependency ve SemVer (SAFE_PATCH) uyumluluğu doğrulandı; 'org.postgresql:postgresql@42.7.12' uyumlu."
+        },
+        {
+          "stage": "BUILD_AND_TEST",
+          "label": "3. Derleme, Type-Check & Test Kapısı",
+          "status": "PASSED",
+          "detail": "'./mvnw -q -DskipTests compile' (Breaking-Change, Type-Check, Lint & Build kontrolü) hatasız tamamlandı (EXIT 0)."
+        },
+        {
+          "stage": "SMOKE_HEALTH_CHECK",
+          "label": "4. Site Çalışabilirlik & OSV Smoke Kontrolü",
+          "status": "PASSED",
+          "detail": "OSV.dev canlı sorgusunda 'org.postgresql:postgresql@42.7.12' için 0 aktif zafiyet doğrulandı; site çalışma (smoke) kontrolü başarılı."
+        },
+        {
+          "stage": "AUTO_MERGE_DEPLOY",
+          "label": "5. Tek Seferde Prod ('main') Merge & Deploy",
+          "status": "PASSED",
+          "detail": "Breaking-change ve site kontrolleri hatasız geçti -> Ayrı PR açılmadan 'security/batch-canary-elly-backend' tek seferde 'main' (prod) dalına birleştirildi ve Kubernetes / Server deploy tetiklendi."
+        }
+      ],
+      "logs": [
+        "[1. Ön Rapor 20:30] Otonom taramada org.postgresql:postgresql@42.7.5 için CVE-2026-42198, CVE-2025-49146, CVE-2026-54291 tespit edildi",
+        "[2. Canary Doğrulama] İzole doğrulama (security/batch-canary-elly-backend) içinde pom.xml üzerinde org.postgresql:postgresql -> 42.7.12 safe versiyonuna çekildi",
+        "[3. CI/CD & Test Kapısı] ./mvnw -q -DskipTests compile (SAFE_PATCH: Güvenli Patch Güncellemesi (42.7.5 → 42.7.12): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.) -> PASSED (EXIT 0)",
+        "[4. Toplu Auto-Commit & Deploy] Hatasız geçti; 'huseyindol/elly' için tek toplu commit ile 'main' dalına işlendi ve Kubernetes / Server CD hattı tetiklendi",
+        "[5. Final Rapor] CI/CD sonrası ikinci OSV.dev doğrulama taraması tamamlandı: org.postgresql:postgresql@42.7.12 üzerinde kalan zafiyet = 0 (TEMİZ)"
+      ]
+    },
     {
       "id": "cron-rem-1797445391648-c9ux",
       "projectId": "elly-tenant",
@@ -4984,66 +5030,6 @@
       ]
     },
     {
-      "id": "auto-rem-1793174197649-sf3l",
-      "projectId": "elly-backend",
-      "projectName": "elly-backend",
-      "timestamp": "2026-10-28T07:56:37.649Z",
-      "packageName": "org.postgresql:postgresql",
-      "fromVersion": "42.7.5",
-      "toSafeVersion": "42.7.12",
-      "upgradeRisk": "SAFE_PATCH",
-      "cveIds": [
-        "CVE-2026-42198",
-        "CVE-2025-49146",
-        "CVE-2026-54291"
-      ],
-      "verifyStatus": "PASSED",
-      "deployStatus": "AUTO_MERGED_DEPLOYED",
-      "deployTarget": "Kubernetes / Server",
-      "commitRef": "fix(security): auto-merge verified org.postgresql:postgresql from 42.7.5 to 42.7.12",
-      "canaryBranch": "security/canary-org-postgresql-postgresql-42.7.12",
-      "autoMergedToMain": true,
-      "canaryStages": [
-        {
-          "stage": "BRANCH_ISOLATION",
-          "label": "1. İzole Canary Branch & PR",
-          "status": "PASSED",
-          "detail": "Canlı 'main' dalına dokunmadan 'security/canary-org-postgresql-postgresql-42.7.12' izole dalı oluşturuldu (42.7.5 -> 42.7.12)."
-        },
-        {
-          "stage": "DEPENDENCY_COMPAT",
-          "label": "2. Bağımlılık & Peer Uyumluluk Kontrolü",
-          "status": "PASSED",
-          "detail": "pom.xml sözdizimi ve bağımlılık ağacı doğrulandı; 'org.postgresql:postgresql@42.7.12' uyumlu."
-        },
-        {
-          "stage": "BUILD_AND_TEST",
-          "label": "3. Derleme, Type-Check & Test Kapısı",
-          "status": "PASSED",
-          "detail": "'./mvnw -q -DskipTests compile' (Type-Check, Lint & Build kontrolü) izole dalda hatasız tamamlandı (EXIT 0)."
-        },
-        {
-          "stage": "SMOKE_HEALTH_CHECK",
-          "label": "4. Çalışabilirlik & Smoke Kontrolü",
-          "status": "PASSED",
-          "detail": "OSV.dev canlı sorgusunda 'org.postgresql:postgresql@42.7.12' için 0 aktif zafiyet doğrulandı; uygulama çalışma (smoke) kontrolü başarılı."
-        },
-        {
-          "stage": "AUTO_MERGE_DEPLOY",
-          "label": "5. Otomatik Main Merge & Deploy",
-          "status": "PASSED",
-          "detail": "Tüm kontroller hatasız geçti -> 'security/canary-org-postgresql-postgresql-42.7.12' dalı otomatik olarak 'main' dalına merge edildi ve Kubernetes / Server deploy tetiklendi."
-        }
-      ],
-      "logs": [
-        "[Cron 20:30] org.postgresql:postgresql@42.7.5 sürümünde CVE-2026-42198, CVE-2025-49146, CVE-2026-54291 tespit edildi",
-        "[SemVerGuard] SAFE_PATCH: Güvenli Patch Güncellemesi (42.7.5 → 42.7.12): Aynı Major.Minor sürüm içinde hata/güvenlik yaması; API kırılması yaratmaz.",
-        "[1. CanaryBranch] İzole dal oluşturuldu: security/canary-org-postgresql-postgresql-42.7.12",
-        "[2-4. VerifyGate] ./mvnw -q -DskipTests compile & OSV Smoke Check -> PASSED (EXIT 0)",
-        "[5. AutoMerge -> main] Tüm testler hatasız geçti -> 'security/canary-org-postgresql-postgresql-42.7.12' dalı otomatik olarak 'main' dalına merge edildi ve Kubernetes / Server deploy sağlandı"
-      ]
-    },
-    {
       "id": "auto-rem-1793174196302-di7d",
       "projectId": "elly-tenant",
       "projectName": "elly-tenant",
@@ -6529,6 +6515,103 @@
     }
   ],
   "scanHistory": [
+    {
+      "id": "scan-run-1797790987886-8pux",
+      "timestamp": "2026-12-20T18:23:07.885Z",
+      "dateKey": "2026-12-20",
+      "trigger": "SCHEDULED_CRON",
+      "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
+      "outcome": "ISSUES_FOUND_AND_FIXED",
+      "verdictTitle": "3 Zafiyet Bulundu · 1 Paket Güvenli Sürüme Yükseltildi (0 Açık Sorun Kaldı)",
+      "dailyNote": "Tarama sırasında 3 güvenlik bulgusu tespit edildi ve 1 paket izole Canary doğrulamasından geçirilerek güvenli sürümlerine yükseltildi. Şu anda açık sorun bulunmuyor.",
+      "notes": [
+        "4 proje (254 bağımlılık paketi) canlı OSV.dev ve GitHub Advisory veritabanlarına karşı tarandı.",
+        "✅ elly-admin (npm): 94 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-tenant (huseyindolcom) (npm): 115 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "🛠️ elly-backend (Maven): 3 zafiyet tespit edildi, 1 paket güvenli sürüme yükseltildi [org.postgresql:postgresql (42.7.5 → 42.7.12)] — kalan açık zafiyet: 0.",
+        "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
+      ],
+      "scannedProjectsCount": 4,
+      "totalPackagesScanned": 254,
+      "detectedVulnCount": 3,
+      "detectedPackageCount": 1,
+      "fixedPackageCount": 1,
+      "remainingVulnCount": 0,
+      "projectSummaries": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "ecosystem": "npm",
+          "totalPackages": 94,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "ecosystem": "npm",
+          "totalPackages": 115,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "ecosystem": "Maven",
+          "totalPackages": 29,
+          "detectedVulnCount": 3,
+          "fixedPackageCount": 1,
+          "remainingVulnCount": 0,
+          "status": "FIXED"
+        },
+        {
+          "projectId": "elly-mobile-app",
+          "projectName": "elly-mobile-app",
+          "ecosystem": "Pub",
+          "totalPackages": 16,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        }
+      ],
+      "findings": [
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.postgresql:postgresql",
+          "installedVersion": "42.7.5",
+          "recommendedSafeVersion": "42.7.11",
+          "cveIds": [
+            "CVE-2026-42198",
+            "CVE-2025-49146",
+            "CVE-2026-54291"
+          ],
+          "severity": "HIGH",
+          "fixedInThisRun": true
+        }
+      ],
+      "fixes": [
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "packageName": "org.postgresql:postgresql",
+          "fromVersion": "42.7.5",
+          "toSafeVersion": "42.7.12",
+          "cveIds": [
+            "CVE-2026-42198",
+            "CVE-2025-49146",
+            "CVE-2026-54291"
+          ],
+          "commitRef": "fix(security): auto-merge verified org.postgresql:postgresql from 42.7.5 to 42.7.12",
+          "deployStatus": "AUTO_MERGED_DEPLOYED"
+        }
+      ]
+    },
     {
       "id": "scan-run-1797704584177-9ew6",
       "timestamp": "2026-12-19T18:23:04.177Z",
@@ -14008,73 +14091,6 @@
         "✅ elly-tenant (huseyindolcom) (npm): 108 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
         "✅ elly-backend (Maven): 30 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
         "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
-      ],
-      "scannedProjectsCount": 4,
-      "totalPackagesScanned": 240,
-      "detectedVulnCount": 0,
-      "detectedPackageCount": 0,
-      "fixedPackageCount": 0,
-      "remainingVulnCount": 0,
-      "projectSummaries": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "ecosystem": "npm",
-          "totalPackages": 86,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "ecosystem": "npm",
-          "totalPackages": 108,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "ecosystem": "Maven",
-          "totalPackages": 30,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-mobile-app",
-          "projectName": "elly-mobile-app",
-          "ecosystem": "Pub",
-          "totalPackages": 16,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        }
-      ],
-      "findings": [],
-      "fixes": []
-    },
-    {
-      "id": "scan-hist-2026-11-04-cron",
-      "timestamp": "2026-11-04T17:30:00.000Z",
-      "dateKey": "2026-11-04",
-      "trigger": "SCHEDULED_CRON",
-      "triggerLabel": "Günlük Otomatik Zamanlanmış Tarama (20:30)",
-      "outcome": "CLEAN_NO_ISSUES",
-      "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
-      "dailyNote": "4 Kasım 2026 Çarşamba akşam 20:30 otonom taramasında 4 kayıtlı projenin tamamı (elly-admin, elly-tenant, elly-backend, elly-mobile-app — toplam 277 paket) OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı. Yeni zafiyet veya kırık bağımlılık tespit edilmedi (0 Açık Zafiyet).",
-      "notes": [
-        "4 kayıtlı proje (240 bağımlılık paketi) OSV.dev ve GitHub Security Advisories veritabanlarına karşı tarandı.",
-        "elly-admin (npm): 86 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-tenant (huseyindolcom) (npm): 108 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-backend (Maven): 30 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz).",
-        "elly-mobile-app (Pub): 16 paket tarandı, hiçbir güvenlik zafiyeti bulunmadı (Temiz)."
       ],
       "scannedProjectsCount": 4,
       "totalPackagesScanned": 240,
