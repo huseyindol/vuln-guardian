@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "lastGlobalScanAt": "2026-12-21T23:49:19.569Z",
+  "lastGlobalScanAt": "2026-12-22T18:23:05.005Z",
   "schedulerActive": true,
   "dailyScheduleCron": "30 20 * * *",
   "dailyScheduleLabel": "Her Akşam 20:30 (TSİ / UTC+3)",
@@ -22,8 +22,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run test:ci",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-21T23:47:09.379Z",
-      "nextScanAt": "2026-12-22T17:30:00.000Z",
+      "lastScanAt": "2026-12-22T18:23:03.473Z",
+      "nextScanAt": "2026-12-23T17:30:00.000Z",
       "lastDeployAt": "2026-12-21T23:47:09.379Z",
       "status": "HEALTHY",
       "packages": [
@@ -243,9 +243,10 @@
           "cleanVersion": "16.4.5",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "16.4.1"
         },
         {
           "name": "next-themes",
@@ -373,19 +374,21 @@
           "cleanVersion": "8.3.7",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.3.3"
         },
         {
           "name": "zod",
           "rawSpec": "^4.6.6",
-          "cleanVersion": "4.6.7",
+          "cleanVersion": "4.6.6",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "4.4.0"
         },
         {
           "name": "zustand",
@@ -553,9 +556,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "@vitest/ui",
@@ -563,9 +567,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "dotenv",
@@ -580,7 +585,7 @@
         {
           "name": "eslint",
           "rawSpec": "^9.39.4",
-          "cleanVersion": "9.39.5",
+          "cleanVersion": "9.39.4",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -713,9 +718,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "fast-uri",
@@ -723,9 +729,10 @@
           "cleanVersion": "3.1.9",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.1.8"
         },
         {
           "name": "dompurify",
@@ -733,14 +740,15 @@
           "cleanVersion": "3.5.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.4.18"
         },
         {
           "name": "postcss",
           "rawSpec": "^8.5.23",
-          "cleanVersion": "8.5.32",
+          "cleanVersion": "8.5.23",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -763,9 +771,10 @@
           "cleanVersion": "3.4.2",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.4.0"
         },
         {
           "name": "picomatch",
@@ -780,12 +789,13 @@
         {
           "name": "uuid",
           "rawSpec": "^14.0.0",
-          "cleanVersion": "14.0.2",
+          "cleanVersion": "14.0.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "14.0.2"
         },
         {
           "name": "ws",
@@ -793,9 +803,10 @@
           "cleanVersion": "8.23.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.21.0"
         },
         {
           "name": "websocket-driver",
@@ -803,14 +814,15 @@
           "cleanVersion": "0.8.3",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.8.2"
         },
         {
           "name": "esbuild",
           "rawSpec": "^0.28.1",
-          "cleanVersion": "0.28.2",
+          "cleanVersion": "0.28.1",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -830,17 +842,18 @@
         {
           "name": "nanoid",
           "rawSpec": "^3.3.18",
-          "cleanVersion": "3.3.20",
+          "cleanVersion": "3.3.18",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.3.16"
         },
         {
           "name": "prosemirror-view",
           "rawSpec": "^1.42.3",
-          "cleanVersion": "1.42.6",
+          "cleanVersion": "1.42.3",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -853,14 +866,15 @@
           "cleanVersion": "0.35.5",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.35.4"
         },
         {
           "name": "@babel/core",
           "rawSpec": "^7.29.6",
-          "cleanVersion": "7.29.7",
+          "cleanVersion": "7.29.6",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -880,7 +894,7 @@
         {
           "name": "baseline-browser-mapping",
           "rawSpec": "^2.11.25",
-          "cleanVersion": "2.11.27",
+          "cleanVersion": "2.11.25",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -890,7 +904,7 @@
         {
           "name": "browserslist",
           "rawSpec": "^4.29.0",
-          "cleanVersion": "4.29.3",
+          "cleanVersion": "4.29.0",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -900,62 +914,68 @@
         {
           "name": "cross-spawn",
           "rawSpec": "^7.1.1",
-          "cleanVersion": "7.1.2",
+          "cleanVersion": "7.1.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.0.6"
         },
         {
           "name": "seroval",
           "rawSpec": "^1.6.11",
-          "cleanVersion": "1.9.4",
+          "cleanVersion": "1.6.11",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.6.10"
         },
         {
           "name": "source-map-js",
           "rawSpec": "^1.2.2",
-          "cleanVersion": "1.3.0",
+          "cleanVersion": "1.2.2",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.2.1"
         },
         {
           "name": "undici",
           "rawSpec": "^8.12.2",
-          "cleanVersion": "8.14.1",
+          "cleanVersion": "8.12.2",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.11.2"
         },
         {
           "name": "minimatch",
           "rawSpec": "^11.0.10",
-          "cleanVersion": "11.0.13",
+          "cleanVersion": "11.0.10",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "11.0.8"
         },
         {
           "name": "zod",
           "rawSpec": "^4.6.6",
-          "cleanVersion": "4.6.7",
+          "cleanVersion": "4.6.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "4.4.0"
         },
         {
           "name": "semver",
@@ -963,9 +983,10 @@
           "cleanVersion": "7.8.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.8.5"
         },
         {
           "name": "parse5",
@@ -973,9 +994,10 @@
           "cleanVersion": "8.1.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.0.1"
         }
       ],
       "vulnerabilities": [],
@@ -997,8 +1019,8 @@
       "verifyCommand": "bun run lint && bun run type-check && bun run format:check",
       "deployCommand": "vercel --prod --yes",
       "deployTarget": "Vercel",
-      "lastScanAt": "2026-12-21T23:49:19.547Z",
-      "nextScanAt": "2026-12-22T17:30:00.000Z",
+      "lastScanAt": "2026-12-22T18:23:03.984Z",
+      "nextScanAt": "2026-12-23T17:30:00.000Z",
       "lastDeployAt": "2026-12-21T23:49:19.547Z",
       "status": "HEALTHY",
       "packages": [
@@ -1385,12 +1407,13 @@
         {
           "name": "vite",
           "rawSpec": "^8.3.7",
-          "cleanVersion": "8.4.4",
+          "cleanVersion": "8.3.7",
           "section": "dependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.3.3"
         },
         {
           "name": "zod",
@@ -1428,9 +1451,10 @@
           "cleanVersion": "0.17.0",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.15.1"
         },
         {
           "name": "@next/bundle-analyzer",
@@ -1568,9 +1592,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "@vitest/ui",
@@ -1578,9 +1603,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "beasties",
@@ -1615,7 +1641,7 @@
         {
           "name": "eslint",
           "rawSpec": "^9.39.4",
-          "cleanVersion": "9.39.5",
+          "cleanVersion": "9.39.4",
           "section": "devDependencies",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1678,9 +1704,10 @@
           "cleanVersion": "13.8.0",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "13.5.0"
         },
         {
           "name": "lint-staged",
@@ -1788,9 +1815,10 @@
           "cleanVersion": "5.0.5",
           "section": "devDependencies",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "5.0.3"
         },
         {
           "name": "web-vitals",
@@ -1808,24 +1836,26 @@
           "cleanVersion": "3.1.9",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.1.8"
         },
         {
           "name": "ip-address",
           "rawSpec": "^10.7.4",
-          "cleanVersion": "10.7.5",
+          "cleanVersion": "10.7.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "10.5.0"
         },
         {
           "name": "postcss",
           "rawSpec": "^8.5.26",
-          "cleanVersion": "8.5.28",
+          "cleanVersion": "8.5.26",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1835,17 +1865,18 @@
         {
           "name": "picomatch",
           "rawSpec": "^4.0.4",
-          "cleanVersion": "4.0.7",
+          "cleanVersion": "4.0.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "4.0.2"
         },
         {
           "name": "flatted",
           "rawSpec": "^3.4.2",
-          "cleanVersion": "3.4.4",
+          "cleanVersion": "3.4.2",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1858,9 +1889,10 @@
           "cleanVersion": "6.2.4",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "6.2.1"
         },
         {
           "name": "tmp",
@@ -1875,7 +1907,7 @@
         {
           "name": "yaml",
           "rawSpec": "^2.8.3",
-          "cleanVersion": "2.9.1",
+          "cleanVersion": "2.8.3",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1885,12 +1917,13 @@
         {
           "name": "path-to-regexp",
           "rawSpec": "^8.4.0",
-          "cleanVersion": "8.4.2",
+          "cleanVersion": "8.4.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.0.0"
         },
         {
           "name": "lodash",
@@ -1928,9 +1961,10 @@
           "cleanVersion": "8.23.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.21.0"
         },
         {
           "name": "undici",
@@ -1938,19 +1972,21 @@
           "cleanVersion": "7.30.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.29.0"
         },
         {
           "name": "qs",
           "rawSpec": "^6.16.1",
-          "cleanVersion": "6.17.0",
+          "cleanVersion": "6.16.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "6.16.0"
         },
         {
           "name": "@opentelemetry/core",
@@ -1975,7 +2011,7 @@
         {
           "name": "nanoid",
           "rawSpec": "^3.3.18",
-          "cleanVersion": "3.3.19",
+          "cleanVersion": "3.3.18",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -1988,9 +2024,10 @@
           "cleanVersion": "0.8.3",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.8.2"
         },
         {
           "name": "sharp",
@@ -1998,9 +2035,10 @@
           "cleanVersion": "0.35.5",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "0.35.4"
         },
         {
           "name": "body-parser",
@@ -2008,9 +2046,10 @@
           "cleanVersion": "1.20.9",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.20.6"
         },
         {
           "name": "dompurify",
@@ -2018,9 +2057,10 @@
           "cleanVersion": "3.5.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "3.4.18"
         },
         {
           "name": "@humanfs/node",
@@ -2035,7 +2075,7 @@
         {
           "name": "baseline-browser-mapping",
           "rawSpec": "^2.11.25",
-          "cleanVersion": "2.11.27",
+          "cleanVersion": "2.11.25",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2055,7 +2095,7 @@
         {
           "name": "browserslist",
           "rawSpec": "^4.29.0",
-          "cleanVersion": "4.29.3",
+          "cleanVersion": "4.29.0",
           "section": "overrides",
           "ecosystem": "npm",
           "status": "SAFE",
@@ -2065,12 +2105,13 @@
         {
           "name": "cross-spawn",
           "rawSpec": "^7.1.1",
-          "cleanVersion": "7.1.2",
+          "cleanVersion": "7.1.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.0.6"
         },
         {
           "name": "css-what",
@@ -2078,9 +2119,10 @@
           "cleanVersion": "8.1.0",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.0.0"
         },
         {
           "name": "glob",
@@ -2088,49 +2130,54 @@
           "cleanVersion": "14.0.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.2.3"
         },
         {
           "name": "postcss-selector-parser",
           "rawSpec": "^6.1.5",
-          "cleanVersion": "6.1.6",
+          "cleanVersion": "6.1.5",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "6.0.10"
         },
         {
           "name": "seroval",
           "rawSpec": "^1.6.11",
-          "cleanVersion": "1.9.4",
+          "cleanVersion": "1.6.11",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.6.10"
         },
         {
           "name": "vite",
           "rawSpec": "^8.3.7",
-          "cleanVersion": "8.4.4",
+          "cleanVersion": "8.3.7",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.3.3"
         },
         {
           "name": "minimatch",
           "rawSpec": "^11.0.10",
-          "cleanVersion": "11.0.13",
+          "cleanVersion": "11.0.10",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "11.0.8"
         },
         {
           "name": "zod",
@@ -2148,9 +2195,10 @@
           "cleanVersion": "7.8.6",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "7.8.5"
         },
         {
           "name": "parse5",
@@ -2158,9 +2206,10 @@
           "cleanVersion": "8.1.1",
           "section": "overrides",
           "ecosystem": "npm",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "8.0.1"
         }
       ],
       "vulnerabilities": [],
@@ -2182,11 +2231,21 @@
       "verifyCommand": "./mvnw -q -DskipTests compile",
       "deployCommand": "kubectl rollout restart deployment/elly-backend",
       "deployTarget": "Kubernetes / Server",
-      "lastScanAt": "2026-12-21T23:49:19.559Z",
-      "nextScanAt": "2026-12-22T17:30:00.000Z",
+      "lastScanAt": "2026-12-22T18:23:04.483Z",
+      "nextScanAt": "2026-12-23T17:30:00.000Z",
       "lastDeployAt": "2026-12-20T18:23:07.332Z",
       "status": "HEALTHY",
       "packages": [
+        {
+          "name": "org.springframework.boot:spring-boot-starter-parent",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
+          "section": "maven",
+          "ecosystem": "Maven",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
         {
           "name": "org.springframework.boot:spring-boot-starter-actuator",
           "rawSpec": "4.2.1",
@@ -2199,8 +2258,8 @@
         },
         {
           "name": "io.micrometer:micrometer-registry-prometheus",
-          "rawSpec": "1.18.1",
-          "cleanVersion": "1.18.1",
+          "rawSpec": "1.15.4",
+          "cleanVersion": "1.15.4",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2279,8 +2338,8 @@
         },
         {
           "name": "tools.jackson.datatype:jackson-datatype-hibernate7",
-          "rawSpec": "3.1.9",
-          "cleanVersion": "3.1.9",
+          "rawSpec": "4.2.1",
+          "cleanVersion": "4.2.1",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2313,14 +2372,15 @@
           "cleanVersion": "42.7.12",
           "section": "maven",
           "ecosystem": "Maven",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "42.7.5"
         },
         {
           "name": "org.projectlombok:lombok",
-          "rawSpec": "1.18.48",
-          "cleanVersion": "1.18.48",
+          "rawSpec": "1.18.38",
+          "cleanVersion": "1.18.38",
           "section": "maven",
           "ecosystem": "Maven",
           "status": "SAFE",
@@ -2423,9 +2483,10 @@
           "cleanVersion": "1.23.2",
           "section": "maven",
           "ecosystem": "Maven",
-          "status": "SAFE",
+          "status": "PATCHED",
           "vulnerabilityCount": 0,
-          "recommendedSafeVersion": null
+          "recommendedSafeVersion": null,
+          "previousVersion": "1.23.1"
         },
         {
           "name": "org.springframework.boot:spring-boot-starter-security",
@@ -2487,15 +2548,15 @@
       "verifyCommand": "flutter analyze --no-fatal-infos && flutter test",
       "deployCommand": "gh workflow run release-mobile.yml",
       "deployTarget": "GitHub Actions",
-      "lastScanAt": "2026-12-21T23:49:19.569Z",
-      "nextScanAt": "2026-12-22T17:30:00.000Z",
+      "lastScanAt": "2026-12-22T18:23:05.003Z",
+      "nextScanAt": "2026-12-23T17:30:00.000Z",
       "lastDeployAt": null,
       "status": "HEALTHY",
       "packages": [
         {
           "name": "cupertino_icons",
           "rawSpec": "^1.0.8",
-          "cleanVersion": "1.0.9",
+          "cleanVersion": "1.0.8",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2525,7 +2586,7 @@
         {
           "name": "provider",
           "rawSpec": "^6.1.5+1",
-          "cleanVersion": "6.1.5+1",
+          "cleanVersion": "6.1.5",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2605,7 +2666,7 @@
         {
           "name": "url_launcher",
           "rawSpec": "^6.3.2",
-          "cleanVersion": "6.3.3",
+          "cleanVersion": "6.3.2",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -2625,7 +2686,7 @@
         {
           "name": "flutter_webrtc",
           "rawSpec": "1.6.2+hotfix.4",
-          "cleanVersion": "1.6.2+hotfix.4",
+          "cleanVersion": "1.6.2",
           "section": "pubspec",
           "ecosystem": "Pub",
           "status": "SAFE",
@@ -6524,6 +6585,73 @@
     }
   ],
   "scanHistory": [
+    {
+      "id": "scan-run-1797963785004-4x8j",
+      "timestamp": "2026-12-22T18:23:05.004Z",
+      "dateKey": "2026-12-22",
+      "trigger": "SCHEDULED_CRON",
+      "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
+      "outcome": "CLEAN_NO_ISSUES",
+      "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
+      "dailyNote": "Taranan 4 projedeki toplam 256 paketin tamamı güncel OSV.dev ve GHSA kayıtlarına karşı kontrol edildi; hiçbir güvenlik açığı veya kırık bağımlılık tespit edilmedi.",
+      "notes": [
+        "4 proje (256 bağımlılık paketi) canlı OSV.dev ve GitHub Advisory veritabanlarına karşı tarandı.",
+        "✅ elly-admin (npm): 95 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-tenant (huseyindolcom) (npm): 116 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-backend (Maven): 29 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
+        "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
+      ],
+      "scannedProjectsCount": 4,
+      "totalPackagesScanned": 256,
+      "detectedVulnCount": 0,
+      "detectedPackageCount": 0,
+      "fixedPackageCount": 0,
+      "remainingVulnCount": 0,
+      "projectSummaries": [
+        {
+          "projectId": "elly-admin",
+          "projectName": "elly-admin",
+          "ecosystem": "npm",
+          "totalPackages": 95,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-tenant",
+          "projectName": "elly-tenant (huseyindolcom)",
+          "ecosystem": "npm",
+          "totalPackages": 116,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-backend",
+          "projectName": "elly-backend",
+          "ecosystem": "Maven",
+          "totalPackages": 29,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        },
+        {
+          "projectId": "elly-mobile-app",
+          "projectName": "elly-mobile-app",
+          "ecosystem": "Pub",
+          "totalPackages": 16,
+          "detectedVulnCount": 0,
+          "fixedPackageCount": 0,
+          "remainingVulnCount": 0,
+          "status": "CLEAN"
+        }
+      ],
+      "findings": [],
+      "fixes": []
+    },
     {
       "id": "scan-run-1797896959569-oe4b",
       "timestamp": "2026-12-21T23:49:19.569Z",
@@ -14084,73 +14212,6 @@
     {
       "id": "scan-run-1793989384261-u1tl",
       "timestamp": "2026-11-06T18:23:04.260Z",
-      "dateKey": "2026-11-06",
-      "trigger": "SCHEDULED_CRON",
-      "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
-      "outcome": "CLEAN_NO_ISSUES",
-      "verdictTitle": "Sorun Yok — Taranan Tüm Projeler Güvenli (0 Zafiyet)",
-      "dailyNote": "Taranan 4 projedeki toplam 240 paketin tamamı güncel OSV.dev ve GHSA kayıtlarına karşı kontrol edildi; hiçbir güvenlik açığı veya kırık bağımlılık tespit edilmedi.",
-      "notes": [
-        "4 proje (240 bağımlılık paketi) canlı OSV.dev ve GitHub Advisory veritabanlarına karşı tarandı.",
-        "✅ elly-admin (npm): 86 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
-        "✅ elly-tenant (huseyindolcom) (npm): 108 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
-        "✅ elly-backend (Maven): 30 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet).",
-        "✅ elly-mobile-app (Pub): 16 paket kontrol edildi — sorun çıkmadı (0 aktif zafiyet)."
-      ],
-      "scannedProjectsCount": 4,
-      "totalPackagesScanned": 240,
-      "detectedVulnCount": 0,
-      "detectedPackageCount": 0,
-      "fixedPackageCount": 0,
-      "remainingVulnCount": 0,
-      "projectSummaries": [
-        {
-          "projectId": "elly-admin",
-          "projectName": "elly-admin",
-          "ecosystem": "npm",
-          "totalPackages": 86,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-tenant",
-          "projectName": "elly-tenant (huseyindolcom)",
-          "ecosystem": "npm",
-          "totalPackages": 108,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-backend",
-          "projectName": "elly-backend",
-          "ecosystem": "Maven",
-          "totalPackages": 30,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        },
-        {
-          "projectId": "elly-mobile-app",
-          "projectName": "elly-mobile-app",
-          "ecosystem": "Pub",
-          "totalPackages": 16,
-          "detectedVulnCount": 0,
-          "fixedPackageCount": 0,
-          "remainingVulnCount": 0,
-          "status": "CLEAN"
-        }
-      ],
-      "findings": [],
-      "fixes": []
-    },
-    {
-      "id": "scan-run-1793918667773-8uh9",
-      "timestamp": "2026-11-05T22:44:27.773Z",
       "dateKey": "2026-11-06",
       "trigger": "SCHEDULED_CRON",
       "triggerLabel": "Her Akşam 20:30 Otonom Günlük Tarama (Cron)",
