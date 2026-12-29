@@ -52,3 +52,11 @@ Bir projede kaç adet zafiyetli paket tespit edilirse edilsin (**her paket için
 5. **Aşama 5 — Tek Seferde Toplu Gönderim & Deploy (`AUTO_MERGE_DEPLOY`):**
    - **Hata Yoksa (`ALL PASSED`):** Doğrulamadan geçen tüm paketler (Major güncellemeler dahil) **tek bir toplu commit (`fix(security): batch upgrade verified packages`)** ile `main` dalına gönderilir ve canlı deploy (`AUTO_MERGED_DEPLOYED`) tek seferde tetiklenir.
    - **Breaking-Change Varsa (`FAILED`):** Sitenin çalışmasını veya derlemeyi bozan paket toplu gönderimden otomatik olarak çıkarılır (`BLOCKED_BREAKING`), canlı site korunur; diğer sağlam paketler güvenle gönderilir.
+
+---
+
+## 3. Yeni Sürümü Yayınlanmayan Paketler & Başka Pakete Geçmeme Kuralı
+
+- Zafiyetli bir paketin resmi kayıt defterinde (`npm`, `Maven Central`, `pub.dev` vb.) yeni/yamalı bir sürümü yoksa geliştirici bildirilen durumu hata olarak görmeyip bilerek güncelleme yayınlamıyor olabilir.
+- Bu durumda çalışan sistemi ve mevcut davranışları etkilememek için **asla otomatik olarak başka bir pakete/kütüphaneye geçiş yapılmaz**. Kütüphane değişimi yalnızca kullanıcı açıkça ister ve onaylarsa ele alınır.
+- E-posta bildirimlerinde ve raporlarda kod/kütüphane değişikliği talep etmek yerine **"paketin yeni sürümü yayınlanmadığı için güncellenemediği"** ve bu nedenle başka pakete geçilmediği açıkça yazılır.

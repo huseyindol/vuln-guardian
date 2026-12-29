@@ -58,7 +58,8 @@ export function classifyUpgradeRisk(
   if (!fixedVersion) {
     return {
       risk: "MANUAL_ONLY",
-      reason: "Henüz resmi yamalı sürüm yayınlanmadı; manuel inceleme gerekir.",
+      reason:
+        "Paketin yeni/yamalı bir sürümü henüz yayınlanmadı (geliştirici bildirimi hata olarak değerlendirmiyor veya bilerek güncellemiyor olabilir). Sistem davranışını etkilememek için başka bir pakete otomatik geçiş yapılmaz.",
     };
   }
   const cur = parseSemverParts(installedVersion);

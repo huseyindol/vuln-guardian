@@ -77,3 +77,8 @@ node .agents/skills/vuln-guardian/scripts/scan-cli.mjs remediate \
   2. **Build, Type-Check & Test (`BUILD_AND_TEST`):** Runs the project's `verifyCommand` and verifies GitHub Check Runs (`/commits/{sha}/check-runs`) on the isolated `security/batch-canary` branch.
   3. **Live Site Smoke Check & Zero-CVE Check (`SMOKE_HEALTH_CHECK`):** Confirms `0` remaining CVEs on OSV.dev and verifies the preview deployment responds with `HTTP 200 OK` (no `5xx` errors).
   4. **Single-Batch Prod (`main`) Merge & Deploy (`AUTO_MERGE_DEPLOY`):** Merges all verified packages into `main` in **one single batch operation** (`POST /repos/{owner}/{repo}/merges`) without opening Pull Requests or triggering PR email spam, then triggers production deployment.
+
+**No-Upstream-Version & No-Package-Swap Policy:**
+- If no newer patched version of a package has been published in its registry (`npm`, `Maven Central`, `pub.dev`, etc.), the maintainer may intentionally not be releasing a patch (e.g., considering the advisory invalid or non-applicable).
+- **Never** automatically replace or migrate that dependency to a different library/package, as switching packages can alter runtime behavior across the system. Only consider a library switch if the user explicitly requests and approves it.
+- Always state explicitly in email alerts and reports that **the package could not be updated because no new version has been released by its developer** (along with the latest published version), rather than suggesting a code/library swap.

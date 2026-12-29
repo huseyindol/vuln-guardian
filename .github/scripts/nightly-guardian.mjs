@@ -199,7 +199,7 @@ function classifyUpgradeRisk(installedVersion, fixedVersion) {
     return {
       risk: "MANUAL_ONLY",
       reason:
-        "Henüz upstream güvenli (fixed) sürüm yayınlanmadı veya doğrudan paket içinde yama yok.",
+        "Paketin yeni/yamalı bir sürümü henüz yayınlanmadı (geliştirici bildirimi hata olarak değerlendirmiyor veya bilerek güncellemiyor olabilir). Sistem davranışını etkilememek için başka bir pakete otomatik geçiş yapılmaz.",
     };
   }
   const cur = parseSemverParts(installedVersion);
@@ -1097,6 +1097,7 @@ async function scanClonedProject(project, repoDir) {
     pkg.vulnerabilityCount = pkgVulns.length;
 
     let safeVer = null;
+    let latestPublishedVersion = pkg.cleanVersion;
     if (pkg.ecosystem === "npm") {
       const ranges = vulnRangesByPkg.get(pkg.name) || [];
       const osvFixes = (osvFixesByPkg.get(pkg.name) || []).sort(compareSemver);
@@ -1106,6 +1107,8 @@ async function scanClonedProject(project, repoDir) {
         ranges,
         osvFixes
       );
+      const { latest } = await fetchNpmPackageMeta(pkg.name);
+      latestPublishedVersion = latest || pkg.cleanVersion;
     } else if (pkg.ecosystem === "Maven") {
       const osvFixes = (osvFixesByPkg.get(pkg.name) || []).sort(compareSemver);
       safeVer = await resolvePublishedSafeMavenVersion(
@@ -1113,14 +1116,21 @@ async function scanClonedProject(project, repoDir) {
         pkg.cleanVersion,
         osvFixes
       );
+      const published = await fetchMavenPublishedVersions(pkg.name);
+      const nonPre = published
+        .filter((v) => !isPrereleaseVersion(v))
+        .sort(compareSemver);
+      latestPublishedVersion = nonPre[nonPre.length - 1] || pkg.cleanVersion;
     } else {
       const fixes = pkgVulns
         .map((v) => v.fixedVersion)
         .filter(Boolean)
         .sort(compareSemver);
       safeVer = fixes[fixes.length - 1] || null;
+      latestPublishedVersion = safeVer || pkg.cleanVersion;
     }
 
+    pkg.latestPublishedVersion = latestPublishedVersion;
     pkg.recommendedSafeVersion = safeVer;
     const riskInfo = classifyUpgradeRisk(pkg.cleanVersion, safeVer);
     pkg.upgradeRisk = riskInfo.risk;
@@ -1681,7 +1691,9 @@ function buildPreAlertHtml(
           : "Alt Bağımlılık (Lockfile)";
       const targetText = f.recommendedSafeVersion
         ? `<code>${escapeHtml(f.recommendedSafeVersion)}</code>`
-        : `<span style="color:#b45309;">Üst Paket Yükseltilecek / Manuel</span>`;
+        : f.hasParentUpgradeCandidate
+          ? `<span style="color:#b45309;">Üst Paket Yükseltilecek (Doğrudan yeni sürüm yok)</span>`
+          : `<span style="color:#92400e;font-weight:600;">Yeni Sürüm Yayınlanmadı (Güncellenemiyor)</span><br/><span style="font-size:11px;color:#6b7280;">Son sürüm: ${escapeHtml(f.latestPublishedVersion || f.installedVersion)}</span>`;
       const cveText = f.cveIds.slice(0, 3).map(escapeHtml).join(", ");
 
       return `<tr>
@@ -1695,6 +1707,13 @@ function buildPreAlertHtml(
     })
     .join("");
 
+  const hasNoNewVersionItems = findings.some(
+    (f) => !f.recommendedSafeVersion && !f.hasParentUpgradeCandidate
+  );
+  const noNewVersionCallout = hasNoNewVersionItems
+    ? `<div style="margin:0 0 16px;padding:12px 14px;background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #d97706;border-radius:6px;font-size:13px;line-height:1.5;color:#78350f;">ℹ️ <strong>Not:</strong> "Yeni Sürüm Yayınlanmadı" olarak işaretlenen paket(ler) için geliştiricisi henüz yeni bir sürüm çıkarmamıştır (bildirimi hata olarak görmüyor veya bilerek güncellemiyor olabilir). Çalışan sistemi etkilememek için başka bir pakete geçiş yapılmayacak; yalnızca yeni sürümü bulunan diğer paketler güncellenecektir.</div>`
+    : "";
+
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;color:#111827;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">
     <div style="background:#111827;color:#ffffff;padding:20px 24px;">
       <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#f87171;font-weight:700;">VulnGuardian — Ön Uyarı Raporu (Aşama 1/2)</div>
@@ -1704,6 +1723,7 @@ function buildPreAlertHtml(
     <div style="padding:20px 24px;">
       <p style="font-size:13px;margin:0 0 14px;"><strong>CRITICAL:</strong> ${sevCounts.CRITICAL} &nbsp;|&nbsp; <strong>HIGH:</strong> ${sevCounts.HIGH} &nbsp;|&nbsp; <strong>MEDIUM:</strong> ${sevCounts.MEDIUM} &nbsp;|&nbsp; <strong>LOW:</strong> ${sevCounts.LOW}</p>
       <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm 4 repo gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden tarandı. Patch/Minor/Major ayrımı yapılmaksızın tüm çözülebilir zafiyetler için tam build, test ve canlı deploy döngüsü başlatıldı; 0 zafiyet ve canlı sağlık doğrulaması tamamlandığında sonuç maili gönderilecektir.</p>
+      ${noNewVersionCallout}
       <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
         <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket / Yol</th><th style="padding:10px;">Mevcut</th><th style="padding:10px;">Hedef Safe</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA & Özet</th></tr></thead>
         <tbody>${rowsHtml}</tbody>
@@ -1717,9 +1737,11 @@ function buildUnpatchableAlertHtml(findings, scannedAtIso, totalProjects) {
   const rowsHtml = findings
     .map((f) => {
       const cveText = f.cveIds.slice(0, 3).map(escapeHtml).join(", ");
+      const latestVer = f.latestPublishedVersion || f.installedVersion;
       return `<tr>
         <td style="padding:10px;border-bottom:1px solid #e5e7eb;font-weight:600;">${escapeHtml(f.projectName)}</td>
         <td style="padding:10px;border-bottom:1px solid #e5e7eb;"><code>${escapeHtml(f.packageName)}@${escapeHtml(f.installedVersion)}</code></td>
+        <td style="padding:10px;border-bottom:1px solid #e5e7eb;font-size:12px;color:#92400e;">Yeni sürüm yok<br/><span style="color:#4b5563;">(Son sürüm: <code>${escapeHtml(latestVer)}</code>)</span></td>
         <td style="padding:10px;border-bottom:1px solid #e5e7eb;"><span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;">${escapeHtml(f.severity)}</span></td>
         <td style="padding:10px;border-bottom:1px solid #e5e7eb;font-size:12px;">${f.referenceUrl ? `<a href="${escapeHtml(f.referenceUrl)}" style="color:#2563eb;text-decoration:none;">${cveText}</a>` : cveText}<div style="color:#4b5563;margin-top:2px;">${escapeHtml(f.summary.slice(0, 160))}</div></td>
       </tr>`;
@@ -1727,15 +1749,15 @@ function buildUnpatchableAlertHtml(findings, scannedAtIso, totalProjects) {
     .join("");
 
   return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;color:#111827;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">
-    <div style="background:#7f1d1d;color:#ffffff;padding:20px 24px;">
-      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#fecaca;font-weight:700;">VulnGuardian — Manuel Müdahale Gerekiyor</div>
-      <h1 style="margin:6px 0 0;font-size:20px;">Upstream Yaması Yayınlanmamış ${findings.length} Paket Tespit Edildi</h1>
-      <p style="margin:6px 0 0;font-size:13px;color:#fee2e2;">Tarama Zamanı: ${escapeHtml(formatIstanbulDateTime(scannedAtIso))} (TSİ) · ${totalProjects} proje tarandı</p>
+    <div style="background:#92400e;color:#ffffff;padding:20px 24px;">
+      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#fde68a;font-weight:700;">VulnGuardian — Yeni Sürümü Yayınlanmayan Paket Bildirimi</div>
+      <h1 style="margin:6px 0 0;font-size:20px;">${findings.length} Paketin Yeni Sürümü Yayınlanmadığı İçin Güncelleme Yapılmadı</h1>
+      <p style="margin:6px 0 0;font-size:13px;color:#fef3c7;">Tarama Zamanı: ${escapeHtml(formatIstanbulDateTime(scannedAtIso))} (TSİ) · ${totalProjects} proje tarandı</p>
     </div>
     <div style="padding:20px 24px;">
-      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Aşağıdaki bulgular için paket deposunda güvenli (patched) sürüm henüz yayınlanmadığından <strong>otomatik yama başlatılmadı</strong>. Bu uyarı aynı CVE/GHSA kümesi için yalnızca bir kez gönderilir; kod veya kütüphane değişikliği sonrasında sonraki tarama 0 zafiyet doğrulama maili gönderecektir.</p>
+      <p style="font-size:14px;line-height:1.6;color:#374151;margin-bottom:16px;">Aşağıdaki paket(ler) için resmi paket deposunda zafiyeti kapatan yeni bir sürüm henüz yayınlanmamıştır. Paket geliştiricisi bildirilen durumu gerçek bir hata olarak görmediği için bilerek güncelleme çıkarmıyor olabilir veya yeni sürüm henüz yayınlanmamış olabilir. Farklı bir çalışma sistemini ve mevcut uyumluluğu etkilememek adına <strong>başka bir pakete/kütüphaneye otomatik geçiş yapılmamıştır</strong>; paket mevcut sürümünde korunmuştur. Geliştirici yeni bir güvenli sürüm yayınladığında sistem otomatik güncelleyecektir.</p>
       <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
-        <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA & Özet</th></tr></thead>
+        <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket &amp; Mevcut Sürüm</th><th style="padding:10px;">Depodaki Durum</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA &amp; Özet</th></tr></thead>
         <tbody>${rowsHtml}</tbody>
       </table>
       <div style="margin-top:20px;text-align:right;"><a href="${DASHBOARD_URL}" style="display:inline-block;padding:10px 16px;background:#111827;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Komut Merkezini Aç →</a></div>
@@ -1778,15 +1800,31 @@ function buildPostDeployHtml(
               )
               .join("")}</ul></div>`
           : "";
-      const remaining =
-        p.remainingVulnsList && p.remainingVulnsList.length > 0
-          ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #d97706;font-size:12px;"><strong>Deploy Sonrası Kalan Zafiyetler (${p.remainingVulnsList.length}):</strong><ul>${p.remainingVulnsList
+      const noNewVersionList = (p.remainingVulnsList || []).filter(
+        (rv) => !rv.fixedVersion
+      );
+      const otherRemainingList = (p.remainingVulnsList || []).filter((rv) =>
+        Boolean(rv.fixedVersion)
+      );
+      const noNewVersionHtml =
+        noNewVersionList.length > 0
+          ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #d97706;font-size:12px;"><strong>Paketin Yeni Sürümü Yayınlanmadığı İçin Güncellenemeyenler (${noNewVersionList.length}):</strong><p style="margin:4px 0 6px;color:#78350f;">Bu paket(ler) için geliştiricisi tarafından henüz yeni bir sürüm yayınlanmamıştır (geliştirici hatanın olmadığını düşünüp bilerek güncellemiyor olabilir). Farklı bir çalışma sistemini etkilememek adına başka bir pakete geçiş yapılmamıştır.</p><ul style="margin:4px 0 0 16px;padding:0;">${noNewVersionList
               .map(
                 (rv) =>
-                  `<li><code>${escapeHtml(rv.packageName)}@${escapeHtml(rv.installedVersion)}</code> [${escapeHtml(rv.severity)}] (${escapeHtml(rv.id)}) → Hedef: <code>${escapeHtml(rv.fixedVersion || "MANUAL_ONLY")}</code></li>`
+                  `<li><code>${escapeHtml(rv.packageName)}@${escapeHtml(rv.installedVersion)}</code> [${escapeHtml(rv.severity)}] (${escapeHtml(rv.id)}) — <span>Yeni sürüm yayınlanmadı</span></li>`
               )
               .join("")}</ul></div>`
           : "";
+      const otherRemainingHtml =
+        otherRemainingList.length > 0
+          ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #d97706;font-size:12px;"><strong>Yeni Sürümü Bulunup Uyumluluk/Test Nedeniyle Bekletilenler (${otherRemainingList.length}):</strong><ul style="margin:4px 0 0 16px;padding:0;">${otherRemainingList
+              .map(
+                (rv) =>
+                  `<li><code>${escapeHtml(rv.packageName)}@${escapeHtml(rv.installedVersion)}</code> [${escapeHtml(rv.severity)}] (${escapeHtml(rv.id)}) → Hedef sürüm: <code>${escapeHtml(rv.fixedVersion)}</code></li>`
+              )
+              .join("")}</ul></div>`
+          : "";
+      const remaining = `${noNewVersionHtml}${otherRemainingHtml}`;
       const deployBadge =
         p.deployStatus === "SUCCESS"
           ? `<span style="color:#065f46;font-weight:700;">✅ Production Deploy & Sağlık Kontrolü Başarılı${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}</span>`
@@ -2351,18 +2389,31 @@ async function main() {
       }
 
       const vulnPkgs = scanRes.allPackages.filter((p) => p.status === "VULNERABLE");
+      const pkgJsonObj =
+        proj.ecosystem === "npm" ? JSON.parse(scanRes.manifestRaw) : null;
       for (const pkg of vulnPkgs) {
         const pkgVulns = scanRes.vulnerabilities.filter(
           (v) => v.packageName === pkg.name && v.installedVersion === pkg.cleanVersion
         );
         const top = pkgVulns[0];
         if (!top) continue;
+        let hasParentUpgradeCandidate = false;
+        if (!pkg.recommendedSafeVersion && proj.ecosystem === "npm" && pkgJsonObj) {
+          const parents = findDirectParentsInBunLock(
+            targetDir,
+            pkg.name,
+            pkgJsonObj
+          );
+          hasParentUpgradeCandidate = parents.size > 0;
+        }
         emailFindings.push({
           projectName: proj.name,
           packageName: pkg.name,
           dependencyPath: pkg.dependencyPath,
           isDirect: pkg.section !== "overrides" && pkg.section !== "lockfile",
           installedVersion: pkg.cleanVersion,
+          latestPublishedVersion: pkg.latestPublishedVersion || pkg.cleanVersion,
+          hasParentUpgradeCandidate,
           recommendedSafeVersion: pkg.recommendedSafeVersion,
           severity: top.severity,
           cveIds: Array.from(new Set(pkgVulns.map((x) => x.cveId || x.id))),
@@ -2592,10 +2643,12 @@ async function main() {
         triggerLabel:
           "Her Akşam 20:30 Otonom Tam Ağaç Tarama (GitHub Actions)",
         outcome: "ISSUES_REMAINING",
-        verdictTitle: `${totalInitialVulns} Zafiyet Kaldı (Upstream Yaması Yok — Manuel Değişiklik Gerekli)`,
-        dailyNote: `4 repoda tam ağaç taraması (${totalInitialVulns} bulgu). Paket depolarında güvenli sürüm yayınlanmadığından otomatik yama başlatılmadı.`,
-        notes: preScanProjects.map(
-          (p) => `${p.name}: ${p.vulnerabilities.length} zafiyet (Otomatik yama yok)`
+        verdictTitle: `${totalInitialVulns} Zafiyet Güncellenemedi (Paketin Yeni Sürümü Yayınlanmadı)`,
+        dailyNote: `4 repoda tam ağaç taraması (${totalInitialVulns} bulgu). İlgili paket(ler) için geliştirici tarafından yeni bir sürüm yayınlanmadığından ve çalışan sistemi etkilememek için başka pakete geçilmediğinden güncelleme yapılmadı.`,
+        notes: preScanProjects.map((p) =>
+          p.vulnerabilities.length > 0
+            ? `${p.name}: ${p.vulnerabilities.length} zafiyet (Paketin yeni sürümü yayınlanmadı — güncellenmedi)`
+            : `${p.name}: 0 zafiyet`
         ),
         scannedProjectsCount: state.projects.length,
         totalPackagesScanned: state.projects.reduce(
@@ -2662,12 +2715,19 @@ async function main() {
       }
 
       if (!isSameAsPrev) {
-        const subject = `[VulnGuardian] ⛔ Upstream Yaması Yayınlanmamış Zafiyet — Kod/Kütüphane Değişikliği Gerekli`;
+        const impactedNames = Array.from(
+          new Set(emailFindings.map((f) => f.projectName))
+        );
+        const subject = `[VulnGuardian] ℹ️ ${totalInitialVulns} Zafiyet İçin Paketin Yeni Sürümü Yayınlanmadı — Güncelleme Yapılmadı (${impactedNames.join(", ")})`;
         const text = [
-          `VulnGuardian Manuel Müdahale Uyarısı (${formatIstanbulDateTime(nowIso)} TSİ)`,
-          `Toplam ${totalInitialVulns} zafiyet için upstream güvenli sürüm yayınlanmadığından otomatik yama başlatılmadı:`,
+          `VulnGuardian Yeni Sürümü Yayınlanmayan Paket Bildirimi (${formatIstanbulDateTime(nowIso)} TSİ)`,
+          `Aşağıdaki paket(ler) için resmi paket deposunda zafiyeti kapatan yeni bir sürüm henüz yayınlanmamıştır.`,
+          `Paket geliştiricisi bildirilen durumu gerçek bir hata olarak görmediği için bilerek güncelleme çıkarmıyor olabilir veya yeni sürüm henüz yayınlanmamış olabilir.`,
+          `Farklı bir çalışma sistemini ve mevcut uyumluluğu etkilememek adına başka bir pakete/kütüphaneye otomatik geçiş yapılmamıştır.`,
+          "",
           ...emailFindings.map(
-            (f) => `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} (${f.cveIds.join(", ")})`
+            (f) =>
+              `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} | Depodaki son sürüm: ${f.latestPublishedVersion || f.installedVersion} (yeni sürüm yok) (${f.cveIds.join(", ")})`
           ),
         ].join("\n");
         await sendGmail(
@@ -2677,7 +2737,7 @@ async function main() {
         );
       } else {
         log(
-          "Aynı yamalanamayan CVE/GHSA kümesi daha önce bildirildi; tekrarlayan uyarı maili atlandı."
+          "Aynı yeni sürümü yayınlanmamış paket/CVE kümesi daha önce bildirildi; tekrarlayan uyarı maili atlandı."
         );
       }
       return;
@@ -2685,13 +2745,21 @@ async function main() {
 
     // === STAGE 2: Email #1 (Pre-Remediation Alert) ===
     const impactedNames = Array.from(new Set(emailFindings.map((f) => f.projectName)));
+    const hasNoNewVersionInPre = emailFindings.some(
+      (f) => !f.recommendedSafeVersion && !f.hasParentUpgradeCandidate
+    );
     const preSubject = `[VulnGuardian] ⚠️ ${totalInitialVulns} Zafiyet Tespit Edildi (${impactedNames.join(", ")}) — Otomatik Yama Başlatıldı`;
     const preText = [
       `VulnGuardian Ön Uyarı Raporu (${formatIstanbulDateTime(new Date().toISOString())} TSİ)`,
       `Toplam ${totalInitialVulns} zafiyet (${vulnerableProjectsCount}/${preScanProjects.length} proje)`,
+      ...(hasNoNewVersionInPre
+        ? [
+            "Not: Bazı paketler için geliştiricisi henüz yeni bir sürüm yayınlamamıştır (bilerek güncellemiyor olabilir). Sistem davranışını etkilememek için başka bir pakete geçiş yapılmayacaktır.",
+          ]
+        : []),
       ...emailFindings.map(
         (f) =>
-          `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} -> ${f.recommendedSafeVersion || "Üst Paket / Manuel"}`
+          `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} -> ${f.recommendedSafeVersion || (f.hasParentUpgradeCandidate ? "Üst Paket Yükseltilecek" : "Yeni Sürüm Yayınlanmadı — Güncellenemiyor")}`
       ),
     ].join("\n");
     await sendGmail(
@@ -3000,16 +3068,34 @@ async function main() {
     const allClean =
       totalAfterVulns === 0 &&
       postDeployResults.every((p) => p.deployStatus !== "FAILED");
+    const allRemainingLackUpstreamVersion =
+      totalAfterVulns > 0 &&
+      postDeployResults.every((p) =>
+        (p.remainingVulnsList || []).every((rv) => !rv.fixedVersion)
+      );
     const postSubject = allClean
       ? `[VulnGuardian] ✅ Tüm Sistemler Güncellendi, Deploy Edildi ve Güvenli (0 Zafiyet)`
-      : `[VulnGuardian] ⚠️ Yama & Deploy Tamamlandı — ${totalAfterVulns} Zafiyet Kaldı`;
+      : allRemainingLackUpstreamVersion &&
+          postDeployResults.every((p) => p.deployStatus !== "FAILED")
+        ? `[VulnGuardian] ℹ️ Yama & Deploy Tamamlandı — Kalan ${totalAfterVulns} Zafiyet İçin Paketin Yeni Sürümü Yayınlanmadı`
+        : `[VulnGuardian] ⚠️ Yama & Deploy Tamamlandı — ${totalAfterVulns} Zafiyet Kaldı`;
     const postText = [
       `VulnGuardian Deploy Sonrası Doğrulama (${formatIstanbulDateTime(completedIso)} TSİ)`,
       `Önce: ${totalInitialVulns} | Yükseltilen: ${totalUpgradedPackages} | Kalan: ${totalAfterVulns}`,
-      ...postDeployResults.map(
-        (p) =>
-          `[${p.projectName}] ${p.beforeVulns} -> ${p.afterVulns} | Deploy: ${p.deployStatus}${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}${p.commitSha ? ` (${p.commitSha})` : ""}`
-      ),
+      ...postDeployResults.flatMap((p) => {
+        const lines = [
+          `[${p.projectName}] ${p.beforeVulns} -> ${p.afterVulns} | Deploy: ${p.deployStatus}${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}${p.commitSha ? ` (${p.commitSha})` : ""}`,
+        ];
+        const noNew = (p.remainingVulnsList || []).filter(
+          (rv) => !rv.fixedVersion
+        );
+        if (noNew.length > 0) {
+          lines.push(
+            `  - Paketin yeni sürümü yayınlanmadığı için güncellenemeyenler (başka pakete geçiş yapılmadı): ${noNew.map((rv) => `${rv.packageName}@${rv.installedVersion} (${rv.id})`).join(", ")}`
+          );
+        }
+        return lines;
+      }),
     ].join("\n");
 
     await sendGmail(

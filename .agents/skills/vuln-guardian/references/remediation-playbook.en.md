@@ -46,3 +46,11 @@ Regardless of how many vulnerable packages are found in a project (**never open 
 5. **Stage 5 — Single-Shot `main` (Prod) Merge & Deploy (`AUTO_MERGE_DEPLOY`):**
    - **All Passed:** Merges `security/batch-canary` directly into `main` via `POST /repos/{owner}/{repo}/merges`, deletes the temporary canary branch, and triggers production deployment (`AUTO_MERGED_DEPLOYED`).
    - **Breaking Change / Failure Detected:** Blocks the merge into `main` (`BLOCKED_BREAKING`), keeping the live production site 100% safe.
+
+---
+
+## 3. No-Upstream-Version & No-Package-Swap Policy
+
+- When a vulnerable package has no newer patched version published in its registry (`npm`, `Maven Central`, `pub.dev`, etc.), the maintainer may intentionally not be updating it (e.g., considering the advisory a false positive or non-applicable).
+- **Never** automatically migrate or swap the dependency for a different package/library, as doing so can subtly change runtime behavior. A library switch is only considered if explicitly requested and approved by the user.
+- Email alerts and reports must explicitly state that **no new version of the package has been released by its developer**, rather than suggesting a code or library replacement.

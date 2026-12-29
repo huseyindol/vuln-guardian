@@ -161,7 +161,7 @@ export async function sendPreRemediationAlertEmail(
           : "Alt Bağımlılık (bun.lock)";
       const targetText = f.recommendedSafeVersion
         ? `<code>${escapeHtml(f.recommendedSafeVersion)}</code>`
-        : `<span style="color:#b45309;">Manuel İnceleme (Upstream yama yok)</span>`;
+        : `<span style="color:#92400e;font-weight:600;">Yeni Sürüm Yayınlanmadı (Güncellenemiyor)</span>`;
       const cves = f.cveIds.slice(0, 3).map(escapeHtml).join(", ");
 
       return `
@@ -202,6 +202,11 @@ export async function sendPreRemediationAlertEmail(
         <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">
           Günlük lockfile (<code>bun.lock</code>) ve manifest taramasında aşağıdaki zafiyetler tespit edildi. Otomatik güvenli sürüm yükseltme, test doğrulama, repo güncelleme ve deploy süreci şimdi başlatıldı; işlem tamamlandıktan sonra doğrulama raporu ayrıca mail olarak gönderilecektir.
         </p>
+        ${
+          payload.findings.some((f) => !f.recommendedSafeVersion)
+            ? `<div style="margin:0 0 16px;padding:12px 14px;background:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #d97706;border-radius:6px;font-size:13px;line-height:1.5;color:#78350f;">ℹ️ <strong>Not:</strong> "Yeni Sürüm Yayınlanmadı" olarak işaretlenen paket(ler) için geliştiricisi henüz yeni bir sürüm çıkarmamıştır (bildirimi hata olarak görmüyor veya bilerek güncellemiyor olabilir). Çalışan sistemi etkilememek için başka bir pakete geçiş yapılmayacak; yalnızca yeni sürümü bulunan diğer paketler güncellenecektir.</div>`
+            : ""
+        }
         <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
           <thead>
             <tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;">
@@ -231,7 +236,7 @@ export async function sendPreRemediationAlertEmail(
     "",
     ...payload.findings.map(
       (f) =>
-        `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} -> ${f.recommendedSafeVersion || "Manuel İnceleme"} (${f.cveIds.slice(0, 3).join(", ")})`
+        `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} -> ${f.recommendedSafeVersion || "Yeni Sürüm Yayınlanmadı — Güncellenemiyor"} (${f.cveIds.slice(0, 3).join(", ")})`
     ),
     "",
     `Dashboard: ${dashboardUrl}`,
@@ -248,10 +253,20 @@ export async function sendPostDeployVerificationEmail(
   const allClean =
     payload.totalAfterVulns === 0 &&
     payload.projects.every((p) => p.deployStatus !== "FAILED");
+  const allRemainingNoNewVersion =
+    payload.totalAfterVulns > 0 &&
+    payload.projects.every((p) => p.deployStatus !== "FAILED") &&
+    payload.projects.every(
+      (p) =>
+        p.blockedPackages.length === 0 &&
+        (p.afterVulns === 0 || p.manualOnlyPackages.length > 0)
+    );
 
   const subject = allClean
     ? `[VulnGuardian] ✅ Repolar Güncellendi, Deploy Edildi ve Güvenli (0 Zafiyet)`
-    : `[VulnGuardian] ⚠️ Yama & Deploy Tamamlandı — ${payload.totalAfterVulns} Zafiyet Kaldı`;
+    : allRemainingNoNewVersion
+      ? `[VulnGuardian] ℹ️ Yama & Deploy Tamamlandı — Kalan ${payload.totalAfterVulns} Zafiyet İçin Paketin Yeni Sürümü Yayınlanmadı`
+      : `[VulnGuardian] ⚠️ Yama & Deploy Tamamlandı — ${payload.totalAfterVulns} Zafiyet Kaldı`;
 
   const headerBg = allClean ? "#065f46" : "#92400e";
   const headerAccent = allClean ? "#a7f3d0" : "#fde68a";
@@ -289,7 +304,8 @@ export async function sendPostDeployVerificationEmail(
       const manualList =
         p.manualOnlyPackages.length > 0
           ? `<div style="margin-top:8px;padding:8px 10px;background:#fffbeb;border-left:3px solid #d97706;font-size:12px;">
-              <strong>Henüz Upstream Güvenli Sürümü Yayınlanmayan Paketler (Manuel İnceleme):</strong>
+              <strong>Paketin Yeni Sürümü Yayınlanmadığı İçin Güncellenemeyenler (${p.manualOnlyPackages.length}):</strong>
+              <p style="margin:4px 0 6px;color:#78350f;">Bu paket(ler) için geliştiricisi tarafından henüz yeni bir sürüm yayınlanmamıştır (geliştirici hatanın olmadığını düşünüp bilerek güncellemiyor olabilir). Farklı bir çalışma sistemini etkilememek adına başka bir pakete otomatik geçiş yapılmamıştır.</p>
               <ul style="margin:4px 0 0 16px;padding:0;">
                 ${p.manualOnlyPackages
                   .map(

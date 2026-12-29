@@ -99,6 +99,11 @@ node .agents/skills/vuln-guardian/scripts/scan-cli.mjs remediate \
   3. **OSV Sıfır Zafiyet & Smoke Kontrolü (`SMOKE_HEALTH_CHECK`):** Güncellenen versiyonlarda OSV.dev üzerinde 0 aktif zafiyet kaldığı ve uygulamanın çalışabilir durumda olduğu doğrulanır.
   4. **Tek Seferde Toplu Gönderim (`AUTO_MERGE_DEPLOY`):** Kontrollerden geçen **tüm paketler (Major versiyon güncellemeleri dahil) tek seferde (Single Batch Commit)** `main` dalına gönderilir (`fix(security): batch upgrade verified packages`) ve canlı deploy tek seferde tetiklenir. Eğer bir paket derleme/çalışma hatası üretirse yalnızca o paket engellenir (`BLOCKED_BREAKING`), canlı site asla bozulmaz.
 
+**Yeni Sürümü Yayınlanmayan Paketler & Başka Pakete Geçmeme Kuralı:**
+- Bir paketin resmi kayıt defterinde (`npm`, `Maven Central`, `pub.dev` vb.) zafiyeti kapatan **yeni bir sürümü yayınlanmamışsa**, paket geliştiricisi bildirilen durumu hata olarak görmediği için bilerek güncelleme çıkarmıyor olabilir.
+- Böyle durumlarda mevcut çalışma sistemini ve uyumluluğu riske atmamak için **asla otomatik olarak farklı bir pakete/kütüphaneye geçiş yapılmaz** (yalnızca kullanıcı açıkça ister ve onaylarsa değerlendirilir).
+- Mail uyarılarında ve raporlarda kütüphane değişikliği önermek yerine, **paketin yeni sürümü yayınlanmadığı için güncellenemediği** (depodaki son sürüm bilgisiyle birlikte) açıkça belirtilir.
+
 ### 5. Periyodik Arka Plan Tarayıcısı (Scheduled Daemon & Cron)
 
 Belirlenen tarama aralıklarına (`15dk`, `1 saat`, `6 saat`, `12 saat`, `24 saat`) göre projeleri otomatik taramak ve `autoRemediate: true` olan projeleri otonom yamayıp deploy etmek için:
