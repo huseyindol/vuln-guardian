@@ -2707,6 +2707,304 @@
       ],
       "vulnerabilities": [],
       "manifestRaw": "name: elly_mobile_app\ndescription: \"A new Flutter project.\"\n# The following line prevents the package from being accidentally published to\n# pub.dev using `flutter pub publish`. This is preferred for private packages.\npublish_to: 'none' # Remove this line if you wish to publish to pub.dev\n\n# The following defines the version and build number for your application.\n# A version number is three numbers separated by dots, like 1.2.43\n# followed by an optional build number separated by a +.\n# Both the version and the builder number may be overridden in flutter\n# build by specifying --build-name and --build-number, respectively.\n# In Android, build-name is used as versionName while build-number used as versionCode.\n# Read more about Android versioning at https://developer.android.com/studio/publish/versioning\n# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.\n# Read more about iOS versioning at\n# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html\n# In Windows, build-name is used as the major, minor, and patch parts\n# of the product and file versions while build-number is used as the build suffix.\nversion: 1.0.0+13\n\nenvironment:\n  sdk: ^3.13.3\n\n# Dependencies specify other packages that your package needs in order to work.\n# To automatically upgrade your package dependencies to the latest versions\n# consider running `flutter pub upgrade --major-versions`. Alternatively,\n# dependencies can be manually updated by changing the version numbers below to\n# the latest version available on pub.dev. To see which dependencies have newer\n# versions available, run `flutter pub outdated`.\ndependencies:\n  flutter:\n    sdk: flutter\n  flutter_localizations:\n    sdk: flutter\n\n  # The following adds the Cupertino Icons font to your application.\n  # Use with the CupertinoIcons class for iOS style icons.\n  cupertino_icons: ^1.0.8\n  http: ^1.6.0\n  flutter_secure_storage: ^11.2.0\n  provider: ^6.1.5+1\n  shared_preferences: ^2.5.6\n  file_picker: ^13.1.0\n  mime: ^2.1.0\n  http_parser: ^4.1.2\n  flutter_quill: 11.6.0\n  html: 0.15.7\n  webview_flutter: ^4.14.1\n  url_launcher: ^6.3.2\n  stomp_dart_client: ^3.0.1\n  flutter_webrtc: 1.6.2+hotfix.4\n\ndev_dependencies:\n  flutter_test:\n    sdk: flutter\n  integration_test:\n    sdk: flutter\n\n  # The \"flutter_lints\" package below contains a set of recommended lints to\n  # encourage good coding practices. The lint set provided by the package is\n  # activated in the `analysis_options.yaml` file located at the root of your\n  # package. See that file for information about deactivating specific lint\n  # rules and activating additional ones.\n  flutter_lints: ^6.0.0\n  fake_async: ^1.3.3\n\n# For information on the generic Dart part of this file, see the\n# following page: https://dart.dev/tools/pub/pubspec\n\n# The following section is specific to Flutter packages.\nflutter:\n\n  # The following line ensures that the Material Icons font is\n  # included with your application, so that you can use the icons in\n  # the material Icons class.\n  uses-material-design: true\n\n  # To add assets to your application, add an assets section, like this:\n  # assets:\n  #   - images/a_dot_burr.jpeg\n  #   - images/a_dot_ham.jpeg\n\n  # An image asset can refer to one or more resolution-specific \"variants\", see\n  # https://flutter.dev/to/resolution-aware-images\n\n  # For details regarding adding assets from package dependencies, see\n  # https://flutter.dev/to/asset-from-package\n\n  # To add custom fonts to your application, add a fonts section here,\n  # in this \"flutter\" section. Each entry in this list should have a\n  # \"family\" key with the font family name, and a \"fonts\" key with a\n  # list giving the asset and other descriptors for the font. For\n  # example:\n  # fonts:\n  #   - family: Schyler\n  #     fonts:\n  #       - asset: fonts/Schyler-Regular.ttf\n  #       - asset: fonts/Schyler-Italic.ttf\n  #         style: italic\n  #   - family: Trajan Pro\n  #     fonts:\n  #       - asset: fonts/TrajanPro.ttf\n  #       - asset: fonts/TrajanPro_Bold.ttf\n  #         weight: 700\n  #\n  # For details regarding fonts from package dependencies,\n  # see https://flutter.dev/to/font-from-package\n"
+    },
+    {
+      "id": "tarifekiyasla",
+      "name": "tarifekiyasla",
+      "description": "Tarife Kıyasla — tarifekiyasla.com (Next.js 16, Bun)",
+      "path": "/Users/huseyindol/Documents/huseyin_projects/tarifekiyas",
+      "repoUrl": "https://github.com/huseyindol/tarifekiyas",
+      "ecosystem": "npm",
+      "manifestFile": "package.json",
+      "packageManager": "bun",
+      "scanIntervalMinutes": 1440,
+      "dailyScanTime": "20:30",
+      "autoRemediate": true,
+      "autoDeploy": true,
+      "verifyCommand": "bun run type-check",
+      "deployCommand": "vercel --prod --yes",
+      "deployTarget": "Vercel",
+      "manifestRaw": "{\n  \"name\": \"tarifekiyas\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev --port 3100\",\n    \"build\": \"next build\",\n    \"start\": \"next start --port 3100\",\n    \"type-check\": \"tsc --noEmit\",\n    \"sync:rates\": \"bun run scripts/sync-tcmb.ts\",\n    \"sync:daily\": \"bun run scripts/daily-price-sync.ts\",\n    \"fetch:logos\": \"bun scripts/fetch-brand-logos.ts\"\n  },\n  \"dependencies\": {\n    \"@next/third-parties\": \"^16.5.3\",\n    \"@vercel/analytics\": \"^2.0.1\",\n    \"@vercel/speed-insights\": \"^2.1.1\",\n    \"lucide-react\": \"^0.511.0\",\n    \"next\": \"^16.0.0\",\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@tailwindcss/postcss\": \"^4.1.0\",\n    \"@types/node\": \"^22.0.0\",\n    \"@types/react\": \"^19.0.0\",\n    \"@types/react-dom\": \"^19.0.0\",\n    \"tailwindcss\": \"^4.1.0\",\n    \"typescript\": \"^5.8.0\"\n  }\n}\n",
+      "lastScanAt": "2026-12-29T19:10:00.803Z",
+      "nextScanAt": "2026-12-30T17:30:00.000Z",
+      "status": "HEALTHY",
+      "packages": [
+        {
+          "name": "@next/third-parties",
+          "rawSpec": "^16.5.3",
+          "cleanVersion": "16.5.3",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@vercel/analytics",
+          "rawSpec": "^2.0.1",
+          "cleanVersion": "2.0.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@vercel/speed-insights",
+          "rawSpec": "^2.1.1",
+          "cleanVersion": "2.1.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "lucide-react",
+          "rawSpec": "^0.511.0",
+          "cleanVersion": "0.511.0",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "next",
+          "rawSpec": "^16.0.0",
+          "cleanVersion": "16.5.3",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "react",
+          "rawSpec": "^19.0.0",
+          "cleanVersion": "19.3.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "react-dom",
+          "rawSpec": "^19.0.0",
+          "cleanVersion": "19.3.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@tailwindcss/postcss",
+          "rawSpec": "^4.1.0",
+          "cleanVersion": "4.3.5",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@types/node",
+          "rawSpec": "^22.0.0",
+          "cleanVersion": "22.20.8",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@types/react",
+          "rawSpec": "^19.0.0",
+          "cleanVersion": "19.3.4",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@types/react-dom",
+          "rawSpec": "^19.0.0",
+          "cleanVersion": "19.3.0",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "tailwindcss",
+          "rawSpec": "^4.1.0",
+          "cleanVersion": "4.3.5",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "typescript",
+          "rawSpec": "^5.8.0",
+          "cleanVersion": "5.9.3",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        }
+      ],
+      "vulnerabilities": []
+    },
+    {
+      "id": "arabapusula",
+      "name": "arabapusula",
+      "description": "Araba Pusula — arabapusula.com (Next.js 16, npm)",
+      "path": "/Users/huseyindol/Documents/huseyin_projects/sifir-arac",
+      "repoUrl": "https://github.com/huseyindol/araba-kaca",
+      "ecosystem": "npm",
+      "manifestFile": "package.json",
+      "packageManager": "npm",
+      "scanIntervalMinutes": 1440,
+      "dailyScanTime": "20:30",
+      "autoRemediate": true,
+      "autoDeploy": true,
+      "verifyCommand": "npx tsc --noEmit && npm run test:otv",
+      "deployCommand": "vercel --prod --yes",
+      "deployTarget": "Vercel",
+      "manifestRaw": "{\n  \"name\": \"araba-pusula\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"scripts\": {\n    \"dev\": \"next dev\",\n    \"build\": \"next build\",\n    \"start\": \"next start\",\n    \"import:csv\": \"node scripts/import-csv.mjs\",\n    \"fiyat\": \"NODE_EXTRA_CA_CERTS=scripts/opel-ara-sertifika.pem node scripts/resmi-fiyat.mjs\",\n    \"yazi\": \"node scripts/yeni-yazi.mjs\",\n    \"yazi:kontrol\": \"node scripts/yazi-kontrol.mjs\",\n    \"google:anahtar\": \"bash scripts/google-anahtar.sh\",\n    \"elly:tenant\": \"bash scripts/elly-tenant4.sh\",\n    \"elly:sifre\": \"bash scripts/elly-sifre.sh\",\n    \"posta:anahtar\": \"bash scripts/posta.sh\",\n    \"ses:anahtar\": \"bash scripts/ses-anahtar.sh\",\n    \"rapor:kur\": \"bash scripts/rapor.sh kur\",\n    \"rapor:anahtar\": \"bash scripts/rapor.sh anahtar\",\n    \"rapor:calistir\": \"bash scripts/rapor.sh calistir\",\n    \"logolar\": \"node scripts/marka-logo.mjs\",\n    \"sarj\": \"node elly/sarj.mjs data/sarj.json data/sarj.json\",\n    \"elly:kur\": \"bash scripts/elly-kur.sh\",\n    \"elly:calistir\": \"bash scripts/elly-kur.sh calistir\",\n    \"pc\": \"node scripts/pc-guncelle.mjs\",\n    \"test:otv\": \"node --experimental-strip-types --no-warnings scripts/test-otv.ts\"\n  },\n  \"dependencies\": {\n    \"@vercel/analytics\": \"^2.0.1\",\n    \"maplibre-gl\": \"^5.24.2\",\n    \"marked\": \"^18.4.2\",\n    \"next\": \"16.5.3\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"22.20.8\",\n    \"@types/react\": \"19.3.4\",\n    \"@types/react-dom\": \"19.3.0\",\n    \"sharp\": \"^0.35.6\",\n    \"simple-icons\": \"^16.41.0\",\n    \"typescript\": \"5.9.3\"\n  }\n}\n",
+      "lastScanAt": "2026-12-29T19:10:01.628Z",
+      "nextScanAt": "2026-12-30T17:30:00.000Z",
+      "status": "HEALTHY",
+      "packages": [
+        {
+          "name": "@vercel/analytics",
+          "rawSpec": "^2.0.1",
+          "cleanVersion": "2.0.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "maplibre-gl",
+          "rawSpec": "^5.24.2",
+          "cleanVersion": "5.24.2",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "marked",
+          "rawSpec": "^18.4.2",
+          "cleanVersion": "18.4.2",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "next",
+          "rawSpec": "16.5.3",
+          "cleanVersion": "16.5.3",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "react",
+          "rawSpec": "19.3.1",
+          "cleanVersion": "19.3.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "react-dom",
+          "rawSpec": "19.3.1",
+          "cleanVersion": "19.3.1",
+          "section": "dependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@types/node",
+          "rawSpec": "22.20.8",
+          "cleanVersion": "22.20.8",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@types/react",
+          "rawSpec": "19.3.4",
+          "cleanVersion": "19.3.4",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "@types/react-dom",
+          "rawSpec": "19.3.0",
+          "cleanVersion": "19.3.0",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "sharp",
+          "rawSpec": "^0.35.6",
+          "cleanVersion": "0.35.6",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "simple-icons",
+          "rawSpec": "^16.41.0",
+          "cleanVersion": "16.41.0",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        },
+        {
+          "name": "typescript",
+          "rawSpec": "5.9.3",
+          "cleanVersion": "5.9.3",
+          "section": "devDependencies",
+          "ecosystem": "npm",
+          "status": "SAFE",
+          "vulnerabilityCount": 0,
+          "recommendedSafeVersion": null
+        }
+      ],
+      "vulnerabilities": []
     }
   ],
   "newsFeed": [

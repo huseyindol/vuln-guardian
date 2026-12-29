@@ -56,6 +56,8 @@ const LIVE_HEALTH_ENDPOINTS = {
     url: "https://api.huseyindol.com/actuator/health",
     expectText: '"UP"',
   },
+  tarifekiyasla: { url: "https://tarifekiyasla.com", expectText: null },
+  arabapusula: { url: "https://arabapusula.com", expectText: null },
 };
 
 function log(msg) {
@@ -319,6 +321,42 @@ function parseManifestPackages(ecosystem, content) {
     }
   }
   return packages;
+}
+
+// bun.lock yoksa ve package-lock.json varsa proje npm ile yönetiliyordur.
+function usesNpmLock(repoDir) {
+  return (
+    !fs.existsSync(path.join(repoDir, "bun.lock")) &&
+    fs.existsSync(path.join(repoDir, "package-lock.json"))
+  );
+}
+
+function npmLockfileName(repoDir) {
+  return usesNpmLock(repoDir) ? "package-lock.json" : "bun.lock";
+}
+
+// Lock dosyasını bun.lock biçiminde döndürür; package-lock.json aynı biçime çevrilir.
+function readLockAsBunFormat(repoDir) {
+  const lockPath = path.join(repoDir, npmLockfileName(repoDir));
+  if (!fs.existsSync(lockPath)) return null;
+  const raw = fs.readFileSync(lockPath, "utf8");
+  if (!usesNpmLock(repoDir)) return raw;
+  const packages = {};
+  for (const [key, val] of Object.entries(JSON.parse(raw).packages || {})) {
+    if (!key.includes("node_modules/") || !val.version || val.link) continue;
+    const resKey = key.replace(/(^|\/)node_modules\//g, "$1");
+    const name = val.name || key.split("node_modules/").pop();
+    packages[resKey] = [
+      `${name}@${val.version}`,
+      "",
+      {
+        dependencies: val.dependencies,
+        optionalDependencies: val.optionalDependencies,
+        peerDependencies: val.peerDependencies,
+      },
+    ];
+  }
+  return JSON.stringify({ packages });
 }
 
 function parseBunLockPackages(content) {
@@ -928,10 +966,8 @@ async function scanClonedProject(project, repoDir) {
 
   if (project.ecosystem === "npm") {
     const manifestPkgs = parseManifestPackages("npm", manifestRaw);
-    const bunLockPath = path.join(repoDir, "bun.lock");
-    let lockPkgs = [];
-    if (fs.existsSync(bunLockPath)) {
-      lockPkgs = parseBunLockPackages(fs.readFileSync(bunLockPath, "utf8"));
+    const lockPkgs = parseBunLockPackages(readLockAsBunFormat(repoDir));
+    if (fs.existsSync(path.join(repoDir, "bun.lock"))) {
       const auditRes = runBunAudit(repoDir);
       bunAuditMap = auditRes.auditMap;
       auditChainsByPkg = auditRes.chainsByPkg;
@@ -1239,14 +1275,17 @@ function applyNpmActionsToPackageJson(manifestRaw, actions, resolvedLockPkgs) {
     }
   }
 
+  if (Object.keys(json.overrides).length === 0) delete json.overrides;
   return JSON.stringify(json, null, 2) + "\n";
 }
 
 function verifyNpmRepo(repoDir, verifyCommand, updatePkgs = []) {
+  const pm = usesNpmLock(repoDir) ? "npm" : "bun";
+  const frozenArgs = pm === "npm" ? ["ci"] : ["install", "--frozen-lockfile"];
   let installOk = false;
   let lastOut = "";
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const inst = runCmd("bun", ["install"], repoDir);
+    const inst = runCmd(pm, ["install"], repoDir);
     if (inst.status === 0) {
       installOk = true;
       break;
@@ -1254,24 +1293,24 @@ function verifyNpmRepo(repoDir, verifyCommand, updatePkgs = []) {
     lastOut = `${inst.stdout || ""}\n${inst.stderr || ""}`.slice(-1000);
   }
   if (!installOk) {
-    return { ok: false, reason: `bun install başarısız: ${lastOut}` };
+    return { ok: false, reason: `${pm} install başarısız: ${lastOut}` };
   }
 
   for (const upPkg of updatePkgs) {
-    const upRes = runCmd("bun", ["update", upPkg], repoDir);
+    const upRes = runCmd(pm, ["update", upPkg], repoDir);
     if (upRes.status !== 0) {
       return {
         ok: false,
-        reason: `bun update ${upPkg} başarısız: ${(upRes.stderr || upRes.stdout || "").slice(-600)}`,
+        reason: `${pm} update ${upPkg} başarısız: ${(upRes.stderr || upRes.stdout || "").slice(-600)}`,
       };
     }
   }
 
-  const frozen = runCmd("bun", ["install", "--frozen-lockfile"], repoDir);
+  const frozen = runCmd(pm, frozenArgs, repoDir);
   if (frozen.status !== 0) {
     return {
       ok: false,
-      reason: `bun install --frozen-lockfile başarısız: ${(frozen.stderr || frozen.stdout || "").slice(-600)}`,
+      reason: `${pm} ${frozenArgs.join(" ")} başarısız: ${(frozen.stderr || frozen.stdout || "").slice(-600)}`,
     };
   }
 
@@ -1295,14 +1334,14 @@ function verifyNpmRepo(repoDir, verifyCommand, updatePkgs = []) {
     fs.readFileSync(path.join(repoDir, "package.json"), "utf8")
   );
   if (pkgJson.scripts?.build) {
-    const buildRes = runShell("bun run build", repoDir, {
+    const buildRes = runShell(`${pm} run build`, repoDir, {
       NODE_ENV: "production",
     });
     if (buildRes.status !== 0) {
       const errTail = `${buildRes.stdout || ""}\n${buildRes.stderr || ""}`.slice(-1000);
       return {
         ok: false,
-        reason: `Production build (bun run build) başarısız: ${errTail}`,
+        reason: `Production build (${pm} run build) başarısız: ${errTail}`,
       };
     }
   }
@@ -1722,7 +1761,7 @@ function buildPreAlertHtml(
     </div>
     <div style="padding:20px 24px;">
       <p style="font-size:13px;margin:0 0 14px;"><strong>CRITICAL:</strong> ${sevCounts.CRITICAL} &nbsp;|&nbsp; <strong>HIGH:</strong> ${sevCounts.HIGH} &nbsp;|&nbsp; <strong>MEDIUM:</strong> ${sevCounts.MEDIUM} &nbsp;|&nbsp; <strong>LOW:</strong> ${sevCounts.LOW}</p>
-      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm 4 repo gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden tarandı. Patch/Minor/Major ayrımı yapılmaksızın tüm çözülebilir zafiyetler için tam build, test ve canlı deploy döngüsü başlatıldı; 0 zafiyet ve canlı sağlık doğrulaması tamamlandığında sonuç maili gönderilecektir.</p>
+      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm repolar gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>package-lock.json</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden tarandı. Patch/Minor/Major ayrımı yapılmaksızın tüm çözülebilir zafiyetler için tam build, test ve canlı deploy döngüsü başlatıldı; 0 zafiyet ve canlı sağlık doğrulaması tamamlandığında sonuç maili gönderilecektir.</p>
       ${noNewVersionCallout}
       <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
         <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket / Yol</th><th style="padding:10px;">Mevcut</th><th style="padding:10px;">Hedef Safe</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA & Özet</th></tr></thead>
@@ -1777,7 +1816,7 @@ function buildPostDeployHtml(
   const headerBg = allClean ? "#065f46" : "#92400e";
   const headerAccent = allClean ? "#a7f3d0" : "#fde68a";
   const headerTitle = allClean
-    ? "Tüm Güncellemeler Deploy Edildi — 4 Repoda 0 Zafiyet ve Tüm Sistemler Sağlıklı"
+    ? "Tüm Güncellemeler Deploy Edildi — Tüm Repolarda 0 Zafiyet ve Tüm Sistemler Sağlıklı"
     : `Yama & Deploy Tamamlandı — ${totalAfter} Zafiyet Kaldı`;
 
   const cards = projectResults
@@ -1849,7 +1888,7 @@ function buildPostDeployHtml(
       <p style="margin:6px 0 0;font-size:13px;color:#e5e7eb;">Tamamlanma Zamanı: ${escapeHtml(formatIstanbulDateTime(completedAtIso))} (TSİ)</p>
     </div>
     <div style="padding:20px 24px;">
-      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm repolar tekrar klonlanıp gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden yeniden tarandı ve canlı sistem sağlık kontrolleri tamamlandı. Önce: <strong>${totalBefore}</strong> zafiyet → Yükseltilen: <strong>${totalUpgraded}</strong> paket/grup → Kalan: <strong>${totalAfter}</strong> zafiyet.</p>
+      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm repolar tekrar klonlanıp gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>package-lock.json</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden yeniden tarandı ve canlı sistem sağlık kontrolleri tamamlandı. Önce: <strong>${totalBefore}</strong> zafiyet → Yükseltilen: <strong>${totalUpgraded}</strong> paket/grup → Kalan: <strong>${totalAfter}</strong> zafiyet.</p>
       ${cards}
       <div style="margin-top:18px;text-align:right;"><a href="${DASHBOARD_URL}/history" style="display:inline-block;padding:10px 16px;background:#111827;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Tarama Geçmişini Gör →</a></div>
     </div>
@@ -1858,12 +1897,12 @@ function buildPostDeployHtml(
 
 function findDirectParentsInBunLock(repoDir, leafPkgName, pkgJsonObj) {
   const directParents = new Set();
-  const bunLockPath = path.join(repoDir, "bun.lock");
-  if (!fs.existsSync(bunLockPath)) return directParents;
+  const lockRaw = readLockAsBunFormat(repoDir);
+  if (!lockRaw) return directParents;
 
   let parsed;
   try {
-    const raw = fs.readFileSync(bunLockPath, "utf8").replace(/,\s*([}\]])/g, "$1");
+    const raw = lockRaw.replace(/,\s*([}\]])/g, "$1");
     parsed = JSON.parse(raw);
   } catch {
     return directParents;
@@ -1920,6 +1959,8 @@ function findDirectParentsInBunLock(repoDir, leafPkgName, pkgJsonObj) {
 
 async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages) {
   const pkgJsonPath = path.join(targetDir, "package.json");
+  const pm = usesNpmLock(targetDir) ? "npm" : "bun";
+  const lockFile = npmLockfileName(targetDir);
   const blockedKeys = new Set();
   const upgradedMap = new Map();
   let currentScan = initialScan;
@@ -1937,7 +1978,7 @@ async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages
         fs.writeFileSync(pkgJsonPath, synced, "utf8");
         const vCheck = verifyNpmRepo(targetDir, proj.verifyCommand, []);
         if (!vCheck.ok) {
-          runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
+          runCmd("git", ["checkout", "--", "package.json", lockFile], targetDir);
         }
       }
       break;
@@ -2059,7 +2100,7 @@ async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages
       log(
         `[${proj.name}] ⚠️ İterasyon ${iter} toplu doğrulama hatası; tekil izolasyon başlıyor...`
       );
-      runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
+      runCmd("git", ["checkout", "--", "package.json", lockFile], targetDir);
       const accepted = [];
       for (const act of actions) {
         const candidateList = [...accepted, act];
@@ -2090,18 +2131,18 @@ async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages
             reason: singleCheck.reason,
           });
           log(`  ✗ ${act.pkgName} -> ${act.safeVersion} ENGELLENDİ`);
-          runCmd("git", ["checkout", "--", "package.json", "bun.lock"], targetDir);
+          runCmd("git", ["checkout", "--", "package.json", lockFile], targetDir);
           if (accepted.length > 0) {
             fs.writeFileSync(
               pkgJsonPath,
               applyNpmActionsToPackageJson(manifestBeforeIter, accepted, lockPkgs),
               "utf8"
             );
-            runCmd("bun", ["install"], targetDir);
+            runCmd(pm, ["install"], targetDir);
             for (const ua of accepted.filter(
               (x) => x.kind === "bun-update" || x.updateViaBun
             )) {
-              runCmd("bun", ["update", ua.pkgName], targetDir);
+              runCmd(pm, ["update", ua.pkgName], targetDir);
             }
           }
         }
@@ -2114,7 +2155,7 @@ async function remediateNpmProject(proj, targetDir, initialScan, blockedPackages
       `[${proj.name}] İterasyon ${iter} sonrası kalan zafiyet: ${currentScan.vulnerabilities.length}`
     );
     if (currentScan.vulnerabilities.length === 0) break;
-    const diff = runCmd("git", ["status", "--porcelain", "package.json", "bun.lock"], targetDir);
+    const diff = runCmd("git", ["status", "--porcelain", "package.json", lockFile], targetDir);
     if (!(diff.stdout || "").trim() && actions.every((a) => blockedKeys.has(a.key))) {
       break;
     }
@@ -2354,7 +2395,7 @@ async function main() {
     const sevCounts = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 };
     const clonedDirs = new Map();
 
-    // === STAGE 1: Clone & Real Dependency Tree Scan across ALL 4 repos ===
+    // === STAGE 1: Clone & Real Dependency Tree Scan across ALL repos ===
     for (const proj of state.projects) {
       const slug = extractGithubRepoSlug(proj.repoUrl);
       if (!slug) continue;
@@ -2365,9 +2406,12 @@ async function main() {
       log(`Klonlanıyor: ${slug} -> ${targetDir}`);
       const cloneRes = runCmd("git", ["clone", "--depth", "1", cloneUrl, targetDir], workDir);
       if (cloneRes.status !== 0) {
-        throw new Error(
-          `git clone başarısız (${slug}): ${cloneRes.stderr || cloneRes.stdout}`
+        // Diğer projelerin taraması sürsün; iş sonunda başarısız işaretlenir.
+        console.error(
+          `[nightly-guardian] git clone başarısız (${slug}): ${cloneRes.stderr || cloneRes.stdout}`
         );
+        process.exitCode = 1;
+        continue;
       }
       clonedDirs.set(proj.id, { targetDir, slug, cloneUrl });
 
@@ -2432,6 +2476,9 @@ async function main() {
     ).length;
 
     if (totalInitialVulns === 0) {
+      // Klonlanamayan proje varsa "hepsi düzeldi" denmez.
+      const recovered =
+        hadOpenVulnsBefore && preScanProjects.length === state.projects.length;
       const nowIso = new Date().toISOString();
       const recoveryResults = [];
       for (let i = 0; i < state.projects.length; i++) {
@@ -2489,12 +2536,12 @@ async function main() {
         triggerLabel:
           "Her Akşam 20:30 Otonom Tam Ağaç Tarama, Build & Deploy (GitHub Actions)",
         outcome: "CLEAN_NO_ISSUES",
-        verdictTitle: hadOpenVulnsBefore
+        verdictTitle: recovered
           ? "Tüm Sistemler Temiz — 0 Zafiyet Doğrulandı"
           : "Tüm Repolar Temiz (0 Zafiyet)",
-        dailyNote: hadOpenVulnsBefore
-          ? `Önceki taramada açık bulunan ${prevTotalVulns} zafiyet çözüldü; 4 repoda tam ağaç taraması ve canlı sağlık kontrolleri 0 zafiyet ile geçti.`
-          : "4 repoda tam ağaç taraması tamamlandı; 0 zafiyet.",
+        dailyNote: recovered
+          ? `Önceki taramada açık bulunan ${prevTotalVulns} zafiyet çözüldü; ${preScanProjects.length} repoda tam ağaç taraması ve canlı sağlık kontrolleri 0 zafiyet ile geçti.`
+          : `${preScanProjects.length} repoda tam ağaç taraması tamamlandı; 0 zafiyet.`,
         notes: recoveryResults.map(
           (p) =>
             `${p.projectName}: 0 zafiyet (Sağlık: ${p.deployStatus}${p.httpStatus ? ` HTTP ${p.httpStatus}` : ""})`
@@ -2556,7 +2603,7 @@ async function main() {
         }
       }
 
-      if (hadOpenVulnsBefore) {
+      if (recovered) {
         log(
           `Durum geçişi tespit edildi (VULNERABLE -> 0 zafiyet). Kurtarma maili gönderiliyor...`
         );
@@ -2581,7 +2628,7 @@ async function main() {
           recText
         );
       } else {
-        log("Tüm 4 projede 0 zafiyet (önceki durum da sağlıklı). Mail gönderilmiyor.");
+        log(`Taranan ${preScanProjects.length} projede 0 zafiyet (önceki durum da sağlıklı). Mail gönderilmiyor.`);
       }
       return;
     }
@@ -2644,7 +2691,7 @@ async function main() {
           "Her Akşam 20:30 Otonom Tam Ağaç Tarama (GitHub Actions)",
         outcome: "ISSUES_REMAINING",
         verdictTitle: `${totalInitialVulns} Zafiyet Güncellenemedi (Paketin Yeni Sürümü Yayınlanmadı)`,
-        dailyNote: `4 repoda tam ağaç taraması (${totalInitialVulns} bulgu). İlgili paket(ler) için geliştirici tarafından yeni bir sürüm yayınlanmadığından ve çalışan sistemi etkilememek için başka pakete geçilmediğinden güncelleme yapılmadı.`,
+        dailyNote: `${preScanProjects.length} repoda tam ağaç taraması (${totalInitialVulns} bulgu). İlgili paket(ler) için geliştirici tarafından yeni bir sürüm yayınlanmadığından ve çalışan sistemi etkilememek için başka pakete geçilmediğinden güncelleme yapılmadı.`,
         notes: preScanProjects.map((p) =>
           p.vulnerabilities.length > 0
             ? `${p.name}: ${p.vulnerabilities.length} zafiyet (Paketin yeni sürümü yayınlanmadı — güncellenmedi)`
@@ -2828,7 +2875,7 @@ async function main() {
           );
           const filesToStage =
             proj.ecosystem === "npm"
-              ? ["package.json", "bun.lock"]
+              ? ["package.json", npmLockfileName(targetDir)]
               : proj.ecosystem === "Maven"
                 ? ["pom.xml"]
                 : ["pubspec.yaml", "pubspec.lock"];
@@ -2976,7 +3023,7 @@ async function main() {
         totalAfterVulns > 0
           ? `${totalAfterVulns} Zafiyet Kaldı (${totalUpgradedPackages} Paket Güncellendi)`
           : `${totalInitialVulns} Zafiyet Bulundu · ${totalUpgradedPackages} Paket Güncellendi (0 Açık Sorun)`,
-      dailyNote: `4 repoda tam ağaç taraması (${totalInitialVulns} bulgu) -> ${totalUpgradedPackages} paket güncellendi ve build/deploy doğrulandı; kalan zafiyet: ${totalAfterVulns}.`,
+      dailyNote: `${preScanProjects.length} repoda tam ağaç taraması (${totalInitialVulns} bulgu) -> ${totalUpgradedPackages} paket güncellendi ve build/deploy doğrulandı; kalan zafiyet: ${totalAfterVulns}.`,
       notes: postDeployResults.map(
         (p) =>
           `${p.projectName}: ${p.beforeVulns} -> ${p.afterVulns} zafiyet (Yükseltilen: ${p.upgradedPackages.length}, Deploy: ${p.deployStatus})`
