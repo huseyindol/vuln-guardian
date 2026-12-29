@@ -40,22 +40,11 @@ export async function GET(request: Request) {
   );
   const adminSession = verifyRequestAdminAuth(request);
 
-  // Also allow triggering if the scheduled daily 20:30 scan is currently due/overdue
-  const nextScanIso = state.projects[0]?.nextScanAt;
-  const isScheduledScanOverdue = Boolean(
-    nextScanIso && Date.now() >= new Date(nextScanIso).getTime()
-  );
-
-  if (
-    !isVercelCron &&
-    !isCronSecretValid &&
-    !adminSession.authorized &&
-    !isScheduledScanOverdue
-  ) {
+  if (!isVercelCron && !isCronSecretValid && !adminSession.authorized) {
     return NextResponse.json(
       {
         error:
-          "Yetkisiz İşlem: Günlük zamanlanmış tarama yalnızca Vercel Cron, vakti gelen 20:30 zamanlayıcısı veya yetkili Yönetici Oturumu tarafından tetiklenebilir.",
+          "Yetkisiz İşlem: Günlük zamanlanmış tarama yalnızca Vercel Cron, geçerli CRON_SECRET veya yetkili Yönetici Oturumu tarafından tetiklenebilir.",
         requiresAuth: true,
       },
       { status: 401 }
@@ -67,8 +56,7 @@ export async function GET(request: Request) {
   if (
     !adminSession.authorized &&
     latestHistory?.trigger === "SCHEDULED_CRON" &&
-    Date.now() - new Date(latestHistory.timestamp).getTime() < 30 * 60 * 1000 &&
-    !isScheduledScanOverdue
+    Date.now() - new Date(latestHistory.timestamp).getTime() < 30 * 60 * 1000
   ) {
     return NextResponse.json({
       ok: true,

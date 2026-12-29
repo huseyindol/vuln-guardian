@@ -453,20 +453,26 @@ function mergeManifestAndLockfile(manifestPkgs, lockfilePkgs) {
   return merged;
 }
 
-function resolveMavenDependencyTree(repoDir, pomRaw) {
+function runMavenWithFallback(argsList, repoDir) {
   const mvnwPath = path.join(repoDir, "mvnw");
-  const cmd = fs.existsSync(mvnwPath) ? "./mvnw" : "mvn";
   if (fs.existsSync(mvnwPath)) {
     try {
       fs.chmodSync(mvnwPath, 0o755);
     } catch {
       // ignore chmod issues
     }
+    const res = runCmd("./mvnw", argsList, repoDir);
+    if (res.status === 0) return res;
+    log(
+      `[UYARI] ./mvnw başarısız (status=${res.status}), sistem 'mvn' deneniyor...`
+    );
   }
+  return runCmd("mvn", argsList, repoDir);
+}
 
+function resolveMavenDependencyTree(repoDir, pomRaw) {
   const outFile = path.join(repoDir, ".vg-maven-deps.txt");
-  const res = runCmd(
-    cmd,
+  const res = runMavenWithFallback(
     ["-B", "-q", "dependency:list", `-DoutputFile=${outFile}`, "-DappendOutput=false"],
     repoDir
   );
@@ -518,6 +524,49 @@ function resolveMavenDependencyTree(repoDir, pomRaw) {
   }
 
   return packages;
+}
+
+function resolveMavenDependencyParents(repoDir) {
+  const parentsByCoord = new Map();
+  const outFile = path.join(repoDir, ".vg-maven-tree.txt");
+  const res = runMavenWithFallback(
+    ["-B", "-q", "dependency:tree", `-DoutputFile=${outFile}`, "-DoutputType=text"],
+    repoDir
+  );
+  if (!fs.existsSync(outFile)) {
+    log(
+      `[UYARI] Maven dependency:tree alınamadı (status=${res.status})`
+    );
+    return parentsByCoord;
+  }
+
+  const lines = fs.readFileSync(outFile, "utf8").split(/\r?\n/);
+  fs.rmSync(outFile, { force: true });
+
+  let currentTopDirect = null;
+  for (const rawLine of lines) {
+    if (!rawLine.trim()) continue;
+    const coordMatch = rawLine.match(/([a-zA-Z0-9._-]+):([a-zA-Z0-9._-]+):[^:\s]+:/);
+    if (!coordMatch) continue;
+    const coord = `${coordMatch[1]}:${coordMatch[2]}`;
+
+    // Root project line has no tree connectors
+    if (!/[+|\\]-/.test(rawLine)) continue;
+
+    // Depth 1: e.g. "+- group:artifact:jar:version:scope" or "\- group:..."
+    if (/^[+\\]- /.test(rawLine)) {
+      currentTopDirect = coord;
+      continue;
+    }
+
+    if (currentTopDirect && coord !== currentTopDirect) {
+      const set = parentsByCoord.get(coord) || new Set();
+      set.add(currentTopDirect);
+      parentsByCoord.set(coord, set);
+    }
+  }
+
+  return parentsByCoord;
 }
 
 function compactPackagesForState(packages) {
@@ -1257,6 +1306,14 @@ function applyMavenGroupsToPom(pomRaw, groups) {
   const pinCoords = [];
 
   for (const g of groups) {
+    if (g.parentUpgrade && g.targetVersion) {
+      xml = xml.replace(/<parent>([\s\S]*?)<\/parent>/, (full) =>
+        full.includes("<artifactId>spring-boot-starter-parent</artifactId>")
+          ? full.replace(/(<version>)([^<]+)(<\/version>)/, `$1${g.targetVersion}$3`)
+          : full
+      );
+      continue;
+    }
     if (g.bomProperty) {
       propMap.set(g.bomProperty, g.targetVersion);
     } else {
@@ -1340,9 +1397,10 @@ function applyMavenGroupsToPom(pomRaw, groups) {
 }
 
 function verifyMavenRepo(repoDir) {
-  const mvnwPath = path.join(repoDir, "mvnw");
-  const cmd = fs.existsSync(mvnwPath) ? "./mvnw" : "mvn";
-  const res = runCmd(cmd, ["-B", "clean", "package", "-DskipTests"], repoDir);
+  const res = runMavenWithFallback(
+    ["-B", "clean", "package", "-DskipTests"],
+    repoDir
+  );
   if (res.status !== 0) {
     const errTail = `${res.stdout || ""}\n${res.stderr || ""}`.slice(-1200);
     return { ok: false, reason: `Maven build başarısız: ${errTail}` };
@@ -1362,18 +1420,39 @@ function buildMavenFixGroups(vulnPkgs) {
     } else if (vp.name.startsWith("io.netty:")) {
       groupKey = "bom:netty.version";
       bomProperty = "netty.version";
-    } else if (vp.name.startsWith("com.fasterxml.jackson.")) {
+    } else if (
+      vp.name.startsWith("com.fasterxml.jackson.") ||
+      vp.name.startsWith("tools.jackson.")
+    ) {
       groupKey = "bom:jackson-bom.version";
       bomProperty = "jackson-bom.version";
     } else if (vp.name.startsWith("org.apache.logging.log4j:")) {
       groupKey = "bom:log4j2.version";
       bomProperty = "log4j2.version";
+    } else if (vp.name.startsWith("org.springframework.security:")) {
+      groupKey = "bom:spring-security.version";
+      bomProperty = "spring-security.version";
     } else if (vp.name.startsWith("org.springframework:")) {
       groupKey = "bom:spring-framework.version";
       bomProperty = "spring-framework.version";
     } else if (vp.name === "com.rabbitmq:amqp-client") {
       groupKey = "bom:rabbit-amqp-client.version";
       bomProperty = "rabbit-amqp-client.version";
+    } else if (vp.name.startsWith("ch.qos.logback:")) {
+      groupKey = "bom:logback.version";
+      bomProperty = "logback.version";
+    } else if (vp.name === "org.yaml:snakeyaml") {
+      groupKey = "bom:snakeyaml.version";
+      bomProperty = "snakeyaml.version";
+    } else if (vp.name.startsWith("org.hibernate.orm:")) {
+      groupKey = "bom:hibernate.version";
+      bomProperty = "hibernate.version";
+    } else if (vp.name.startsWith("io.micrometer:micrometer-tracing")) {
+      groupKey = "bom:micrometer-tracing.version";
+      bomProperty = "micrometer-tracing.version";
+    } else if (vp.name.startsWith("io.micrometer:")) {
+      groupKey = "bom:micrometer.version";
+      bomProperty = "micrometer.version";
     }
 
     const existing = groupMap.get(groupKey) || {
@@ -1393,6 +1472,32 @@ function buildMavenFixGroups(vulnPkgs) {
     groupMap.set(groupKey, existing);
   }
   return Array.from(groupMap.values());
+}
+
+function getMavenParentSpringBootVersion(pomRaw) {
+  const parentMatch = pomRaw.match(/<parent>([\s\S]*?)<\/parent>/);
+  if (!parentMatch) return null;
+  if (!parentMatch[1].includes("<artifactId>spring-boot-starter-parent</artifactId>")) {
+    return null;
+  }
+  return parentMatch[1].match(/<version>([^<]+)<\/version>/)?.[1]?.trim() || null;
+}
+
+function getMavenDirectDependencyVersion(pomRaw, coord) {
+  const [groupId, artifactId] = coord.split(":");
+  const depsSection = pomRaw.match(/<dependencies>([\s\S]*?)<\/dependencies>/);
+  if (!depsSection) return null;
+  const re = /<dependency>([\s\S]*?)<\/dependency>/g;
+  let m;
+  while ((m = re.exec(depsSection[1])) !== null) {
+    if (
+      m[1].includes(`<groupId>${groupId}</groupId>`) &&
+      m[1].includes(`<artifactId>${artifactId}</artifactId>`)
+    ) {
+      return m[1].match(/<version>([^<]+)<\/version>/)?.[1]?.trim() || null;
+    }
+  }
+  return null;
 }
 
 async function checkLiveHttpHealth(url, expectText = null) {
@@ -1601,6 +1706,36 @@ function buildPreAlertHtml(
       <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Tüm 4 repo gerçek bağımlılık ağaçları (<code>bun.lock</code>, <code>mvn dependency:list</code>, <code>pubspec.lock</code>) üzerinden tarandı. Patch/Minor/Major ayrımı yapılmaksızın tüm çözülebilir zafiyetler için tam build, test ve canlı deploy döngüsü başlatıldı; 0 zafiyet ve canlı sağlık doğrulaması tamamlandığında sonuç maili gönderilecektir.</p>
       <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
         <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket / Yol</th><th style="padding:10px;">Mevcut</th><th style="padding:10px;">Hedef Safe</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA & Özet</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      <div style="margin-top:20px;text-align:right;"><a href="${DASHBOARD_URL}" style="display:inline-block;padding:10px 16px;background:#111827;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Komut Merkezini Aç →</a></div>
+    </div>
+  </div>`;
+}
+
+function buildUnpatchableAlertHtml(findings, scannedAtIso, totalProjects) {
+  const rowsHtml = findings
+    .map((f) => {
+      const cveText = f.cveIds.slice(0, 3).map(escapeHtml).join(", ");
+      return `<tr>
+        <td style="padding:10px;border-bottom:1px solid #e5e7eb;font-weight:600;">${escapeHtml(f.projectName)}</td>
+        <td style="padding:10px;border-bottom:1px solid #e5e7eb;"><code>${escapeHtml(f.packageName)}@${escapeHtml(f.installedVersion)}</code></td>
+        <td style="padding:10px;border-bottom:1px solid #e5e7eb;"><span style="display:inline-block;padding:2px 8px;border-radius:4px;background:#dc2626;color:#fff;font-size:11px;font-weight:700;">${escapeHtml(f.severity)}</span></td>
+        <td style="padding:10px;border-bottom:1px solid #e5e7eb;font-size:12px;">${f.referenceUrl ? `<a href="${escapeHtml(f.referenceUrl)}" style="color:#2563eb;text-decoration:none;">${cveText}</a>` : cveText}<div style="color:#4b5563;margin-top:2px;">${escapeHtml(f.summary.slice(0, 160))}</div></td>
+      </tr>`;
+    })
+    .join("");
+
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:860px;margin:0 auto;color:#111827;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">
+    <div style="background:#7f1d1d;color:#ffffff;padding:20px 24px;">
+      <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#fecaca;font-weight:700;">VulnGuardian — Manuel Müdahale Gerekiyor</div>
+      <h1 style="margin:6px 0 0;font-size:20px;">Upstream Yaması Yayınlanmamış ${findings.length} Paket Tespit Edildi</h1>
+      <p style="margin:6px 0 0;font-size:13px;color:#fee2e2;">Tarama Zamanı: ${escapeHtml(formatIstanbulDateTime(scannedAtIso))} (TSİ) · ${totalProjects} proje tarandı</p>
+    </div>
+    <div style="padding:20px 24px;">
+      <p style="font-size:14px;line-height:1.5;color:#374151;margin-bottom:16px;">Aşağıdaki bulgular için paket deposunda güvenli (patched) sürüm henüz yayınlanmadığından <strong>otomatik yama başlatılmadı</strong>. Bu uyarı aynı CVE/GHSA kümesi için yalnızca bir kez gönderilir; kod veya kütüphane değişikliği sonrasında sonraki tarama 0 zafiyet doğrulama maili gönderecektir.</p>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left;">
+        <thead><tr style="background:#f9fafb;border-bottom:2px solid #e5e7eb;"><th style="padding:10px;">Proje</th><th style="padding:10px;">Paket</th><th style="padding:10px;">Önem</th><th style="padding:10px;">CVE / GHSA & Özet</th></tr></thead>
         <tbody>${rowsHtml}</tbody>
       </table>
       <div style="margin-top:20px;text-align:right;"><a href="${DASHBOARD_URL}" style="display:inline-block;padding:10px 16px;background:#111827;color:#ffffff;text-decoration:none;border-radius:6px;font-size:13px;font-weight:600;">Komut Merkezini Aç →</a></div>
@@ -1960,12 +2095,80 @@ async function remediateMavenProject(proj, targetDir, initialScan, blockedPackag
     const vulnPkgs = currentScan.allPackages.filter((p) => p.status === "VULNERABLE");
     if (vulnPkgs.length === 0) break;
 
+    const pomBefore = fs.readFileSync(pomPath, "utf8");
     const groups = buildMavenFixGroups(vulnPkgs).filter(
       (g) => !blockedGroupKeys.has(g.key)
     );
+
+    // If normal BOM/direct fixes do not cover some vulnerable packages, trace transitive -> direct parent
+    if (groups.length === 0) {
+      const parentsByCoord = resolveMavenDependencyParents(targetDir);
+      const triedParents = new Set();
+      for (const vp of vulnPkgs) {
+        const directParents = parentsByCoord.get(vp.name) || new Set();
+        for (const parentCoord of directParents) {
+          if (triedParents.has(parentCoord)) continue;
+          triedParents.add(parentCoord);
+          const explicitVer = getMavenDirectDependencyVersion(pomBefore, parentCoord);
+          if (!explicitVer) continue;
+          const published = await fetchMavenPublishedVersions(parentCoord);
+          const newer = published
+            .filter((v) => !isPrereleaseVersion(v) && compareSemver(v, explicitVer) > 0)
+            .sort(compareSemver);
+          const nextVer = newer[newer.length - 1];
+          const gKey = `direct-parent:${parentCoord}`;
+          if (nextVer && !blockedGroupKeys.has(gKey)) {
+            groups.push({
+              key: gKey,
+              bomProperty: null,
+              targetVersion: nextVer,
+              items: [{ coord: parentCoord, fromVersion: explicitVer, targetVersion: nextVer }],
+            });
+          }
+        }
+      }
+
+      // Also consider spring-boot-starter-parent upgrade if still no groups and a newer stable Boot exists
+      if (groups.length === 0) {
+        const curBoot = getMavenParentSpringBootVersion(pomBefore);
+        const parentKey = "parent:spring-boot-starter-parent";
+        const hasManagedTransitive = vulnPkgs.some(
+          (vp) =>
+            vp.recommendedSafeVersion &&
+            vp.section === "lockfile"
+        );
+        if (curBoot && hasManagedTransitive && !blockedGroupKeys.has(parentKey)) {
+          const bootVersions = await fetchMavenPublishedVersions(
+            "org.springframework.boot:spring-boot-starter-parent"
+          );
+          const newerBoot = bootVersions
+            .filter((v) => !isPrereleaseVersion(v) && compareSemver(v, curBoot) > 0)
+            .sort(compareSemver);
+          const targetBoot =
+            newerBoot.find(
+              (v) => parseSemverParts(v).major === parseSemverParts(curBoot).major
+            ) || newerBoot[0];
+          if (targetBoot) {
+            groups.push({
+              key: parentKey,
+              parentUpgrade: true,
+              bomProperty: null,
+              targetVersion: targetBoot,
+              items: [
+                {
+                  coord: "org.springframework.boot:spring-boot-starter-parent",
+                  fromVersion: curBoot,
+                  targetVersion: targetBoot,
+                },
+              ],
+            });
+          }
+        }
+      }
+    }
+
     if (groups.length === 0) break;
 
-    const pomBefore = fs.readFileSync(pomPath, "utf8");
     log(
       `[${proj.name}] İterasyon ${iter}: ${groups.length} Maven grubu uygulanıyor (${groups.map((g) => `${g.key}->${g.targetVersion}`).join(", ")})`
     );
@@ -2082,8 +2285,26 @@ async function remediatePubProject(proj, targetDir, initialScan, blockedPackages
 
 async function main() {
   const state = JSON.parse(fs.readFileSync(STATE_PATH, "utf8"));
+  const prevProjects = state.projects || [];
+  const prevTotalVulns = prevProjects.reduce(
+    (acc, p) =>
+      acc + (Array.isArray(p.vulnerabilities) ? p.vulnerabilities.length : 0),
+    0
+  );
+  const hadOpenVulnsBefore =
+    prevTotalVulns > 0 ||
+    prevProjects.some((p) => p.status === "VULNERABLE") ||
+    (state.scanHistory?.[0]?.remainingVulnCount || 0) > 0;
+  const prevOpenFindingKeys = new Set(
+    (state.scanHistory?.[0]?.findings || [])
+      .filter((f) => !f.fixedInThisRun)
+      .map(
+        (f) =>
+          `${f.projectName}|${f.packageName}|${[...(f.cveIds || [])].sort().join(",")}`
+      )
+  );
   const workDir = fs.mkdtempSync(path.join(os.tmpdir(), "vuln-guardian-nightly-"));
-  log(`Çalışma dizini: ${workDir} (DRY_RUN=${DRY_RUN})`);
+  log(`Çalışma dizini: ${workDir} (DRY_RUN=${DRY_RUN}, hadOpenVulnsBefore=${hadOpenVulnsBefore})`);
 
   try {
     const preScanData = new Map();
@@ -2160,8 +2381,195 @@ async function main() {
     ).length;
 
     if (totalInitialVulns === 0) {
-      log("Tüm 4 projede 0 zafiyet. Mail gönderilmiyor.");
       const nowIso = new Date().toISOString();
+      const recoveryResults = [];
+      for (let i = 0; i < state.projects.length; i++) {
+        const proj = state.projects[i];
+        const pre = preScanProjects.find((x) => x.id === proj.id);
+        if (!pre) continue;
+        const liveEndpoint = LIVE_HEALTH_ENDPOINTS[proj.id];
+        let deployResult = {
+          deployStatus: "NOT_REQUIRED",
+          deployUrl: liveEndpoint?.url,
+          httpStatus: null,
+        };
+        if (liveEndpoint) {
+          const health = await checkLiveHttpHealth(
+            liveEndpoint.url,
+            liveEndpoint.expectText
+          );
+          deployResult = {
+            deployStatus: health.ok ? "SUCCESS" : "FAILED",
+            deployUrl: liveEndpoint.url,
+            httpStatus: health.status,
+          };
+        }
+        state.projects[i] = {
+          ...proj,
+          manifestRaw: pre.manifestRaw,
+          lastScanAt: nowIso,
+          nextScanAt: computeNextDailyScanIso(proj.dailyScanTime || "20:30"),
+          status: "HEALTHY",
+          packages: pre.packages,
+          vulnerabilities: [],
+        };
+        recoveryResults.push({
+          projectId: proj.id,
+          projectName: proj.name,
+          repoUrl: proj.repoUrl,
+          beforeVulns: Array.isArray(proj.vulnerabilities)
+            ? proj.vulnerabilities.length
+            : 0,
+          afterVulns: 0,
+          upgradedPackages: [],
+          blockedPackages: [],
+          remainingVulnsList: [],
+          deployStatus: deployResult.deployStatus,
+          deployUrl: deployResult.deployUrl,
+          httpStatus: deployResult.httpStatus,
+        });
+      }
+      state.lastGlobalScanAt = nowIso;
+      const cleanHistoryEntry = {
+        id: `scan-run-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: nowIso,
+        dateKey: toIstanbulDateKey(nowIso),
+        trigger: "SCHEDULED_CRON",
+        triggerLabel:
+          "Her Akşam 20:30 Otonom Tam Ağaç Tarama, Build & Deploy (GitHub Actions)",
+        outcome: "CLEAN_NO_ISSUES",
+        verdictTitle: hadOpenVulnsBefore
+          ? "Tüm Sistemler Temiz — 0 Zafiyet Doğrulandı"
+          : "Tüm Repolar Temiz (0 Zafiyet)",
+        dailyNote: hadOpenVulnsBefore
+          ? `Önceki taramada açık bulunan ${prevTotalVulns} zafiyet çözüldü; 4 repoda tam ağaç taraması ve canlı sağlık kontrolleri 0 zafiyet ile geçti.`
+          : "4 repoda tam ağaç taraması tamamlandı; 0 zafiyet.",
+        notes: recoveryResults.map(
+          (p) =>
+            `${p.projectName}: 0 zafiyet (Sağlık: ${p.deployStatus}${p.httpStatus ? ` HTTP ${p.httpStatus}` : ""})`
+        ),
+        scannedProjectsCount: state.projects.length,
+        totalPackagesScanned: state.projects.reduce(
+          (a, p) => a + (p.packages?.length || 0),
+          0
+        ),
+        detectedVulnCount: 0,
+        detectedPackageCount: 0,
+        fixedPackageCount: 0,
+        remainingVulnCount: 0,
+        projectSummaries: state.projects.map((p) => ({
+          projectId: p.id,
+          projectName: p.name,
+          ecosystem: p.ecosystem || "npm",
+          totalPackages: p.packages?.length || 0,
+          detectedVulnCount: 0,
+          fixedPackageCount: 0,
+          remainingVulnCount: 0,
+          status: "CLEAN",
+        })),
+        findings: [],
+        fixes: [],
+      };
+      state.scanHistory = [cleanHistoryEntry, ...(state.scanHistory || [])].slice(
+        0,
+        90
+      );
+
+      if (!DRY_RUN) {
+        fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n", "utf8");
+        if (process.env.GITHUB_ACTIONS === "true") {
+          runCmd("git", ["config", "user.name", "VulnGuardian Bot"], REPO_ROOT);
+          runCmd(
+            "git",
+            ["config", "user.email", "vuln-guardian@users.noreply.github.com"],
+            REPO_ROOT
+          );
+          runCmd("git", ["add", "src/data/guardian-state.json"], REPO_ROOT);
+          const stDiff = runCmd(
+            "git",
+            ["status", "--porcelain", "src/data/guardian-state.json"],
+            REPO_ROOT
+          );
+          if ((stDiff.stdout || "").trim()) {
+            runCmd(
+              "git",
+              [
+                "commit",
+                "-m",
+                "chore(state): nightly clean verification sync [skip ci]",
+              ],
+              REPO_ROOT
+            );
+            runCmd("git", ["push", "origin", "main"], REPO_ROOT);
+          }
+        }
+      }
+
+      if (hadOpenVulnsBefore) {
+        log(
+          `Durum geçişi tespit edildi (VULNERABLE -> 0 zafiyet). Kurtarma maili gönderiliyor...`
+        );
+        const recSubject = `[VulnGuardian] ✅ Tüm Sistemler Güncellendi, Deploy Edildi ve Güvenli (0 Zafiyet)`;
+        const recText = [
+          `VulnGuardian Doğrulama Raporu (${formatIstanbulDateTime(nowIso)} TSİ)`,
+          `Önceki açık zafiyet: ${prevTotalVulns} | Güncel zafiyet: 0`,
+          ...recoveryResults.map(
+            (p) =>
+              `[${p.projectName}] 0 zafiyet | Sağlık: ${p.deployStatus}${p.httpStatus ? ` (HTTP ${p.httpStatus})` : ""}`
+          ),
+        ].join("\n");
+        await sendGmail(
+          recSubject,
+          buildPostDeployHtml(
+            recoveryResults,
+            nowIso,
+            prevTotalVulns,
+            0,
+            0
+          ),
+          recText
+        );
+      } else {
+        log("Tüm 4 projede 0 zafiyet (önceki durum da sağlıklı). Mail gönderilmiyor.");
+      }
+      return;
+    }
+
+    // Check if there is at least one actionable automated upgrade before sending Email #1
+    const hasActionableUpgrade = preScanProjects.some((p) => {
+      if (!p.autoRemediate || p.vulnerabilities.length === 0) return false;
+      const scanRes = preScanData.get(p.id);
+      if (!scanRes) return false;
+      const vulnPkgs = scanRes.allPackages.filter((k) => k.status === "VULNERABLE");
+      if (vulnPkgs.some((k) => Boolean(k.recommendedSafeVersion))) return true;
+      if (p.ecosystem === "npm") {
+        const repoInfo = clonedDirs.get(p.id);
+        if (!repoInfo) return false;
+        const pkgJsonObj = JSON.parse(scanRes.manifestRaw);
+        return vulnPkgs.some((vp) => {
+          const parents = findDirectParentsInBunLock(
+            repoInfo.targetDir,
+            vp.name,
+            pkgJsonObj
+          );
+          return parents.size > 0;
+        });
+      }
+      return false;
+    });
+
+    if (!hasActionableUpgrade) {
+      const nowIso = new Date().toISOString();
+      const currOpenFindingKeys = new Set(
+        emailFindings.map(
+          (f) =>
+            `${f.projectName}|${f.packageName}|${[...(f.cveIds || [])].sort().join(",")}`
+        )
+      );
+      const isSameAsPrev =
+        currOpenFindingKeys.size === prevOpenFindingKeys.size &&
+        Array.from(currOpenFindingKeys).every((k) => prevOpenFindingKeys.has(k));
+
       for (let i = 0; i < state.projects.length; i++) {
         const pre = preScanProjects.find((x) => x.id === state.projects[i].id);
         if (!pre) continue;
@@ -2170,14 +2578,107 @@ async function main() {
           manifestRaw: pre.manifestRaw,
           lastScanAt: nowIso,
           nextScanAt: computeNextDailyScanIso(state.projects[i].dailyScanTime || "20:30"),
-          status: "HEALTHY",
+          status: pre.vulnerabilities.length > 0 ? "VULNERABLE" : "HEALTHY",
           packages: pre.packages,
-          vulnerabilities: [],
+          vulnerabilities: pre.vulnerabilities,
         };
       }
       state.lastGlobalScanAt = nowIso;
+      const unpatchHistory = {
+        id: `scan-run-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        timestamp: nowIso,
+        dateKey: toIstanbulDateKey(nowIso),
+        trigger: "SCHEDULED_CRON",
+        triggerLabel:
+          "Her Akşam 20:30 Otonom Tam Ağaç Tarama (GitHub Actions)",
+        outcome: "ISSUES_REMAINING",
+        verdictTitle: `${totalInitialVulns} Zafiyet Kaldı (Upstream Yaması Yok — Manuel Değişiklik Gerekli)`,
+        dailyNote: `4 repoda tam ağaç taraması (${totalInitialVulns} bulgu). Paket depolarında güvenli sürüm yayınlanmadığından otomatik yama başlatılmadı.`,
+        notes: preScanProjects.map(
+          (p) => `${p.name}: ${p.vulnerabilities.length} zafiyet (Otomatik yama yok)`
+        ),
+        scannedProjectsCount: state.projects.length,
+        totalPackagesScanned: state.projects.reduce(
+          (a, p) => a + (p.packages?.length || 0),
+          0
+        ),
+        detectedVulnCount: totalInitialVulns,
+        detectedPackageCount: emailFindings.length,
+        fixedPackageCount: 0,
+        remainingVulnCount: totalInitialVulns,
+        projectSummaries: state.projects.map((p) => ({
+          projectId: p.id,
+          projectName: p.name,
+          ecosystem: p.ecosystem || "npm",
+          totalPackages: p.packages?.length || 0,
+          detectedVulnCount: p.vulnerabilities.length,
+          fixedPackageCount: 0,
+          remainingVulnCount: p.vulnerabilities.length,
+          status: p.vulnerabilities.length > 0 ? "VULNERABLE" : "CLEAN",
+        })),
+        findings: emailFindings.map((f) => ({
+          projectId:
+            state.projects.find((x) => x.name === f.projectName)?.id || f.projectName,
+          projectName: f.projectName,
+          packageName: f.packageName,
+          installedVersion: f.installedVersion,
+          recommendedSafeVersion: f.recommendedSafeVersion,
+          cveIds: f.cveIds,
+          severity: f.severity,
+          fixedInThisRun: false,
+        })),
+        fixes: [],
+      };
+      state.scanHistory = [unpatchHistory, ...(state.scanHistory || [])].slice(0, 90);
+
       if (!DRY_RUN) {
         fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2) + "\n", "utf8");
+        if (process.env.GITHUB_ACTIONS === "true") {
+          runCmd("git", ["config", "user.name", "VulnGuardian Bot"], REPO_ROOT);
+          runCmd(
+            "git",
+            ["config", "user.email", "vuln-guardian@users.noreply.github.com"],
+            REPO_ROOT
+          );
+          runCmd("git", ["add", "src/data/guardian-state.json"], REPO_ROOT);
+          const stDiff = runCmd(
+            "git",
+            ["status", "--porcelain", "src/data/guardian-state.json"],
+            REPO_ROOT
+          );
+          if ((stDiff.stdout || "").trim()) {
+            runCmd(
+              "git",
+              [
+                "commit",
+                "-m",
+                "chore(state): nightly scan sync (unpatchable findings) [skip ci]",
+              ],
+              REPO_ROOT
+            );
+            runCmd("git", ["push", "origin", "main"], REPO_ROOT);
+          }
+        }
+      }
+
+      if (!isSameAsPrev) {
+        const subject = `[VulnGuardian] ⛔ Upstream Yaması Yayınlanmamış Zafiyet — Kod/Kütüphane Değişikliği Gerekli`;
+        const text = [
+          `VulnGuardian Manuel Müdahale Uyarısı (${formatIstanbulDateTime(nowIso)} TSİ)`,
+          `Toplam ${totalInitialVulns} zafiyet için upstream güvenli sürüm yayınlanmadığından otomatik yama başlatılmadı:`,
+          ...emailFindings.map(
+            (f) => `- [${f.severity}] ${f.projectName} | ${f.packageName}@${f.installedVersion} (${f.cveIds.join(", ")})`
+          ),
+        ].join("\n");
+        await sendGmail(
+          subject,
+          buildUnpatchableAlertHtml(emailFindings, nowIso, state.projects.length),
+          text
+        );
+      } else {
+        log(
+          "Aynı yamalanamayan CVE/GHSA kümesi daha önce bildirildi; tekrarlayan uyarı maili atlandı."
+        );
       }
       return;
     }
